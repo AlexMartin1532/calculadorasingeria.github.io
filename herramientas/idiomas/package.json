@@ -1,0 +1,7 @@
+{
+  "name": "idiomas",
+  "private": true,
+  "description": "Genera las versiones traducidas de la web a partir de las páginas en español",
+  "scripts": { "generar": "node generar.js" },
+  "dependencies": { "acorn": "^8.14.0" }
+}

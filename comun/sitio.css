@@ -207,3 +207,8 @@ body:has(.hist:not(.vacio)){padding-bottom:calc(60px + env(safe-area-inset-botto
 #contenido #ted .rerr td{width:auto}
 #contenido #ted .del{min-width:30px;padding:0}
 }
+/* idiomas */
+.sitebar .idioma{white-space:nowrap}
+.sitebar nav a[hreflang=es]::after,.card[hreflang=es] .ir::after{content:" (ES)";font-weight:600;opacity:.75}
+@media(max-width:700px){.sitebar .idioma{position:absolute;top:6px;right:64px;min-width:36px;min-height:32px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1.5px solid currentColor;font-size:0}.sitebar .idioma::before{content:attr(hreflang);font-size:13px;text-transform:uppercase}.sitebar .marca{padding-right:98px}}
+@media(max-width:380px){.sitebar .marca{font-size:14px}}

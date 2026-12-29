@@ -1,0 +1,17 @@
+{
+  "nombre": "English",
+  "og": "en_US",
+  "punto": true,
+  "comun": ["tema.js", "interfaz.js", "accesible.js", "extras.js", "informe.js", "ecuaciones.js", "teoria.js"],
+  "paginas": {
+    "calculadora-vigas": "beam-calculator",
+    "formulas-vigas": "beam-formulas",
+    "legal": "legal"
+  },
+  "reglas": [["máx", "max"], ["mín\\b", "min"], ["\\{,\\}", "."], ["\\\\operatorname\\{sen\\}", "\\sin"], ["\\bsen(?= ?[θαφβ(])", "sin"]],
+  "literales": {
+    "html2pdf/html2pdf.bundle.min.js": "../../comun/html2pdf/html2pdf.bundle.min.js",
+    "es-ES": "en-US",
+    "tema": "tema"
+  }
+}

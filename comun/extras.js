@@ -85,7 +85,7 @@
       reloj = setTimeout(function () { aviso.textContent = ''; }, 1800);
     }
     function mover(de, a, t) {
-      if (!de.length) { decir('No hay nada que ' + t + '.'); return; }
+      if (!de.length) { decir(t === 'deshacer' ? 'No hay nada que deshacer.' : 'No hay nada que rehacer.'); return; }
       var foco = document.activeElement, id = foco && foco.id;
       a.push(actual);
       if (foco && foco.blur) foco.blur(); // hay páginas que no reescriben el campo que tiene el cursor
@@ -181,6 +181,20 @@
       abrir();
       addEventListener('hashchange', abrir);
     }
+    // Al cambiar de idioma se lleva el problema: los números van con punto decimal, que se lee en todos los idiomas
+    document.querySelectorAll('.idioma').forEach(function (a) {
+      var numeros = function (v) {
+        if (typeof v === 'string') return /^\s*[-−]?\d[\d.,]*\s*$/.test(v) ? v.replace(',', '.') : v;
+        if (Array.isArray(v)) return v.map(numeros);
+        if (v && typeof v === 'object') return Object.keys(v).reduce(function (o, k) { o[k] = numeros(v[k]); return o; }, {});
+        return v;
+      };
+      a.addEventListener('click', async function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        try { location.href = a.href + '#p=' + await codificar(numeros(JSON.parse(JSON.stringify(op.estado())))); } catch (_) { location.href = a.href; }
+      });
+    });
     ver();
     return api;
   }
