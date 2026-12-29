@@ -29,7 +29,7 @@ Publicada con GitHub Pages en https://calculadorasingenieria.com/
 ## Añadir una calculadora nueva
 
 1. Crear la carpeta `nombre/` con su `index.html` y sus scripts.
-2. En su `<head>`, enlazar `../comun/sitio.css` y `../comun/favicon.svg`, y poner `description` y `og:*`.
+2. En su `<head>`, enlazar `../comun/sitio.css` y `../comun/favicon.svg`, y poner `description` (150 caracteres como mucho), `og:*` y el bloque `application/ld+json` de otra calculadora con sus datos.
 3. Copiar la barra superior (`.sitebar`) y el pie (`.sitepie`) de otra calculadora.
 4. Añadir su tarjeta en `index.html`, su enlace en el menú de todas las páginas (dentro de su materia) y su URL en `sitemap.xml`.
 5. Añadir su clave de `localStorage` a la tabla y al botón de borrar de `legal/index.html`.
