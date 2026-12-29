@@ -189,7 +189,19 @@ body:has(.hist:not(.vacio)){padding-bottom:calc(60px + env(safe-area-inset-botto
 .saltos{display:flex;position:sticky;top:0;z-index:30;margin-top:12px;background:var(--bg);border-block:1.5px solid var(--ink)}
 .saltos a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font:600 14px/1 Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
 .saltos a[aria-current]{border-bottom-color:var(--red);color:var(--red)}
-#datos,#kpis,#res,#det,#teoria{scroll-margin-top:62px}
+#datos,#kpis,#t-tres,#det,#teoria{scroll-margin-top:62px}
 :is(main,.calc).movil #errores:not(:empty){top:48px}
 }
 @media print{.saltos,.ejemplos,.entrada{display:none}}
+:root :is(input,select)[aria-invalid=true]{border:2px solid var(--red)}
+/* En el móvil, las tablas de estados reparten el ancho para que quepan cinco cifras */
+@media(max-width:480px){
+#contenido .calc>#datos{padding-inline:10px}
+#contenido #ted{table-layout:fixed;width:100%}
+#contenido #ted :is(td,th):first-child{width:22px}
+#contenido #ted :is(td,th):nth-child(2){width:32%}
+#contenido #ted :is(td,th):last-child{width:34px}
+#contenido #ted :is(td,th){padding-inline:2px}
+#contenido #ted .rerr td{width:auto}
+#contenido #ted .del{min-width:30px;padding:0}
+}

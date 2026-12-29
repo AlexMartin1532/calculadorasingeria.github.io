@@ -86,6 +86,8 @@ function cargarEjemplo(nombre) {
 // ---------- resolver un estado ----------
 function resolver(r) {
   const a = num(r.a), b = num(r.b);
+  const malo = [r.a, r.b].find((v) => String(v ?? '').trim() && !isFinite(num(v)));
+  if (malo !== undefined) return { err: `«${String(malo).trim()}» no es un número.` };
   if (!isFinite(a) || !isFinite(b)) return { err: 'Faltan datos.' };
   const P = PARES[r.par];
   const p = P.a === 'p' ? a * FP[U()] : NaN, T = P.a === 'T' ? a + K : (P.b === 'T' ? b + K : NaN);

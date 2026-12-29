@@ -34,7 +34,7 @@ h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
 .calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
 label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
@@ -191,7 +191,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 
 <div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
 <nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
-<div class="wrap"><div class="calc">
+<div class="wrap"><div class="calc movil">
   <section id="datos" aria-label="Datos del ciclo">
     <h2>Ciclo</h2>
     <div class="ciclos" role="group" aria-label="Tipo de ciclo">
@@ -259,9 +259,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </section>
 
   <section aria-label="Diagramas y resultados" id="res">
-    <div class="acciones" id="acciones"></div>
-    <div id="error" class="err" hidden role="alert"></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="acciones antes" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
     <div class="leg"><span class="lr">Entra calor</span><span class="lbl">Sale calor</span><span class="ld">Compresión y expansión</span><span class="lo" id="leg-reg" hidden>Regenerador (interno)</span><span class="lx">Líneas auxiliares</span></div>
     <div class="figs">
       <div class="fig"><h3>Diagrama p-v</h3><svg id="sv-pv" class="sv" role="img" aria-label="Diagrama presión-volumen del ciclo"></svg><div class="lect" id="lect-pv" hidden aria-live="polite"></div></div>
