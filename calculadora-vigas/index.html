@@ -97,8 +97,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span></h1>
-  <p class="sub">Reacciones, diagramas de cortante y flector, momento máximo y flecha, con la resolución escrita como en un examen. Para estructuras de barras, usa la <a href="../calculadora-celosias/" style="color:var(--ink)">calculadora de celosías</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Dibuja la viga con sus apoyos y cargas y obtén reacciones, diagramas de cortante y flector, y flecha, resueltos como en un examen.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 <div class="wrap"><details class="guia uso" id="uso">
   <summary>Cómo usar la calculadora de vigas, paso a paso</summary>
@@ -166,8 +166,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><div hidden><select id="ej" aria-label="Ejemplos"><option value="">Elegir…</option><option value="bi">Biapoyada con carga repartida</option><option value="volad">Biapoyada con voladizo</option><option value="mens">Ménsula con carga en la punta</option><option value="tri">Carga triangular</option><option value="emp">Empotrada-apoyada</option><option value="cont">Continua de dos vanos</option><option value="gerber">Viga Gerber</option></select></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos de la viga">
+  <section id="datos" aria-label="Datos de la viga">
     <h2>Datos</h2>
     <div class="seg tipos" role="group" aria-label="Tipo de viga">
       <button id="t-biapoyada" type="button">Biapoyada</button>
@@ -376,28 +378,28 @@ function calcular() {
   const R = r.reacciones;
   const k = [];
   if (r.tipo === 'general') r.reac.forEach((a) => {
-    k.push([`R<sub>${a.n}</sub>`, fmt(a.R) + ' <i>kN</i>']);
-    if (a.t === 'empotr') k.push([`M<sub>${a.n}</sub> (empotr.)`, fmt(a.M) + ' <i>kN·m</i>']);
-    if (r.hayAxil && a.t !== 'movil') k.push([`H<sub>${a.n}</sub>`, fmt(a.H) + ' <i>kN</i>']);
+    k.push([`Reacción en ${a.n}, R<sub>${a.n}</sub>`, fmt(a.R) + ' <i>kN</i>']);
+    if (a.t === 'empotr') k.push([`Momento en ${a.n}, M<sub>${a.n}</sub>`, fmt(a.M) + ' <i>kN·m</i>']);
+    if (r.hayAxil && a.t !== 'movil') k.push([`Horizontal en ${a.n}, H<sub>${a.n}</sub>`, fmt(a.H) + ' <i>kN</i>']);
   });
   else {
-    k.push(['R<sub>A</sub>', fmt(R.RA) + ' <i>kN</i>']);
-    if (r.tipo !== 'biapoyada') k.push(['M<sub>A</sub> (empotr.)', fmt(R.MA) + ' <i>kN·m</i>']);
-    if (r.tipo !== 'voladizo') k.push(['R<sub>B</sub>', fmt(R.RB) + ' <i>kN</i>']);
-    if (r.tipo === 'biempotrada') k.push(['M<sub>B</sub> (empotr.)', fmt(R.MB) + ' <i>kN·m</i>']);
-    if (r.hayAxil) k.push(['H<sub>A</sub>', fmt(R.H) + ' <i>kN</i>']);
-    if (r.hayAxil && r.tipo === 'biempotrada') k.push(['H<sub>B</sub>', fmt(R.HB) + ' <i>kN</i>']);
+    k.push(['Reacción en A, R<sub>A</sub>', fmt(R.RA) + ' <i>kN</i>']);
+    if (r.tipo !== 'biapoyada') k.push(['Momento en A, M<sub>A</sub>', fmt(R.MA) + ' <i>kN·m</i>']);
+    if (r.tipo !== 'voladizo') k.push(['Reacción en B, R<sub>B</sub>', fmt(R.RB) + ' <i>kN</i>']);
+    if (r.tipo === 'biempotrada') k.push(['Momento en B, M<sub>B</sub>', fmt(R.MB) + ' <i>kN·m</i>']);
+    if (r.hayAxil) k.push(['Horizontal en A, H<sub>A</sub>', fmt(R.H) + ' <i>kN</i>']);
+    if (r.hayAxil && r.tipo === 'biempotrada') k.push(['Horizontal en B, H<sub>B</sub>', fmt(R.HB) + ' <i>kN</i>']);
   }
   k.push(
-    ['M máx', fmt(r.Mmax.valor) + ' <i>kN·m</i>', `en x = ${fmt(r.Mmax.x)} m`, 1],
-    ['V máx', fmt(r.Vmax.valor) + ' <i>kN</i>', `en x = ${fmt(r.Vmax.x)} m`]);
-  if (r.sigma) k.push([r.sigma.conAxil ? 'σ máx (axil + flexión)' : r.hayAxil ? 'σ de flexión, sin axil' : 'σ máx (flexión)', fmt(r.sigma.valor, 1) + ' <i>MPa</i>', `en x = ${fmt(r.sigma.x)} m`]);
+    ['Flector máximo, M', fmt(r.Mmax.valor) + ' <i>kN·m</i>', `en x = ${fmt(r.Mmax.x)} m`, 1],
+    ['Cortante máximo, V', fmt(r.Vmax.valor) + ' <i>kN</i>', `en x = ${fmt(r.Vmax.x)} m`]);
+  if (r.sigma) k.push([r.sigma.conAxil ? 'Tensión máxima σ, con axil' : r.hayAxil ? 'Tensión de flexión σ, sin axil' : 'Tensión máxima σ, por flexión', fmt(r.sigma.valor, 1) + ' <i>MPa</i>', `en x = ${fmt(r.sigma.x)} m`]);
   const cp = r.comprobacion;
   if (cp) k.push(['Aprovechamiento η', fmt(cp.eta * 100, 1) + ' <i>%</i>', cp.cumple ? (isFinite(cp.n) ? `Cumple · n = ${fmt(cp.n)}` : 'Cumple · sin tensión') : `No cumple: σ > f<sub>yd</sub> = ${fmt(cp.fyd, 1)} MPa`, cp.cumple ? 'ok' : 'ko']);
-  if (r.tau) k.push(['τ máx (cortante)', fmt(r.tau.valor, 1) + ' <i>MPa</i>', r.tau.adm ? `${r.tau.cumple ? 'Cumple' : 'No cumple'} · límite ${fmt(r.tau.adm, 1)} MPa` : `en x = ${fmt(r.tau.x)} m`, r.tau.adm ? (r.tau.cumple ? 'ok' : 'ko') : 0]);
+  if (r.tau) k.push(['Tensión cortante máxima, τ', fmt(r.tau.valor, 1) + ' <i>MPa</i>', r.tau.adm ? `${r.tau.cumple ? 'Cumple' : 'No cumple'} · límite ${fmt(r.tau.adm, 1)} MPa` : `en x = ${fmt(r.tau.x)} m`, r.tau.adm ? (r.tau.cumple ? 'ok' : 'ko') : 0]);
   if (r.flecha) {
     const ad = r.flecha.adm;
-    k.push(['Flecha máx', fmt(Math.abs(r.flecha.valor_mm), 2) + ' <i>mm</i>', `en x = ${fmt(r.flecha.x)} m${ad ? `<br>${ad.cumple ? 'Cumple' : 'No cumple'} L/${ad.lim}` : ''}${r.flecha.rel > 1e-12 ? ` · es L/${Math.round(1 / r.flecha.rel)}` : ''}`, ad ? (ad.cumple ? 'ok' : 'ko') : 0]);
+    k.push(['Flecha máxima', fmt(Math.abs(r.flecha.valor_mm), 2) + ' <i>mm</i>', `en x = ${fmt(r.flecha.x)} m${ad ? `<br>${ad.cumple ? 'Cumple' : 'No cumple'} L/${ad.lim}` : ''}${r.flecha.rel > 1e-12 ? ` · es L/${Math.round(1 / r.flecha.rel)}` : ''}`, ad ? (ad.cumple ? 'ok' : 'ko') : 0]);
   }
   $('kpis').innerHTML = k.map(([t, v, s, m]) => `<div class="kpi${m === 1 ? ' main' : m ? ' ' + m : ''}"><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('');
   pintarPasos(r.pasos);
@@ -783,7 +785,7 @@ document.addEventListener('input', (e) => {
   else return;
   guardar(); calcular();
 });
-function guardar() { try { localStorage.setItem('vigas-v1', JSON.stringify(state)); } catch (_) {} }
+function guardar() { soltarEjemplo(); try { localStorage.setItem('vigas-v1', JSON.stringify(state)); } catch (_) {} }
 window.claude?.hot?.snapshot?.(() => state);
 function start(d) {
   if (valida(d)) state = d;
@@ -797,6 +799,25 @@ function start(d) {
   pintarDatos(); calcular();
 }
 const poner = (d) => { start(d); guardar(); };
+const EJEMPLOS = {
+  bi: { d: { cargas: [{ tipo: 'q', q: '10', a: '0', b: '6' }] }, nota: 'La de los formularios: el flector máximo está en el centro y vale qL²/8 = 45 kN·m, y cada apoyo se lleva la mitad de la carga.' },
+  volad: { d: { L: '8', xA: '0', xB: '6', cargas: [{ tipo: 'q', q: '5', a: '0', b: '6' }, { tipo: 'P', P: '12', x: '8', ang: '90' }] }, nota: 'La carga de la punta levanta el vano: sobre el apoyo B el flector es negativo, con la tracción arriba.' },
+  mens: { d: { tipo: 'voladizo', lado: 'izq', L: '3', cargas: [{ tipo: 'P', P: '10', x: '3', ang: '90' }] }, nota: 'El empotramiento lo aguanta todo: el flector máximo está allí y vale PL = 30 kN·m.' },
+  tri: { d: { cargas: [{ tipo: 't', q1: '0', q2: '12', a: '0', b: '6' }] }, nota: 'La carga crece hacia la derecha, así que B recibe el doble que A. El flector máximo no está en el centro, sino a 0,577 L de A.' },
+  emp: { d: { tipo: 'empapoyada', lado: 'izq', L: '6', xR: '', cargas: [{ tipo: 'q', q: '10', a: '0', b: '6' }] }, nota: 'Hiperestática: el equilibrio no basta y hace falta la flecha. El apoyo se lleva 3qL/8 y el empotramiento, 5qL/8.' },
+  cont: { d: { tipo: 'general', L: '10', ap: [{ t: 'fijo', x: '0' }, { t: 'movil', x: '5' }, { t: 'movil', x: '10' }], ro: [], cargas: [{ tipo: 'q', q: '8', a: '0', b: '10' }] }, nota: 'El apoyo del centro se lleva más de la mitad de la carga, y allí aparece el mayor flector, negativo.' },
+  gerber: { d: { tipo: 'general', L: '10', ap: [{ t: 'empotr', x: '0' }, { t: 'movil', x: '10' }], ro: ['4'], cargas: [{ tipo: 'q', q: '6', a: '0', b: '10' }] }, nota: 'La rótula, a 4 m, deja que un trozo gire respecto al otro: allí el flector es cero, y con eso se resuelve solo con equilibrio.' },
+};
+// Ejemplos: cada uno cambia solo lo que lo distingue del de partida
+let ejJson = '';
+function ponerEjemplo(k) {
+  const e = EJEMPLOS[k]; if (!e) return;
+  X.cambiar(() => poner({ ...JSON.parse(INICIAL), ...JSON.parse(JSON.stringify(e.d)) }), true);
+  ejJson = JSON.stringify(state); $('ej').value = k; $('nota-ej').innerHTML = e.nota;
+}
+// al tocar los datos deja de ser el ejemplo
+function soltarEjemplo() { if ($('ej').value && ejJson && JSON.stringify(state) !== ejJson) { $('ej').value = ''; $('nota-ej').textContent = ''; ejJson = ''; } }
+$('ej').addEventListener('change', (e) => ponerEjemplo(e.target.value));
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);

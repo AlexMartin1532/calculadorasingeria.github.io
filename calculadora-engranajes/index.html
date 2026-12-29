@@ -102,8 +102,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Cálculo de engranajes <span>paso a paso</span></h1>
-  <p class="sub">Calcula un par de engranajes rectos o helicoidales: diámetros, recubrimiento, interferencia, fuerzas y resistencia del diente. Las ruedas salen dibujadas a escala y en movimiento. Para conectar varias etapas o planetarios está la <a href="../trenes-de-engranajes/">calculadora de trenes de engranajes</a>, y para dimensionar el eje, la <a href="../calculadora-vigas/">calculadora de vigas</a> y el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Elige dientes y módulo de un par de engranajes y obtén su geometría, sus fuerzas y si el diente resiste, con las ruedas en movimiento.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -152,9 +152,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
-    <h2>Ejemplos</h2>
+  <section id="datos" aria-label="Datos">
     <div class="row">
       <div><label for="ej">Problema resuelto</label><select id="ej"><option value="">Elegir…</option>
         <option value="recto">Reductor de dientes rectos</option>
@@ -164,7 +165,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <option value="lewis">Comprobación con Lewis</option>
       </select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
 
     <div>
       <h2>Geometría</h2>

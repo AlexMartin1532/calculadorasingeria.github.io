@@ -70,9 +70,9 @@ function pintarKpis() {
   let h = '';
   const s = sol;
   if (s) {
-    h = kpi(N(s.u, 3), 'Relación i') + kpi(N(s.A, 2) + MM, 'Distancia entre ejes') + kpi(fmt(s.ea + (s.eb || 0), 2), s.eb ? 'Recubrimiento total ε' : 'Recubrimiento ε', s.ea + (s.eb || 0) < 1.2);
-    if (s.T1) h += kpi(F(s.Ft) + NE, 'F<sub>t</sub>') + kpi(F(s.Fr) + NE, 'F<sub>r</sub>') + (s.an && s.Fa > 0 ? kpi(F(s.Fa) + NE, 'F<sub>a</sub>') : '') + kpi(F(s.T2) + NM, 'Par de salida')
-      + kpi(fmt(Math.min(...s.SF), 2), 'S<sub>F</sub> a flexión', Math.min(...s.SF) < s.c.sfm) + kpi(fmt(Math.min(...s.SH), 2), 'S<sub>H</sub> a contacto', Math.min(...s.SH) < s.c.shm);
+    h = kpi(N(s.u, 3), 'Relación de transmisión, i') + kpi(N(s.A, 2) + MM, 'Distancia entre ejes') + kpi(fmt(s.ea + (s.eb || 0), 2), s.eb ? 'Recubrimiento total ε' : 'Recubrimiento ε', s.ea + (s.eb || 0) < 1.2);
+    if (s.T1) h += kpi(F(s.Ft) + NE, 'Fuerza tangencial, F<sub>t</sub>') + kpi(F(s.Fr) + NE, 'Fuerza radial, F<sub>r</sub>') + (s.an && s.Fa > 0 ? kpi(F(s.Fa) + NE, 'Fuerza axial, F<sub>a</sub>') : '') + kpi(F(s.T2) + NM, 'Par de salida')
+      + kpi(fmt(Math.min(...s.SF), 2), 'Seguridad a flexión, S<sub>F</sub>', Math.min(...s.SF) < s.c.sfm) + kpi(fmt(Math.min(...s.SH), 2), 'Seguridad a contacto, S<sub>H</sub>', Math.min(...s.SH) < s.c.shm);
   }
   $('kpis').innerHTML = h;
 }

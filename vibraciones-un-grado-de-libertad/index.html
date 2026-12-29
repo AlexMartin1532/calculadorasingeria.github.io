@@ -121,8 +121,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Vibraciones de un grado de libertad <span>paso a paso</span></h1>
-  <p class="sub">Calcula la respuesta de un sistema masa-muelle-amortiguador: vibración libre, amortiguada y forzada por una fuerza, un desequilibrio o el movimiento de la base. Tienes la animación, las gráficas, la curva de resonancia y la resolución completa. Para sacar la rigidez de una viga puedes usar también la <a href="../calculadora-vigas/">calculadora de vigas</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Escribe masa, rigidez y amortiguamiento y mira cómo se mueve el sistema, solo o con una fuerza que lo empuja.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -172,8 +172,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
+  <section id="datos" aria-label="Datos">
     <h2>Tipo de vibración</h2>
     <div class="modos" role="group" aria-label="Tipo de vibración">
       <button type="button" data-modo="lib">Libre</button><button type="button" data-modo="amo">Amortiguada</button><button type="button" data-modo="for">Forzada</button>
@@ -181,7 +183,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
     <div class="row">
       <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="lib">Libre con velocidad inicial</option><option value="amo">Libre amortiguada</option><option value="dec">Amortiguamiento a partir de una medida</option><option value="crit">Amortiguamiento crítico</option><option value="sob">Sobreamortiguada</option><option value="fue">Fuerza armónica por encima de la resonancia</option><option value="res">Resonancia sin amortiguamiento</option><option value="bat">Pulsaciones (batimiento)</option><option value="mot">Motor desequilibrado sobre una viga</option><option value="cam">Vehículo en una carretera ondulada</option><option value="ais">Apoyos antivibratorios para un 10 %</option></select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
 
     <h2>Masa y rigidez</h2>
     <div class="row">

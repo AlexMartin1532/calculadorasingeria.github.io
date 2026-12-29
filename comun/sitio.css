@@ -83,8 +83,6 @@
 :is(main,.calc).movil>section:not(#res){order:2;margin:10px 0 22px}
 :is(main,.calc).movil #errores:not(:empty){position:sticky;top:0;z-index:5}
 :is(main,.calc).movil .kpis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-:is(main,.calc).movil .kpi{padding:7px 8px 7px 0}
-:is(main,.calc).movil .kpi b{font-size:20px}
 }
 /* Bloques de datos que se pueden plegar */
 .plegar{border-top:0;padding:0;margin:0}
@@ -129,3 +127,81 @@ body:has(.hist:not(.vacio)){padding-bottom:calc(60px + env(safe-area-inset-botto
 .aviso-hist{bottom:76px;white-space:nowrap}
 }
 @media print{.hist,.salto{display:none}}
+
+/* ---------- Diseño común de las calculadoras ---------- */
+/* Cabecera corta: la herramienta empieza cuanto antes */
+#contenido>header{padding:20px 0 6px}
+#contenido>header h1{font-size:clamp(26px,3.3vw,38px);line-height:1.1;text-wrap:balance}
+#contenido>header .sub{margin-top:6px;font-size:17px;line-height:1.45;max-width:78ch}
+.entrada{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.entrada>*{margin:0;min-height:44px}
+.entrada .probar{padding:0 18px}
+.entrada .volver{padding:0 14px}
+.ayuda{font:600 15px/1 Archivo,system-ui,sans-serif;background:none;color:var(--ink);border:1.5px solid var(--line);padding:0 14px;cursor:pointer}
+.ayuda:hover{border-color:var(--ink)}
+.ayuda[aria-expanded=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* La ayuda se abre con los botones de la cabecera; cerrada no ocupa sitio */
+#contenido .guia:not([open]){display:none}
+/* Ejemplos a la vista, en vez de escondidos en una lista (los crea interfaz.js a partir de #ej) */
+#contenido div:has(>#ej){display:none}
+#contenido .row:has(>div>#ej):not(:has(>div:nth-child(2))){display:none}
+.ejemplos{display:flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 0;overflow-x:auto;scrollbar-width:thin}
+.ejemplos>span{flex:none;font-weight:700;font-size:15px;white-space:nowrap}
+.ejemplos button{flex:none;font:600 14px/1.2 Archivo,system-ui,sans-serif;min-height:40px;padding:0 13px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.ejemplos button:hover{border-color:var(--ink)}
+.ejemplos button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ejemplos :focus-visible{outline-offset:-3px}
+#nota-ej{margin:8px 0 0;max-width:90ch}
+#nota-ej:empty{display:none}
+@media(min-width:861px){.ejemplos{flex-wrap:wrap}}
+/* Los datos, en un panel propio */
+#contenido .calc{padding-top:16px;align-items:start}
+#contenido .calc>#datos{background:var(--soft);border:1.5px solid var(--line);border-top:4px solid var(--ink);padding:14px 16px 18px;min-width:0}
+#contenido #datos h2{border-top:0;padding-top:0;font-size:18px}
+#contenido #datos>h2:not(:first-child),#contenido #datos>:is(div,details)>h2:first-child{border-top:1.5px solid var(--line);padding-top:12px;margin-top:16px}
+#contenido #datos>:is(div,details):first-child>h2:first-child{border-top:0;margin-top:0;padding-top:0}
+#contenido #datos>.row:first-child:has(#ej)+h2,#contenido #datos>.row:first-child:has(#ej)+div>h2:first-child{border-top:0;margin-top:0;padding-top:0}
+#contenido #datos .plegar{border-top:1.5px solid var(--line);margin-top:12px;padding-top:4px}
+#contenido #datos .plegar h2{margin-bottom:0}
+#contenido #datos :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){background:var(--bg)}
+#contenido #datos .modos button[aria-pressed=false],#contenido #datos .seg button[aria-pressed=false]{background:var(--bg)}
+/* sobre el gris del panel, el rojo se oscurece un poco para que se lea */
+:root:not([data-theme=dark]) #contenido :is(#datos,.kpi){--red:#d50028}
+/* Resultados: el principal manda y los demás lo acompañan */
+#contenido #res .kpis{border-top:0;gap:8px}
+#contenido #res .kpi{background:var(--soft);padding:10px 12px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
+#contenido #res .kpi b{font-size:22px;white-space:normal;overflow-wrap:anywhere}
+#contenido #res .kpi b:first-child{order:1}
+#contenido #res .kpis{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}
+#contenido #res .kpi small{line-height:1.35}
+#contenido #res .kpi:is(.main,:first-child:not(:has(~.main))){background:var(--ink);color:var(--bg)}
+#contenido #res .kpi:is(.main,:first-child:not(:has(~.main))) :is(b,small){color:inherit}
+#contenido #res .kpi:is(.main,:first-child:not(:has(~.main))) b{font-size:24px}
+#contenido #res .kpi.mal:is(.main,:first-child){background:#e4002b;color:#fff}
+/* Ir de una parte a otra sin perderse, en el móvil */
+.saltos{display:none}
+@media(max-width:860px){
+#contenido>header{padding-top:16px}
+#contenido>header .sub{font-size:16px}
+.entrada .probar{flex:1 1 100%;justify-content:center}
+.entrada .ayuda{flex:1}
+.ejemplos{margin-right:-18px;padding-right:18px}
+.saltos{display:flex;position:sticky;top:0;z-index:30;margin-top:12px;background:var(--bg);border-block:1.5px solid var(--ink)}
+.saltos a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font:600 14px/1 Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.saltos a[aria-current]{border-bottom-color:var(--red);color:var(--red)}
+#datos,#kpis,#t-tres,#det,#teoria{scroll-margin-top:62px}
+:is(main,.calc).movil #errores:not(:empty){top:48px}
+}
+@media print{.saltos,.ejemplos,.entrada{display:none}}
+:root :is(input,select)[aria-invalid=true]{border:2px solid var(--red)}
+/* En el móvil, las tablas de estados reparten el ancho para que quepan cinco cifras */
+@media(max-width:480px){
+#contenido .calc>#datos{padding-inline:10px}
+#contenido #ted{table-layout:fixed;width:100%}
+#contenido #ted :is(td,th):first-child{width:22px}
+#contenido #ted :is(td,th):nth-child(2){width:32%}
+#contenido #ted :is(td,th):last-child{width:34px}
+#contenido #ted :is(td,th){padding-inline:2px}
+#contenido #ted .rerr td{width:auto}
+#contenido #ted .del{min-width:30px;padding:0}
+}

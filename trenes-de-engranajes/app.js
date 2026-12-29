@@ -85,7 +85,7 @@ const kpi = (v, t) => `<div class="kpi"><b>${v}</b><small>${t}</small></div>`;
 function pintarKpis() {
   if (!sol) { $('kpis').innerHTML = ''; return; }
   const s = sol, ne = s.v.get(s.ent), ns = s.v.get(s.sal);
-  let h = kpi(isFinite(s.i) ? N(s.i, 4) : '—', `Relación i = n<sub>${ROM[s.ent]}</sub>/n<sub>${ROM[s.sal]}</sub>`) + kpi(V(ne) + '<i> rpm</i>', `Entrada, eje ${ROM[s.ent]} ${signo(ne)}`) + kpi(V(ns) + '<i> rpm</i>', `Salida, eje ${ROM[s.sal]} ${signo(ns)}`);
+  let h = kpi(isFinite(s.i) ? N(s.i, 4) : '—', `Relación de transmisión, i = n<sub>${ROM[s.ent]}</sub>/n<sub>${ROM[s.sal]}</sub>`) + kpi(V(ne) + '<i> rpm</i>', `Entrada, eje ${ROM[s.ent]} ${signo(ne)}`) + kpi(V(ns) + '<i> rpm</i>', `Salida, eje ${ROM[s.sal]} ${signo(ns)}`);
   if (ne && ns && s.ent !== s.sal) h += kpi(ne * ns > 0 ? 'Igual' : 'Contrario', 'Sentido de la salida');
   if (s.T && s.T.has(s.sal)) h += kpi(F(Math.abs(s.T.get(s.sal))) + '<i> N·m</i>', 'Par de salida' + (s.sinPerdidas ? ' (sin pérdidas)' : ''));
   $('kpis').innerHTML = h;

@@ -111,8 +111,8 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
 <main id="contenido">
 <header><div class="wrap">
   <h1>Punto de funcionamiento de una bomba y cavitación <span>paso a paso</span></h1>
-  <p class="sub">Escribe la curva de la bomba y los datos de la instalación, y obtén el caudal y la altura de trabajo, el rendimiento, la potencia y el NPSH disponible, para saber si la bomba cavita. Con bombas en serie o en paralelo, cambio de velocidad y regulación del caudal.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Escribe la curva de la bomba y la instalación y obtén el caudal que dará, la potencia que gasta y si cavita.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -173,14 +173,15 @@ main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
+  <section id="datos" aria-label="Datos">
     <h2>Bomba</h2>
     <div class="row">
       <div style="grid-column:span 2"><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="elegir">Elegir entre cuatro bombas</option><option value="pozo">Llenar un depósito elevado</option><option value="examen">Curvas dadas por ecuación</option><option value="cav">Agua caliente a 1500 m: cavita</option><option value="par">Dos bombas en paralelo</option><option value="serie">Dos bombas en serie</option><option value="vel">Cambio de velocidad de giro</option><option value="caldera">Alimentación de una caldera</option></select></div>
       <div><label for="uq">Caudal en</label><select id="uq"><option value="m3h">m³/h</option><option value="ls">L/s</option><option value="lmin">L/min</option><option value="m3s">m³/s</option></select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
     <div class="pest" id="pest" role="group" aria-label="Bomba que se edita"></div>
     <div class="row" id="de-varias" hidden><div><label for="nom">Nombre de esta bomba</label><input id="nom" type="text" maxlength="20" autocomplete="off"></div><button type="button" id="quitar">Quitar esta bomba</button></div>
     <div class="modos" role="group" aria-label="Cómo se da la curva de la bomba">

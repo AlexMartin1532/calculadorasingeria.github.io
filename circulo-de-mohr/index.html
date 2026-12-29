@@ -59,8 +59,31 @@ td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:
 .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
 .leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
 .figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+@media(min-width:1000px){.figs:not(.una){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.boceto{display:block;width:100%;max-width:300px;margin:4px auto 8px}
+.boceto text{font-size:13px;font-weight:600}.boceto .n{font-size:17px;font-weight:700}.boceto .t{font-size:17px;font-weight:700;fill:var(--teal)}
+.taller{border:1.5px solid var(--ink);padding:14px;margin:4px 0 14px}
+.taller .sv{border:0;background:none}
+.guiado{display:flow-root;margin-bottom:10px}
+.pasitos{display:flex;gap:6px;margin-bottom:12px}
+.pasitos button{flex:1;max-width:44px;min-height:34px;padding:0;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;cursor:pointer}
+.pasitos button.hecho{border-color:var(--ink)}
+.pasitos button[aria-current]{background:#e4002b;border-color:#e4002b;color:#fff}
+.expl{min-height:124px;max-width:70ch}
+.expl h3{margin:0 0 4px;font-size:20px;font-stretch:112%;font-weight:800}
+.expl p{margin:0 0 6px}
+.expl .r{color:var(--red);font-weight:700}.expl .o{color:var(--ora);font-weight:700}.expl .b{color:var(--blue);font-weight:700}.expl .t{color:var(--teal);font-weight:700}
+.expl .aparte{display:block;margin:6px 0;overflow-x:auto;overflow-y:hidden}
+.gm{display:flex;gap:10px;margin-top:6px}
+.giro{flex-wrap:wrap;align-items:end}.giro .cg{width:96px}.giro .cr{flex:1 1 240px}
+.ir{display:flex;gap:6px;flex-wrap:wrap}
+.ir button{min-height:44px;border:1.5px solid var(--ink);background:none;padding:0 12px;font-weight:600;font-size:15px;cursor:pointer}
+.ir button:hover{background:var(--ink);color:var(--bg)}
+.resumen{font-size:18px;line-height:1.5;margin:0 0 12px;max-width:68ch}
+@media(max-width:860px){.taller{padding:12px 10px}.expl{min-height:150px}}
 .fig{position:relative}
 .fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+#mas{margin-top:4px}
 svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
 .sv{border:1.5px solid var(--line)}
@@ -109,8 +132,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Círculo de Mohr y tensiones principales <span>paso a paso</span></h1>
-  <p class="sub">Escribe el estado de tensiones de un punto y obtén las tensiones y direcciones principales, el cortante máximo, el elemento girado y los criterios de Tresca y von Mises, con el círculo dibujado y la resolución paso a paso. Arrastra sobre el círculo para girar el elemento. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Escribe las tensiones de un punto y mira cómo se construye el círculo, cuánto valen las tensiones principales y en qué cara aparecen.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -118,9 +141,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   <ol>
     <li><b>Elige el tipo de estado</b>«Tensión plana» si solo hay tensiones en el plano xy, como en la superficie de una pieza. «Triaxial (3D)» si conoces las seis componentes.</li>
     <li><b>Escribe las tensiones</b>Tracción positiva y compresión negativa. <span data-tex="\tau _{xy}">τ<sub>xy</sub></span> es positiva si en la cara derecha del elemento va hacia arriba. Puedes usar coma o punto decimal.</li>
-    <li><b>Elige el eje τ como en clase</b>Positivo hacia abajo o hacia arriba. Los resultados son los mismos; cambia solo el dibujo.</li>
-    <li><b>Gira el elemento</b>Escribe θ, mueve la barra o arrastra el punto X′ sobre el círculo. También puedes pulsar una fila de la tabla «Planos» para ir a ese plano.</li>
-    <li><b>Lee los resultados</b>Arriba están las tensiones principales, el ángulo <span data-tex="\theta _{p1}">θ<sub>p1</sub></span>, el cortante máximo y la tensión de von Mises. Si escribes el límite elástico, sale el coeficiente de seguridad.</li>
+    <li><b>Mira cómo se construye</b>«Cómo se construye» dibuja el círculo en siete pasos y señala en el elemento la cara de la que habla cada uno.</li>
+    <li><b>Gira el elemento</b>En «Girar el elemento», escribe θ, mueve la barra o arrastra el punto azul X′ sobre el círculo. También puedes pulsar una fila de la tabla «Planos» para ir a ese plano.</li>
+    <li><b>Lee los resultados</b>Arriba están las tensiones principales, el ángulo <span data-tex="\theta _{p1}">θ<sub>p1</sub></span>, el cortante máximo y la tensión de von Mises. En «Más opciones» puedes escribir el límite elástico, para que salga el coeficiente de seguridad, y poner el eje τ como en clase, hacia abajo o hacia arriba.</li>
     <li><b>Mira los tres círculos</b>En tensión plana también cuenta <span data-tex="\sigma _{z} = 0">σ<sub>z</sub> = 0</span>: el cortante máximo absoluto puede ser mayor que el del plano xy.</li>
     <li><b>Sigue la resolución</b>Está completa al final. «Copiar LaTeX» se lleva las ecuaciones, «Descargar PDF» genera un informe con todo y «Copiar enlace» crea un enlace que abre este mismo problema.</li>
   </ol>
@@ -158,9 +181,11 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
-    <h2>Estado de tensiones</h2>
+  <section id="datos" aria-label="Datos">
+    <h2>Tensiones del punto</h2>
     <div class="modos" role="group" aria-label="Tipo de estado">
       <button type="button" data-modo="2d">Tensión plana</button><button type="button" data-modo="3d">Triaxial (3D)</button>
     </div>
@@ -175,28 +200,28 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <option value="tri2">Triaxial con σz principal</option>
       </select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
-    <div class="row">
-      <div><label for="u">Unidad de tensión</label><select id="u"><option value="MPa">MPa (N/mm²)</option><option value="kPa">kPa</option><option value="GPa">GPa</option><option value="ksi">ksi</option><option value="psi">psi</option><option value="kgcm">kgf/cm²</option></select></div>
-      <div class="c2"><label for="conv">Eje τ del círculo</label><select id="conv"><option value="abajo">Positivo hacia abajo</option><option value="arriba">Positivo hacia arriba</option></select></div>
+    <div class="c2">
+      <svg class="boceto" viewBox="0 0 300 172" role="img" aria-label="Elemento con sigma x saliendo por la cara derecha, sigma y por la de arriba y tau xy hacia arriba en la cara derecha: así son positivas">
+        <defs><marker id="bf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker><marker id="bt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--teal)"/></marker></defs>
+        <rect x="113" y="57" width="74" height="74" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>
+        <path d="M187 57V131" stroke="var(--red)" stroke-width="4"/><path d="M113 57H187" stroke="var(--ora)" stroke-width="4"/>
+        <g stroke="var(--ink)" stroke-width="2" marker-end="url(#bf)"><path d="M204 94H242"/><path d="M96 94H58"/><path d="M150 40V12"/><path d="M150 141V166"/></g>
+        <g stroke="var(--teal)" stroke-width="2" marker-end="url(#bt)"><path d="M196 122V66"/><path d="M104 66V122"/><path d="M122 48H178"/><path d="M178 140H122"/></g>
+        <text x="248" y="99" class="n">σ<tspan dy="4" font-size="10">x</tspan></text><text x="160" y="20" class="n">σ<tspan dy="4" font-size="10">y</tspan></text><text x="203" y="66" class="t">τ<tspan dy="4" font-size="10">xy</tspan></text>
+        <text x="214" y="122" style="fill:var(--red)">cara x</text><text x="106" y="50" text-anchor="end" style="fill:var(--ora)">cara y</text>
+      </svg>
+      <p class="hint">Así son positivas. Si una flecha de tu problema va al revés, escríbela con signo menos.</p>
     </div>
-
-    <h2>Datos</h2>
     <div class="row">
       <div><label for="sx">σx</label><input id="sx" type="text" inputmode="decimal"></div>
       <div><label for="sy">σy</label><input id="sy" type="text" inputmode="decimal"></div>
       <div class="c3"><label for="sz">σz</label><input id="sz" type="text" inputmode="decimal"></div>
+      <div class="c2"><label for="txy">τxy</label><input id="txy" type="text" inputmode="decimal"></div>
     </div>
-    <div class="row">
-      <div><label for="txy">τxy</label><input id="txy" type="text" inputmode="decimal"></div>
-      <div class="c3"><label for="tyz">τyz</label><input id="tyz" type="text" inputmode="decimal"></div>
-      <div class="c3"><label for="txz">τxz</label><input id="txz" type="text" inputmode="decimal"></div>
-    </div>
-    <div class="c2">
-      <div class="row">
-        <div><label for="th">Giro θ (°, antihorario)</label><input id="th" type="text" inputmode="decimal"></div>
-        <div style="grid-column:span 2"><label for="thr">Mover θ</label><input id="thr" type="range" min="-90" max="90" step="0.5"></div>
-      </div>
+    <div class="row c3">
+      <div><label for="txy3">τxy</label><input id="txy3" type="text" inputmode="decimal"></div>
+      <div><label for="tyz">τyz</label><input id="tyz" type="text" inputmode="decimal"></div>
+      <div><label for="txz">τxz</label><input id="txz" type="text" inputmode="decimal"></div>
     </div>
     <div class="c3">
       <p class="hint">Opcional: plano de normal n (componentes, no hace falta que sea unitario).</p>
@@ -206,27 +231,47 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <div><label for="nz">nz</label><input id="nz" type="text" inputmode="decimal" placeholder="1"></div>
       </div>
     </div>
-    <div class="row">
-      <div><label for="fy">Límite elástico fy (opcional)</label><input id="fy" type="text" inputmode="decimal" placeholder="Por ejemplo 275"></div>
-    </div>
-
-    <h2>Dibujo</h2>
-    <div class="chk">
-      <label class="c2"><input type="checkbox" id="o-c3"> Los tres círculos (con σz = 0)</label>
-      <label><input type="checkbox" id="o-ang"> Ángulos en el círculo</label>
-      <label><input type="checkbox" id="o-val"> Valores en el elemento</label>
-    </div>
+    <details class="plegar" id="mas"><summary><h2>Más opciones <span class="res" id="mas-res"></span></h2></summary>
+      <div class="row">
+        <div><label for="u">Unidad de tensión</label><select id="u"><option value="MPa">MPa (N/mm²)</option><option value="kPa">kPa</option><option value="GPa">GPa</option><option value="ksi">ksi</option><option value="psi">psi</option><option value="kgcm">kgf/cm²</option></select></div>
+        <div><label for="fy">Límite elástico fy</label><input id="fy" type="text" inputmode="decimal" placeholder="Por ejemplo 275"></div>
+      </div>
+      <div class="row c2">
+        <div><label for="conv">Eje τ del círculo</label><select id="conv"><option value="abajo">Positivo hacia abajo</option><option value="arriba">Positivo hacia arriba</option></select></div>
+      </div>
+      <div class="chk">
+        <label class="c2"><input type="checkbox" id="o-c3"> Los tres círculos (con σz = 0)</label>
+        <label class="c2"><input type="checkbox" id="o-ang"> Ángulos en el círculo</label>
+        <label><input type="checkbox" id="o-val"> Valores en el elemento</label>
+      </div>
+    </details>
   </section>
 
   <section aria-label="Resultados" id="res">
     <div class="acciones" id="acciones"></div>
     <div id="error" class="err antes" hidden role="alert"></div>
+    <p class="resumen antes" id="resumen"></p>
     <div class="kpis antes" id="kpis"></div>
-    <div class="leg antes" id="leg"></div>
-    <div class="figs antes">
-      <div class="fig"><h3 id="t-mohr">Círculo de Mohr</h3><svg id="sv-mohr" class="sv" role="img" aria-label="Círculo de Mohr"></svg><div class="lect" id="lect" hidden aria-live="polite"></div></div>
-      <div class="fig"><h3 id="t-el">Elemento</h3><svg id="sv-el" class="sv" role="img" aria-label="Elemento con sus tensiones"></svg>
-        <div class="seg" id="vista" role="group" aria-label="Elemento que se dibuja"></div>
+    <div class="taller antes">
+      <div class="modos c2" id="ver" role="group" aria-label="Qué se ve en el dibujo">
+        <button type="button" data-ver="construir">Cómo se construye</button><button type="button" data-ver="girar">Girar el elemento</button>
+      </div>
+      <div class="guiado" id="guiado">
+        <div class="pasitos" id="pasitos"></div>
+        <div class="expl" id="expl" aria-live="polite"></div>
+        <div class="gm" id="g-nav"><button type="button" class="btn-sec" id="p-ant">Anterior</button><button type="button" class="btn-pri" id="p-sig">Siguiente</button></div>
+        <div class="gm giro" id="g-giro">
+          <div class="cg"><label for="th">Giro θ (°)</label><input id="th" type="text" inputmode="decimal"></div>
+          <div class="cr"><label for="thr">Mueve la barra, o arrastra el punto azul del círculo</label><input id="thr" type="range" min="-90" max="90" step="0.5"></div>
+          <div class="ir" role="group" aria-label="Ir a un plano"><button type="button" data-ir="0">Sin girar</button><button type="button" data-ir="p">Principales</button><button type="button" data-ir="s">Cortante máximo</button></div>
+        </div>
+      </div>
+      <div class="leg" id="leg"></div>
+      <div class="figs">
+        <div class="fig"><h3 id="t-el">Elemento</h3><svg id="sv-el" class="sv" role="img" aria-label="Elemento con sus tensiones"></svg>
+          <div class="seg c3" id="vista" role="group" aria-label="Elemento que se dibuja"></div>
+        </div>
+        <div class="fig"><h3 id="t-mohr">Círculo de Mohr</h3><svg id="sv-mohr" class="sv" role="img" aria-label="Círculo de Mohr"></svg><div class="lect" id="lect" hidden aria-live="polite"></div></div>
       </div>
     </div>
     <p class="hint antes" id="avisos"></p>

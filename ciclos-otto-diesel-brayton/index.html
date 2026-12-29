@@ -34,7 +34,7 @@ h1 span{color:var(--red)}
 .sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
 .sub a{color:var(--ink)}
 .calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
-@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}#res{order:-1}}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
 label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
@@ -127,8 +127,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Ciclos Otto, Diesel y Brayton: <span>rendimiento paso a paso</span></h1>
-  <p class="sub">Elige un ciclo de aire estándar, escribe sus datos y obtén los estados, el calor y el trabajo de cada proceso, el rendimiento y los diagramas p-v y T-s, con la resolución paso a paso. También tienes las <a href="../tablas-vapor-agua/">tablas de vapor</a>, la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Elige un ciclo, escribe sus datos y obtén los estados, el rendimiento y los diagramas p-v y T-s.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -189,8 +189,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
-<div class="wrap"><div class="calc">
-  <section aria-label="Datos del ciclo">
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Datos del ciclo">
     <h2>Ciclo</h2>
     <div class="ciclos" role="group" aria-label="Tipo de ciclo">
       <button type="button" data-ciclo="otto">Otto</button><button type="button" data-ciclo="diesel">Diesel</button><button type="button" data-ciclo="mixto">Mixto</button><button type="button" data-ciclo="brayton">Brayton</button>
@@ -207,7 +209,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <option value="regen">Brayton con regenerador</option>
       </select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
 
     <h2>Modelo y unidades</h2>
     <div class="row">
@@ -258,9 +259,9 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </section>
 
   <section aria-label="Diagramas y resultados" id="res">
-    <div class="acciones" id="acciones"></div>
-    <div id="error" class="err" hidden role="alert"></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="acciones antes" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
     <div class="leg"><span class="lr">Entra calor</span><span class="lbl">Sale calor</span><span class="ld">Compresión y expansión</span><span class="lo" id="leg-reg" hidden>Regenerador (interno)</span><span class="lx">Líneas auxiliares</span></div>
     <div class="figs">
       <div class="fig"><h3>Diagrama p-v</h3><svg id="sv-pv" class="sv" role="img" aria-label="Diagrama presión-volumen del ciclo"></svg><div class="lect" id="lect-pv" hidden aria-live="polite"></div></div>

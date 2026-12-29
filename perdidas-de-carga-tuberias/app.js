@@ -86,7 +86,7 @@ function pintar() {
   const s = sol, k = (v, t, u) => `<div class="kpi"><b>${v}${u ? `<i> ${u}</i>` : ''}</b><small>${t}</small></div>`, [w, wu] = H.pot(s.P);
   const kh = k(fmt(s.h), 'Pérdida de carga h<sub>L</sub>', 'm'), kq = k(pasaQ(s.Q), 'Caudal Q', qUni()[1]), kd = k(fmt(s.D * 1000), 'Diámetro interior necesario', 'mm');
   $('kpis').innerHTML = (s.modo === 'h' ? kh : s.modo === 'q' ? kq : kd + (s.com ? k(esc(s.com.n), `Tubo comercial (interior ${fmt(s.com.di)} mm)`) : ''))
-    + k(conU(H.presion(s.dpL)), 'Δp por rozamiento') + (s.c.dz ? k(conU(H.presion(s.dp)), 'p<sub>1</sub> − p<sub>2</sub>, con el desnivel') : '')
+    + k(conU(H.presion(s.dpL)), 'Caída de presión por rozamiento, Δp') + (s.c.dz ? k(conU(H.presion(s.dp)), 'Diferencia de presión con el desnivel, p<sub>1</sub> − p<sub>2</sub>') : '')
     + k(fmt(s.V), 'Velocidad V', 'm/s') + k(fmt(s.Re), `Reynolds, ${REG[s.reg]}`) + k(fmt(s.f), 'Factor de fricción f') + (s.modo === 'h' ? '' : kh) + k(fmt(w, 3), 'Potencia perdida', wu);
   $('avisos').innerHTML = s.avisos.map((a) => `<p>${esc(a)}</p>`).join('');
   const fila = (n, K, h, cl = '') => `<tr class="${cl}"><td>${esc(n)}</td><td>${K}</td><td>${fmt(h, 3)}</td><td>${H.presion(s.c.rho * H.G * h)}</td><td>${fmt(100 * h / s.h, h / s.h < 0.1 ? 2 : 3)} %</td></tr>`;

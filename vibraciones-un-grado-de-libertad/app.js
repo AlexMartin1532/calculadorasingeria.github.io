@@ -87,23 +87,23 @@ function pintarKpis() {
   if (!sol) { $('kpis').innerHTML = ''; return; }
   const k = (v, un, t, cl = '') => `<div class="kpi ${cl}"><b>${v}${un ? `<i> ${un}</i>` : ''}</b><small>${t}</small></div>`;
   const s = sol, u = esc(U());
-  let h = k(F3(s.wn), 'rad/s', `ω<sub>n</sub> (${F3(s.fn)} Hz)`);
+  let h = k(F3(s.wn), 'rad/s', `Frecuencia natural, ω<sub>n</sub> (${F3(s.fn)} Hz)`);
   if (state.modo === 'for') {
-    h += k(F3(s.r), '', 'r = ω/ω<sub>n</sub>', !s.reso && s.r > 0.8 && s.r < 1.2 ? 'mal' : '') + k(F3(s.z), '', `ζ, ${s.regTxt.toLowerCase()}`);
+    h += k(F3(s.r), '', 'Relación de frecuencias, r = ω/ω<sub>n</sub>', !s.reso && s.r > 0.8 && s.r < 1.2 ? 'mal' : '') + k(F3(s.z), '', `Amortiguamiento ζ, ${s.regTxt.toLowerCase()}`);
     if (s.reso) h += k('∞', '', 'Amplitud X (resonancia)', 'mal') + k(enU(PI * s.Feq / s.k), u, 'Aumento por ciclo', 'mal');
     else {
       h += k(enU(s.X), u, 'Amplitud X permanente') + k(F3(s.fi * 180 / PI), '°', 'Desfase φ');
       h += k(F3(s.TR), '', state.f.exc === 'b' ? 'Transmisibilidad X/Y' : 'Transmisibilidad F<sub>T</sub>/F<sub>0</sub>') + k(F3(s.FT), 'N', state.f.exc === 'b' ? 'Fuerza sobre la masa' : 'Fuerza al suelo F<sub>T</sub>');
       if (state.f.exc === 'b') h += k(enU(s.Z), u, 'Recorrido relativo Z');
-      if (s.ais) h += k(F3(s.ais.k / 1000), 'kN/m', `k para T<sub>R</sub> = ${N(s.ais.T * 100)} %`);
+      if (s.ais) h += k(F3(s.ais.k / 1000), 'kN/m', `Rigidez k para T<sub>R</sub> = ${N(s.ais.T * 100)} %`);
     }
   } else {
     h += k(F3(s.T), 's', 'Periodo T<sub>n</sub>');
-    if (state.modo === 'amo') h += k(F3(s.z), '', `ζ, ${s.regTxt.toLowerCase()}`) + k(F3(s.cc), 'N·s/m', 'c crítico');
+    if (state.modo === 'amo') h += k(F3(s.z), '', `Amortiguamiento ζ, ${s.regTxt.toLowerCase()}`) + k(F3(s.cc), 'N·s/m', 'Amortiguamiento crítico, c');
     if (s.reg === 'sin') h += k(enU(s.H.A), u, 'Amplitud X') + k(enU(s.vm), u + '/s', 'Velocidad máxima') + k(enU(s.am), u + '/s²', 'Aceleración máxima');
-    if (s.reg === 'sub') h += k(F3(s.wd), 'rad/s', 'ω<sub>d</sub>') + k(F3(s.dl), '', 'Decremento δ') + k(F3(s.t5), 's', 'Tiempo hasta el 5 %');
+    if (s.reg === 'sub') h += k(F3(s.wd), 'rad/s', 'Frecuencia amortiguada, ω<sub>d</sub>') + k(F3(s.dl), '', 'Decremento δ') + k(F3(s.t5), 's', 'Tiempo hasta el 5 %');
   }
-  if (s.inst) h += k(enU(s.inst.x), u, `x en t = ${N(s.inst.t)} s`);
+  if (s.inst) h += k(enU(s.inst.x), u, `Posición x en t = ${N(s.inst.t)} s`);
   $('kpis').innerHTML = h;
 }
 const CURVAS = {
