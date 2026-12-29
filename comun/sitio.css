@@ -191,6 +191,7 @@ body:has(.hist:not(.vacio)){padding-bottom:calc(60px + env(safe-area-inset-botto
 .saltos a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font:600 14px/1 Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
 .saltos a[aria-current]{border-bottom-color:var(--red);color:var(--red)}
 #datos,#kpis,#t-tres,#det,#teoria{scroll-margin-top:62px}
+.calc{scroll-margin-top:46px}
 :is(main,.calc).movil #errores:not(:empty){top:48px}
 }
 @media print{.saltos,.ejemplos,.entrada{display:none}}
