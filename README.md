@@ -53,6 +53,9 @@ node generar.js --comprobar              # falla si falta algo por traducir o po
 ```
 
 - **Traducir otra calculadora:** añadir su carpeta y su dirección en inglés a `paginas` en `en/idioma.json`, ejecutar `--faltan` y escribir las traducciones en `en/<carpeta>.json` (los textos comunes, en `en/comun.json`). `null` deja el texto como está. `${0}` y `<0>` son los huecos y enlaces del original. Mientras no se traduce, los enlaces en inglés llevan a la página española con la marca «(ES)».
+- **Palabras que también son nombres internos** (`sal`, `hueco`…): usar la clave `html|palabra`. Se aplica a los textos, pero no a las cadenas de los scripts que son solo esa palabra. Un trozo suelto como `' y '` se traduce con sus espacios en la clave.
+- **En los scripts en español:** escribir frases enteras (`cond ? 'Respuesta total' : 'Respuesta libre'`, no pegar trozos) y no decidir nada según un texto visible, porque cambia con el idioma.
+- `node generar.js --faltan --dudas` lista además las palabras sueltas de los scripts que no se han traducido, por si alguna se ve en la página.
 - **Otro idioma:** crear su carpeta con `idioma.json` y sus diccionarios. El generador pone los `hreflang`, el botón de idioma y el sitemap.
 - Capturas con texto: si existe `comun/vistas/<idioma>/<nombre>`, se usa esa.
 - En inglés los números llevan punto decimal, `1,000` se lee como mil y los datos guardados usan una clave aparte acabada en `-en`.

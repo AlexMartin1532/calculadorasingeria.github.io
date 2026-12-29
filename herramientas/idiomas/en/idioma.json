@@ -2,13 +2,94 @@
   "nombre": "English",
   "og": "en_US",
   "punto": true,
-  "comun": ["tema.js", "interfaz.js", "accesible.js", "extras.js", "informe.js", "ecuaciones.js", "teoria.js"],
+  "comun": [
+    "tema.js",
+    "interfaz.js",
+    "accesible.js",
+    "extras.js",
+    "informe.js",
+    "ecuaciones.js",
+    "teoria.js"
+  ],
   "paginas": {
     "calculadora-vigas": "beam-calculator",
     "formulas-vigas": "beam-formulas",
-    "legal": "legal"
+    "legal": "legal",
+    "calculadora-celosias": "truss-calculator",
+    "propiedades-de-secciones": "section-properties-calculator",
+    "circulo-de-mohr": "mohrs-circle-calculator",
+    "calculadora-engranajes": "gear-calculator",
+    "trenes-de-engranajes": "gear-train-calculator",
+    "vibraciones-un-grado-de-libertad": "vibration-calculator",
+    "tablas-vapor-agua": "steam-tables",
+    "ciclo-rankine": "rankine-cycle-calculator",
+    "ciclo-refrigeracion-r134a": "r134a-refrigeration-cycle",
+    "ciclos-otto-diesel-brayton": "otto-diesel-brayton-cycles",
+    "perdidas-de-carga-tuberias": "pipe-pressure-loss-calculator",
+    "punto-funcionamiento-bomba": "pump-operating-point"
   },
-  "reglas": [["máx", "max"], ["mín\\b", "min"], ["\\{,\\}", "."], ["\\\\operatorname\\{sen\\}", "\\sin"], ["\\bsen(?= ?[θαφβ(])", "sin"]],
+  "reglas": [
+    [
+      "máx",
+      "max"
+    ],
+    [
+      "mín\\b",
+      "min"
+    ],
+    [
+      "\\{,\\}",
+      "."
+    ],
+    [
+      "\\\\operatorname\\{sen\\}",
+      "\\sin"
+    ],
+    [
+      "\\bsen(?= ?[θαφβ(])",
+      "sin"
+    ],
+    [
+      "NPSH_d\\b",
+      "NPSH_a"
+    ],
+    [
+      "_\\{ent\\}",
+      "_{in}"
+    ],
+    [
+      "_\\{sal\\}",
+      "_{out}"
+    ],
+    [
+      "_\\{neto\\}",
+      "_{net}"
+    ],
+    [
+      "_\\{bomb\\}",
+      "_{pump}"
+    ],
+    [
+      "_\\{est\\}",
+      "_{st}"
+    ],
+    [
+      "_\\{serie\\}",
+      "_{series}"
+    ],
+    [
+      "\\\\text\\{en(?=[ }])",
+      "\\text{in"
+    ],
+    [
+      "_\\{paralelo\\}",
+      "_{parallel}"
+    ],
+    [
+      "\\\\text\\{ y \\}",
+      "\\text{ and }"
+    ]
+  ],
   "literales": {
     "html2pdf/html2pdf.bundle.min.js": "../../comun/html2pdf/html2pdf.bundle.min.js",
     "es-ES": "en-US",

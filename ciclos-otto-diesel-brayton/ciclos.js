@@ -17,7 +17,7 @@
     if (a === 0) return '0';
     return fmt(x, Math.min(8, Math.max(0, n - 1 - Math.floor(Math.log10(a)))));
   }
-  const fr = (x) => fsig(x, 5).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  const fr = (x) => fsig(x, 5).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');
   const lx = (s) => s.replace(/,/g, '{,}');
   const N = {
     T: (x) => fmt(x, 2), p: (x) => (Math.abs(x) >= 1000 ? fmt(x, 1) : fmt(x, 2)), v: (x) => fsig(x, 5),

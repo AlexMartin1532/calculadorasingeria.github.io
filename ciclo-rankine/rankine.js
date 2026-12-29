@@ -21,7 +21,7 @@
     if (a === 0) return '0';
     return fmt(x, Math.min(9, Math.max(0, n - 1 - Math.floor(Math.log10(a)))));
   }
-  const corto = (x, n = 5) => fsig(x, n).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  const corto = (x, n = 5) => fsig(x, n).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');
   const lx = (s) => s.replace(/,/g, '{,}');
   const H = (x) => lx(fmt(x, 2)), S = (x) => lx(fmt(x, 4)), Vv = (x) => lx(fsig(x, 5)), Fr = (x) => lx(fmt(x, 4));
   const kJ = X`\,\mathrm{kJ/kg}`, kJK = X`\,\mathrm{kJ/(kg\,K)}`, m3 = X`\,\mathrm{m^3/kg}`;
@@ -225,7 +225,7 @@
     if (drenajes.length) {
       P(drenajes.length > 1 ? 'Drenajes de los calentadores cerrados' : 'Drenaje del calentador cerrado');
       for (const k of drenajes.slice().reverse()) {
-        k.dren = nuevo(satL(k.p), `Drenaje del ${k.nom.toLowerCase()}`);
+        k.dren = nuevo(satL(k.p), `Drenaje del ${k.nom.toLowerCase()}`); k.dren.esDren = true;
         txt(`${k.nom}: el vapor extraído se condensa y sale como líquido saturado a $${LP(k.p)}$.`);
         eq(X`h_{${k.dren.n}} = h_f = ${H(k.dren.h)}${kJ}` + (k.tipo === 'cb' ? X`, \qquad v_{${k.dren.n}} = v_f = ${Vv(k.dren.v)}${m3}` : ''));
         if (k.tipo === 'cv') {

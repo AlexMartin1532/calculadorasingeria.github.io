@@ -6,6 +6,9 @@
 <title>Calculadora de celosías por el método de los nudos, paso a paso</title>
 <meta name="description" content="Calcula el esfuerzo de cada barra de una celosía paso a paso, por nudos o por secciones (Ritter): Pratt, Howe, Warren o dibujo libre.">
 <link rel="canonical" href="https://calculadorasingenieria.com/calculadora-celosias/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/calculadora-celosias/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/truss-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/truss-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calculadora de celosías por el método de los nudos, paso a paso">
 <meta property="og:description" content="Calcula el esfuerzo de cada barra de una celosía paso a paso, por nudos o por secciones (Ritter): Pratt, Howe, Warren o dibujo libre.">
@@ -57,6 +60,8 @@ td{padding:3px;border-bottom:1px solid var(--line)}
 .err p{margin:2px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin-bottom:12px}
 .kpi{padding:10px 12px 12px 0}
+:lang(en) #contenido #res .kpi:first-child b{font-size:17px}
+:lang(en) .seg button{padding-inline:2px;font-size:13.5px}
 .kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-stretch:112%;font-weight:800;line-height:1.15}
 .kpi b i{font-style:normal;font-size:15px;font-weight:600}
 .kpi small{color:var(--grey);font-size:14px}
@@ -118,7 +123,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/" aria-current="page">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a><a href="../formulas-vigas/">Fórmulas de vigas</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/" aria-current="page">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a><a href="../formulas-vigas/">Fórmulas de vigas</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav><a class="idioma" href="../en/truss-calculator/" hreflang="en" lang="en">English</a></div></div>
 <main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de celosías por el <span>método de los nudos</span></h1>
@@ -409,9 +414,9 @@ function pintarDatos() {
 $('mat').innerHTML = Object.entries(MAT).map(([k, m]) => `<option value="${k}">${m.n} (E = ${m.E} GPa, f<sub>y</sub> = ${m.fy} MPa)</option>`.replace(/<\/?sub>/g, '')).join('');
 
 function calcular() {
-  const nc = state.barras.filter((b) => b.cable).length, pl = (n, t) => `${n} ${t}${n === 1 ? '' : 's'}`;
-  $('n-nudos').textContent = pl(state.nodos.length, 'nudo'); $('n-barras').textContent = pl(state.barras.length, 'barra'); $('n-esf').textContent = '';
-  $('n-cables').textContent = nc ? pl(nc, 'cable') : 'ninguno'; $('n-perf').textContent = `${(MAT[state.mat] || MAT.s275).n} · ${state.perfiles.length === 1 ? '1 perfil' : state.perfiles.length + ' perfiles'}`;
+  const nc = state.barras.filter((b) => b.cable).length, s = (n) => (n === 1 ? '' : 's'), nb = state.barras.length;
+  $('n-nudos').textContent = `${state.nodos.length} nudo${s(state.nodos.length)}`; $('n-barras').textContent = `${nb} barra${s(nb)}`; $('n-esf').textContent = '';
+  $('n-cables').textContent = nc ? `${nc} cable${s(nc)}` : 'ninguno'; $('n-perf').textContent = `${(MAT[state.mat] || MAT.s275).n} · ${state.perfiles.length === 1 ? '1 perfil' : `${state.perfiles.length} perfiles`}`;
   const m = MAT[state.mat] || MAT.s275, sps = state.perfiles.map((pf) => propsSeccion(pf.sec, pf.dims || DEF[pf.sec]));
   sps.forEach((sp, p) => { const el = $(`p${p}-props`); if (el) el.innerHTML = sp.ok ? `A = <b>${fmt(sp.A)} cm²</b> · I<sub>mín</sub> = <b>${fmt(sp.I)} cm⁴</b> · i<sub>mín</sub> = ${fmt(Math.sqrt(sp.I / sp.A) * 10, 1)} mm` : ''; });
   const c = {
@@ -427,14 +432,14 @@ function calcular() {
   $('cab-props').innerHTML = dcab > 0 ? `A = π·d²/4 = <b>${fmt(c.cable.A, 3)} cm²</b>` : '';
   const r = Cerchas.resolver(c);
   const vacio = !state.nodos.length;
-  const errs = vacio ? [] : [...errSec, ...(r.ok ? [] : r.errores.filter((e) => !/Perfil \d+: el área|El área A/.test(e) || !errSec.length))];
+  const errs = vacio ? [] : [...errSec, ...(r.ok ? [] : r.errores.filter((e) => !errSec.length || !(r.errores.deArea || []).includes(e)))];
   $('errores').innerHTML = errs.length ? `<div class="err" role="alert">${errs.map((e) => `<p>${e}</p>`).join('')}</div>` : '';
   ultimo = { r, c };
   if (!r.ok) { $('kpis').innerHTML = [['Estructura', esc(r.clase || 'incompleta')], ['Mayor tracción', '—'], ['Mayor compresión', '—'], ['Aprovechamiento de la barra más cargada', '—'], ['Mayor desplazamiento', '—']].map(([t, v]) => `<div class="kpi"><small>${t}</small><b>${v}</b><small>&nbsp;</small></div>`).join(''); $('tres').innerHTML = ''; ultimoRitter = null; pintarRitter(); pintarPasos(r.pasos || []); dibujar(); return; }
   const N = r.N, it = N.reduce((a, v, k) => (v > N[a] ? k : a), 0), ic = N.reduce((a, v, k) => (v < N[a] ? k : a), 0);
   let umax = 0; for (let k = 0; k < c.nodos.length; k++) umax = Math.max(umax, Math.hypot(r.u[2 * k], r.u[2 * k + 1]));
   const k = [
-    ['Estructura', r.clase.replace(/hiperestática de grado (\d+)/, 'hiperest. ($1)'), r.flojos.length ? `${r.flojos.length} cable${r.flojos.length > 1 ? 's' : ''} destensado${r.flojos.length > 1 ? 's' : ''}` : ''],
+    ['Estructura', /\d/.test(r.clase) ? `hiperest. (${r.clase.match(/\d+/)[0]})` : r.clase, r.flojos.length ? `${r.flojos.length} cable${r.flojos.length > 1 ? 's' : ''} destensado${r.flojos.length > 1 ? 's' : ''}` : ''],
     ['Mayor tracción', N[it] > 0 ? `${fmt(N[it])} <i>kN</i>` : '—', N[it] > 0 ? `barra ${it + 1}` : '', 't'],
     ['Mayor compresión', N[ic] < 0 ? `${fmt(N[ic])} <i>kN</i>` : '—', N[ic] < 0 ? `barra ${ic + 1}` : '', 'c'],
   ];
@@ -445,7 +450,7 @@ function calcular() {
     const x = r.barras[m], cl = N[m] > 0 ? 't' : N[m] < 0 ? 'c' : '';
     return `<tr><td>${m + 1}</td><td>${b.i + 1}–${b.j + 1}</td><td>${b.cable ? 'cable' : 'P' + (b.p + 1)}</td><td>${fmt(r.geo[m].L, 3)}</td><td class="${cl}">${fmt(N[m])}</td><td class="${cl}">${b.cable ? (r.flojos.includes(m) ? 'Cable destensado' : N[m] > 0 ? 'Cable a tracción' : 'Cable sin carga') : N[m] > 0 ? 'Tracción' : N[m] < 0 ? 'Compresión' : 'Nula'}</td><td>${fmt(x.sigma, 1)}</td><td>${N[m] < 0 && x.Ncr ? fmt(x.Ncr, 1) : '—'}</td><td><div class="bar${x.util > 1 ? ' mal' : ''}" title="${fmt(x.util * 100, 0)} %"><i style="width:${Math.min(100, x.util * 100)}%"></i></div>${fmt(x.util * 100, 0)} %</td></tr>`;
   }).join('');
-  $('n-esf').textContent = pl(c.barras.length, 'barra');
+  $('n-esf').textContent = `${nb} barra${s(nb)}`;
   calcRitter();
   pintarPasos(r.pasos);
   dibujar();
@@ -867,7 +872,7 @@ Informe.boton($('acciones'), () => {
       ['Material', `${esc(m.n)} · E = ${m.E} GPa · f<sub>y</sub> = ${m.fy} MPa`],
       ['Perfiles', state.perfiles.map((pf, p) => `P${p + 1}: ${seccion(pf)}`).join('<br>')],
     ].concat(c.barras.some((b) => b.cable) ? [['Cables', `d = ${esc(coma(state.cab.d))} mm · E = ${esc(coma(state.cab.E))} GPa · f<sub>u</sub> = ${esc(coma(state.cab.fu))} MPa`]] : [])
-      .concat(c.barras.some((b) => b.q) ? [['Cargas q', `Por metro de ${state.qModo === 'proy' ? 'proyección horizontal' : 'barra'}`]] : []),
+      .concat(c.barras.some((b) => b.q) ? [['Cargas q', state.qModo === 'proy' ? 'Por metro de proyección horizontal' : 'Por metro de barra']] : []),
     kpis: [$('kpis')],
     figuras: [[() => vistaDe(false), 'Esfuerzos en kN (azul: tracción; rojo: compresión)']].concat(RC ? [[() => vistaDe(true), `Corte de Ritter por la barra ${ultimoRitter.m + 1}`]] : []), tituloFiguras: 'Dibujo',
     tablas: [['Nudos y cargas', $('tn-nudos')], ['Esfuerzos en las barras', $('tres')]],

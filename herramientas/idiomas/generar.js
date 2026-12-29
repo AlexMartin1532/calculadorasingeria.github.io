@@ -31,7 +31,7 @@ function enEspanol(s, esJS) {
   if (!pal) return false;
   if (!esJS) return true;
   if (/[áéíóúñ¿¡«»]/i.test(t)) return true;
-  if (/^\s*[.#@/]|--|\bvar\(|https?:|[a-z-]+:[^\s]|!important/.test(t) && !/\\text/.test(s)) return false;
+  if (/^\s*[.#@/](?=[\w.#/-])|--|\bvar\(|https?:|[a-z-]+:[^\s]|!important/.test(t) && !/\\text/.test(s)) return false;
   const u = t.replace(/\$[^$]*\$/g, ' ');
   return /\b(de|en|la|el|los|las|con|por|para|una?|sin|del|al|no|es|se)\b/.test(u) || /[A-Za-z]{2,} [a-z]{2,}/.test(u) || /(^|[.:]\s)\s*[A-Z][a-z]{2,}/.test(u) || /\\text\{[^}]*[a-z]{3}/.test(s);
 }
@@ -47,10 +47,12 @@ class Traductor {
   trozo(s, esJS) {
     const k = s.trim();
     if (!k) return s;
+    // «html|palabra»: no se aplica cuando la palabra es una cadena entera de un script, porque ahí es un nombre interno
+    if ((!esJS || k !== this.entera) && Object.hasOwn(this.dic, 'html|' + k)) { this.usados.add('html|' + k); return s.replace(k, () => this.dic['html|' + k] ?? k); }
     if (Object.hasOwn(this.dic, k)) { this.usados.add(k); return s.replace(k, () => this.dic[k] ?? k); }
     const a = this.auto(s);
     if (enEspanol(a, esJS)) this.faltan.push(k);
-    else if (esJS && /^[^\w]*[a-z]{4,}[^\w]*$/.test(k)) this.dudas.add(k);
+    else if (esJS && /^[^\wÀ-ÿ]*[a-zÀ-ÿ]{2,}[^\wÀ-ÿ]*$/i.test(k.replace(/\$\{\d+\}/g, ''))) this.dudas.add(k);
     return a;
   }
   tex(s) { return this.trozoTex(s); }
@@ -60,6 +62,7 @@ class Traductor {
   }
   // Texto con etiquetas (página o cadena de un script)
   html(s, esJS) {
+    this.entera = s.trim();
     const fijos = [];
     const guardar = (x) => { fijos.push(x); return `\u0001${fijos.length - 1}\u0002`; };
     // fórmulas: se traducen aparte
@@ -70,7 +73,7 @@ class Traductor {
     });
     const piezas = []; let i = 0;
     s.replace(ETIQ, (m, p) => { piezas.push(s.slice(i, p), m); i = p + m.length; }); piezas.push(s.slice(i));
-    const attr = (t) => t.replace(ATRIB, (m, a, v, z) => a + this.con(v, [], fijos, esJS) + z);
+    const attr = (t) => (this.idi.punto ? t.replace(/(\svalue="-?\d+),(\d+")/g, '$1.$2') : t).replace(ATRIB, (m, a, v, z) => a + this.con(v, [], fijos, esJS) + z);
     let sal = '', seg = '', tags = [];
     const cerrar = () => { sal += this.con(seg, tags, fijos, esJS); seg = ''; tags = []; };
     piezas.forEach((p, j) => {
@@ -121,21 +124,24 @@ class Traductor {
     const copia = (n, esp) => { let s = '', i = n.start; for (const h of hijos(n)) { if (h.start < i) continue; s += src.slice(i, h.start) + (esp && esp.has(h) ? esp.get(h) : gen(h)); i = h.end; } return s + src.slice(i, n.end); };
     function gen(n) {
       if (n.type === 'Literal' && typeof n.value === 'string') {
+        if (idi.punto && /^[-−]?\d+,\d+$/.test(n.value)) return cita(n.value.replace(',', '.'), src[n.start]); // datos de los ejemplos
         if (idi.literales && Object.hasOwn(idi.literales, n.value)) return cita(idi.literales[n.value], src[n.start]);
         if (/^[a-z0-9]+-v\d$/.test(n.value)) return cita(n.value + '-' + idi.id, src[n.start]); // datos guardados: aparte en cada idioma
         const t = n.value !== n.value.trim() && Object.hasOwn(yo.dic, n.value) ? yo.dic[n.value] : yo.html(n.value, true); // « y » y similares, con sus espacios
         return t === n.value ? src.slice(n.start, n.end) : cita(t, src[n.start]);
       }
+      if (n.type === 'TaggedTemplateExpression') return gen(n.tag) + src.slice(n.tag.end, n.quasi.start) + gen({ ...n.quasi, crudo: true });
       if (n.type === 'TemplateLiteral') {
-        if (n.quasis.some((q) => q.value.cooked == null)) return copia(n);
-        const orig = n.quasis.map((q, i) => q.value.cooked + (i < n.expressions.length ? `\u0003${i}\u0004` : '')).join('');
+        const orig = n.quasis.map((q, i) => (n.crudo ? q.value.raw : q.value.cooked) + (i < n.expressions.length ? `\u0003${i}\u0004` : '')).join('');
         // los huecos entran como «fijos» para que se puedan cambiar de orden
         const t = yo.plantilla(orig);
         const ex = n.expressions.map(gen);
-        return '`' + t.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${').replace(/\u0003(\d+)\u0004/g, (m, i) => '${' + ex[+i] + '}') + '`';
+        return '`' + (n.crudo ? t : t.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')).replace(/\u0003(\d+)\u0004/g, (m, i) => '${' + ex[+i] + '}') + '`';
       }
       if (n.type === 'CallExpression' && n.callee.property && n.callee.property.name === 'replace' && n.arguments.length === 2 && idi.punto) {
         const [x, y] = n.arguments.map(lit);
+        const g = n.arguments[0].regex; // comas de un número ya escrito en LaTeX: en inglés no quedan
+        if (g && g.pattern === ',' && y === '{,}') return copia(n, new Map([[n.arguments[1], "'{,}'"]]));
         if (x === '.' && y === ',') return copia(n, new Map([[n.arguments[1], "'.'"]]));
         // al leer un número, «1,000» son mil y no uno
         if (x === ',' && y === '.') return gen(n.callee.object) + ".replace(/^\\s*[-−]?[1-9]\\d{0,2}(,\\d{3})+(?=\\.|\\s*$)/, function (m) { return m.replace(/,/g, ''); }).replace(',', '.')";

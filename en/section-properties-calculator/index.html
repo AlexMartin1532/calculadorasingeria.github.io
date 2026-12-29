@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- Página generada desde /propiedades-de-secciones/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centroid and moment of inertia calculator</title>
+<meta name="description" content="Calculate the centroid and moments of inertia of a composite section with the parallel axis theorem, step by step and with a drawing.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/section-properties-calculator/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/propiedades-de-secciones/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/section-properties-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/section-properties-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centroid and moment of inertia calculator">
+<meta property="og:description" content="Calculate the centroid and moments of inertia of a composite section with the parallel axis theorem, step by step and with a drawing.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/section-properties-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-secciones.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Section properties calculator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/section-properties-calculator/","url":"https://calculadorasingenieria.com/en/section-properties-calculator/","name":"Centroid and Moment of Inertia of Sections, Step by Step","description":"Calculate the centroid and moments of inertia of a composite section with the parallel axis theorem, step by step and with a drawing.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-secciones.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Centroid and moments of inertia of sections","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Section properties"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--mat:light-dark(#e9e9e9,#333);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.res tr[data-i]{cursor:pointer}.res tr[data-i]:hover td{background:var(--soft)}
+.res tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
+.res i{font-style:normal}
+#tab td:nth-child(3){font-weight:700}#tab td:nth-child(4),#tab th:nth-child(4){text-align:left}
+#sv{height:auto}#sv.dib{cursor:crosshair!important;touch-action:none}#sv:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#kpis{grid-template-columns:repeat(3,1fr)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.barra .seg{margin:0;flex:1 1 380px;max-width:520px}
+.seg button:disabled{opacity:.4}
+.mini{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px}
+.mini:hover:not(:disabled){background:var(--ink);color:var(--bg)}.mini:disabled{opacity:.4;cursor:default}
+.mini.rojo{border-color:var(--red);color:var(--red);margin-left:auto}.mini.rojo:hover{background:var(--red);color:#fff}
+.barra .chk,.barra .chk label{margin:0}
+.pie-dib{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.pie-dib #ayuda{max-width:62ch}
+.nueva{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.nueva button{border:1.5px solid var(--line);background:none;cursor:pointer;padding:8px 2px 6px;font-size:12px;line-height:1.2;font-weight:600}
+.nueva button:hover:not(:disabled){border-color:var(--ink);background:var(--soft)}.nueva button:disabled{opacity:.4}
+.nueva svg{width:30px;height:26px;margin:0 auto 4px;fill:var(--mat);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.pieza{border:1.5px solid var(--line);margin-bottom:6px}.pieza.ab{border-color:var(--ink)}
+.cab{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:6px 10px;cursor:pointer;text-align:left}
+.cab:hover{background:var(--soft)}
+.cab b{color:var(--red);font-size:18px;font-weight:850}.cab span{font-weight:700;font-size:15px}.cab em{font-style:normal;font-size:12px;border:1.5px dashed currentColor;padding:0 5px;margin-left:4px}
+.cab small{margin-left:auto;color:var(--grey);font-size:13px;text-align:right}
+.cuerpo{padding:4px 10px 10px}.cuerpo .seg{margin:0 0 10px}.cuerpo .row{margin-bottom:8px}
+.ops{display:flex;gap:8px;flex-wrap:wrap}
+.ver td{padding:3px;border:0}.ver td:first-child,.ver th{text-align:center}.ver{margin-bottom:6px}
+.aviso{border:1.5px solid var(--ora);color:var(--ora);font-weight:600;padding:8px 10px;margin:0 0 12px}
+.vacio{border:1.5px dashed var(--grey);color:var(--grey);padding:10px 12px;margin:0 0 12px}
+@media(max-width:860px){.calc.movil .cab b{font-size:18px}.barra .seg{flex-basis:100%;max-width:none}}
+@media(max-width:480px){.calc.movil #kpis{grid-template-columns:1fr 1fr}.barra .seg button{font-size:13px}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu" class="aqui"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="./" aria-current="page">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../propiedades-de-secciones/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Centroid and moments of inertia of sections, <span>step by step</span></h1>
+  <p class="sub">Combine rectangles, circles and rolled sections to get the centroid, the moments of inertia and the principal axes.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the section calculator, step by step</summary>
+  <ol>
+    <li><b>Choose the units</b>One for the dimensions and another for the results. The usual choice is to measure in mm and give the moments of inertia in cm⁴.</li>
+    <li><b>Add the parts</b>Press a shape under “Add part”, or choose a tool above the drawing and drag. You can also start from an example and change it.</li>
+    <li><b>Place each part</b>Drag it in the drawing: it snaps to the edges and centers of the others. If you need an exact position, type x and y.</li>
+    <li><b>Mark the holes</b>A hole is a part in “Hole” mode. Its area and its moment of inertia are subtracted.</li>
+    <li><b>Read the results</b>At the top are the area, the centroid G and the moments of inertia. Below, the principal axes, the radii of gyration and the section moduli.</li>
+    <li><b>Check the parallel axis table</b>It is the same table you make by hand, with the area, the distances and the two terms of each part.</li>
+    <li><b>Follow the solution</b>“Copy LaTeX” takes the equations, “Download PDF” creates a report and “Copy link” creates a link that opens this same section.</li>
+  </ol>
+  <p class="uso-nota">With the keyboard: the arrow keys move the selected part, Delete removes it and Esc cancels the drawing. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Data</h3>
+    <dl>
+      <dt>Part</dt><dd>Each simple shape into which the section is divided. You can add up to 30. Solid parts must not overlap, because the common area would be counted twice. If that happens, a warning appears.</dd>
+      <dt>Hole</dt><dd>Part with negative area. It must lie inside the material.</dd>
+      <dt>Position x, y</dt><dd>Location of the part's reference point: the lower left corner for rectangles and rolled sections, the center for circles, semicircles and quarter circles, the right angle for the right triangle and the center of the base for the isosceles triangle.</dd>
+      <dt>Rotation</dt><dd>Angle in degrees, positive counterclockwise, about the reference point. A UPN channel rotated 180° faces the other way.</dd>
+      <dt>Rolled sections</dt><dd>European IPE, HEA, HEB and UPN sections with their catalog dimensions, including the fillets between web and flange. They keep their real size in any unit.</dd>
+      <dt>Polygon</dt><dd>Up to 40 vertices joined by straight sides, in either direction. The sides cannot cross.</dd>
+      <dt>Units</dt><dd>Changing the unit of the dimensions only changes the label; it does not convert the numbers you have typed. The unit of the results does convert them.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Results</h3>
+    <dl>
+      <dt>G · centroid</dt><dd>Point <span data-tex="(x_G,\; y_G)">(x<sub>G</sub>, y<sub>G</sub>)</span> measured from the origin O of the drawing. In a beam made of a single material, the neutral axis in bending passes through it.</dd>
+      <dt><span data-tex="I_x">I<sub>x</sub></span>, <span data-tex="I_y">I<sub>y</sub></span> · moments of inertia</dt><dd>About the horizontal and vertical axes through G. <span data-tex="I_x">I<sub>x</sub></span> measures the resistance to bending under vertical loads. <span>They are also called second moments of area.</span></dd>
+      <dt><span data-tex="I_{xy}">I<sub>xy</sub></span> · product of inertia</dt><dd>It is zero if the section has an axis of symmetry parallel to x or y. It can be negative.</dd>
+      <dt><span data-tex="I_1">I<sub>1</sub></span>, <span data-tex="I_2">I<sub>2</sub></span> and <span data-tex="\theta_1">θ<sub>1</sub></span></dt><dd>Maximum and minimum moments of inertia, and angle from x to the axis of the maximum. About those axes the product of inertia is zero.</dd>
+      <dt><span data-tex="d_x">d<sub>x</sub></span>, <span data-tex="d_y">d<sub>y</sub></span></dt><dd>Distances from G to the centroid of each part. They are the ones that are squared in the parallel axis theorem.</dd>
+      <dt><span data-tex="i">i</span> · radius of gyration</dt><dd><span data-tex="\displaystyle i = \sqrt{\frac{I}{A}}">i = √(I/A)</span>. The smallest, <span data-tex="i_2">i<sub>2</sub></span>, is the one used for the slenderness ratio in buckling.</dd>
+      <dt><span data-tex="W">W</span> · elastic section modulus</dt><dd>Moment of inertia divided by the distance to the farthest fiber. With it, <span data-tex="\sigma = M/W">σ = M/W</span>. Distances are measured to the edge of the solid parts, without subtracting holes.</dd>
+      <dt><span data-tex="I_p">I<sub>p</sub></span> · polar moment of inertia</dt><dd><span data-tex="I_p = I_x + I_y">I<sub>p</sub> = I<sub>x</sub> + I<sub>y</sub></span>. It equals the torsion constant only for circles and circular tubes.</dd>
+      <dt>Ellipse of inertia</dt><dd>Its semi-axes are the principal radii of gyration. It is elongated in the direction in which the material lies farthest from G.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Data">
+    <h2>Section</h2>
+    <div class="row">
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option>
+        <option value="t">T-section</option>
+        <option value="ele">L-shaped angle</option>
+        <option value="zeta">Z-section</option>
+        <option value="agujero">Rectangle with semicircle and hole</option>
+        <option value="cajon">Hollow box</option>
+        <option value="plat">IPE 300 with cover plates</option>
+        <option value="upn">Two UPN 200 channels</option>
+        <option value="trap">Trapezoid as a polygon</option>
+      </select></div>
+    </div>
+    <div class="row">
+      <div><label for="u">Dimensions in</label><select id="u"><option>mm</option><option>cm</option><option>m</option><option value="in">inches</option></select></div>
+      <div><label for="ur">Results in</label><select id="ur"><option>mm</option><option>cm</option><option>m</option><option value="in">inches</option></select></div>
+    </div>
+
+    <h2>Add part</h2>
+    <div class="nueva" id="nueva">
+      <button type="button" data-t="rect"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 6H27V20H3Z"/></svg>Rectangle</button>
+      <button type="button" data-t="circ"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M15 3A10 10 0 1 1 14.9 3Z"/></svg>Circle</button>
+      <button type="button" data-t="semi"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 19A12 12 0 0 1 27 19Z"/></svg>Semicircle</button>
+      <button type="button" data-t="cuarto"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M6 23V4A19 19 0 0 1 25 23Z"/></svg>Quarter circle</button>
+      <button type="button" data-t="trir"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M4 22V4L26 22Z"/></svg>Right triangle</button>
+      <button type="button" data-t="triis"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 22L15 4L27 22Z"/></svg>Isosceles triangle</button>
+      <button type="button" data-t="perfil"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M7 3H23V6H16.5V20H23V23H7V20H13.5V6H7Z"/></svg>IPE, HE, UPN section</button>
+      <button type="button" data-t="poli"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M4 21L8 5L20 3L27 13L18 23Z"/></svg>Polygon</button>
+    </div>
+
+    <h2>Parts</h2>
+    <div id="lista"></div>
+    <div class="ops"><button type="button" class="mini" id="vaciar">Remove all</button></div>
+  </section>
+
+  <section aria-label="Results" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div id="vacio" class="vacio antes" hidden>Add a part or choose a tool and draw here below.</div>
+    <div id="avisos" class="aviso antes" hidden role="status"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="barra antes">
+      <div class="seg" role="group" aria-label="Drawing tool"><button type="button" data-h="mover">Move</button><button type="button" data-h="rect">Rect.</button><button type="button" data-h="circ">Circle</button><button type="button" data-h="trir">Triang.</button><button type="button" data-h="poli">Polygon</button></div>
+      <div class="chk"><label><input type="checkbox" id="hueco"> Draw hole</label></div>
+      <button type="button" class="mini" id="cerrar" hidden>Close polygon</button>
+    </div>
+    <svg id="sv" class="sv antes" role="application" tabindex="0" aria-label="Drawing of the section. The arrow keys move the selected part."></svg>
+    <div class="pie-dib antes"><span id="ayuda"></span><span id="coord"></span></div>
+    <div class="barra antes"><button type="button" class="mini" id="deshacer">↶ Undo</button><button type="button" class="mini" id="rehacer">↷ Redo</button><button type="button" class="mini" id="encajar">Fit</button><button type="button" class="mini" id="menos" aria-label="Zoom out">−</button><button type="button" class="mini" id="mas" aria-label="Zoom in">+</button></div>
+    <div class="chk antes">
+      <label><input type="checkbox" id="o-ejes"> Axes</label><label><input type="checkbox" id="o-elip"> Ellipse of inertia</label><label><input type="checkbox" id="o-cotas"> Dimensions</label><label><input type="checkbox" id="o-num"> Numbers</label>
+    </div>
+    <div id="salida">
+    <h2>Principal axes, radii of gyration and section moduli</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <h2>Parallel axis table</h2>
+    <p class="hint">Tap a row to see that part and its distances in the drawing. I<sub>x</sub> is the sum of the columns “Own I<sub>x</sub>” and “A·d<sub>y</sub>²”, and I<sub>y</sub> the sum of the last two.</p>
+    <div class="scroll"><table class="res" id="steiner"></table></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+    </div>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to calculate the centroid and moment of inertia of a composite section</h2>
+<p>Almost any section can be divided into simple shapes. The area, centroid and moment of inertia of each one are known, and all that is left is to add them up properly. Holes are treated the same way, but subtracting.</p>
+<h3>1. Centroid</h3>
+<p>It is the average of the centroids of the parts, each weighted by its area:</p>
+<div class="ec" data-tex="x_G = \frac{\sum A_i\,x_i}{\sum A_i} \qquad y_G = \frac{\sum A_i\,y_i}{\sum A_i}">xG = Σ(Ai·xi)/ΣAi;  yG = Σ(Ai·yi)/ΣAi</div>
+<p>If the section has an axis of symmetry, G lies on it and that coordinate does not need to be calculated.</p>
+<h3>2. Moment of inertia of each part</h3>
+<div class="scroll"><table><thead><tr><th>Shape</th><th>Area</th><th>Height of its G</th><th>Moment of inertia about its horizontal axis</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td><span data-tex="b\,h">b·h</span></td><td><span data-tex="\tfrac{h}{2}">h/2</span></td><td><span data-tex="\dfrac{b\,h^3}{12}">b·h³/12</span></td></tr>
+<tr><td>Circle</td><td><span data-tex="\dfrac{\pi d^2}{4}">π·d²/4</span></td><td>center</td><td><span data-tex="\dfrac{\pi d^4}{64}">π·d⁴/64</span></td></tr>
+<tr><td>Triangle</td><td><span data-tex="\dfrac{b\,h}{2}">b·h/2</span></td><td><span data-tex="\tfrac{h}{3}">h/3</span> from the base</td><td><span data-tex="\dfrac{b\,h^3}{36}">b·h³/36</span></td></tr>
+<tr><td>Semicircle</td><td><span data-tex="\dfrac{\pi r^2}{2}">π·r²/2</span></td><td><span data-tex="\dfrac{4r}{3\pi}">4r/(3π)</span> from the diameter</td><td><span data-tex="0.1098\,r^4">0.1098·r⁴</span></td></tr>
+</tbody></table></div>
+<h3>3. Parallel axis theorem</h3>
+<p>It moves the moment of inertia from the axis of the part to a parallel one at a distance <span data-tex="d">d</span>. The area times the distance squared is added:</p>
+<div class="ec" data-tex="I_x = \sum\left(\bar I_{xi} + A_i\,d_{yi}^2\right) \qquad I_{xy} = \sum\left(\bar I_{xyi} + A_i\,d_{xi}\,d_{yi}\right)">Ix = Σ(Ixi + Ai·dyi²);  Ixy = Σ(Ixyi + Ai·dxi·dyi)</div>
+<p>It only works if one of the two axes passes through the centroid of the part. To go from one arbitrary axis to another you must go through G first: subtract <span data-tex="A\,d^2">A d<sup>2</sup></span> and then add. Skipping that step is the most common mistake.</p>
+<h3>4. Principal axes and section modulus</h3>
+<div class="ec" data-tex="I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2} \qquad W = \frac{I}{y_{\text{max}}}">I1.2 = (Ix + Iy)/2 ± √(((Ix − Iy)/2)² + Ixy²);  W = I/ymax</div>
+<p>If <span data-tex="I_{xy}">I<sub>xy</sub></span> is not zero, as in an angle, the principal axes are rotated and a vertical load also bends the beam sideways.</p>
+
+<h3>Worked example: T-section</h3>
+<p>A T has a 160 × 40 mm flange on a 40 × 160 mm web. Find the centroid, the moments of inertia and the section moduli about x. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Areas:</b> Both parts have the same area. <div class="ec" data-tex="A_1 = A_2 = 40 \cdot 160 = 6400\,\text{mm}^2">A<sub>1</sub> = A<sub>2</sub> = 40 · 160 = 6400&nbsp;mm<sup>2</sup></div> <div class="ec" data-tex="A = 6400 + 6400 = 12\,800\,\text{mm}^2 = 128\,\text{cm}^2">A = 6400 + 6400 = 12 800&nbsp;mm<sup>2</sup> = 128&nbsp;cm<sup>2</sup></div></li>
+<li><b>Heights from the base:</b> First the web and then the flange. <div class="ec" data-tex="y_1 = \frac{160}{2} = 80\,\text{mm}">y<sub>1</sub> = 160/2 = 80&nbsp;mm</div> <div class="ec" data-tex="y_2 = 160 + \frac{40}{2} = 180\,\text{mm}">y<sub>2</sub> = 160 + 40/2 = 180&nbsp;mm</div></li>
+<li><b>Centroid:</b> <div class="ec" data-tex="y_G = \frac{A_1 y_1 + A_2 y_2}{A} = \frac{6400 \cdot 80 + 6400 \cdot 180}{12\,800} = 130\,\text{mm}">y<sub>G</sub> = (A<sub>1</sub> y<sub>1</sub> + A<sub>2</sub> y<sub>2</sub>)/A = (6400 · 80 + 6400 · 180)/(12 800) = 130&nbsp;mm</div> By symmetry, <span data-tex="x_G = 80\,\text{mm}">x<sub>G</sub> = 80&nbsp;mm</span>.</li>
+<li><b>Own moments of inertia about x:</b> <div class="ec" data-tex="\bar I_{x1} = \frac{40 \cdot 160^3}{12} = 13\,653\,333\,\text{mm}^4">I<sub>x1</sub> = (40 · 160<sup>3</sup>)/12 = 13 653 333&nbsp;mm<sup>4</sup></div> <div class="ec" data-tex="\bar I_{x2} = \frac{160 \cdot 40^3}{12} = 853\,333\,\text{mm}^4">I<sub>x2</sub> = (160 · 40<sup>3</sup>)/12 = 853 333&nbsp;mm<sup>4</sup></div></li>
+<li><b>Parallel axis theorem:</b> Both distances are 50 mm, and each part adds the same amount. <div class="ec" data-tex="A_i\,d_{yi}^2 = 6400 \cdot 50^2 = 16\,000\,000\,\text{mm}^4">A<sub>i</sub> d<sub>yi</sub><sup>2</sup> = 6400 · 50<sup>2</sup> = 16 000 000&nbsp;mm<sup>4</sup></div></li>
+<li><b>Moment of inertia about x:</b> <div class="ec" data-tex="I_x = 13\,653\,333 + 853\,333 + 2 \cdot 16\,000\,000 = 46\,506\,667\,\text{mm}^4 = 4650.7\,\text{cm}^4">I<sub>x</sub> = 13 653 333 + 853 333 + 2 · 16 000 000 = 46 506 667&nbsp;mm<sup>4</sup> = 4650.7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Moment of inertia about y:</b> The centroids are aligned vertically, so there is no parallel axis term. <div class="ec" data-tex="I_y = \frac{160 \cdot 40^3}{12} + \frac{40 \cdot 160^3}{12} = 14\,506\,667\,\text{mm}^4 = 1450.7\,\text{cm}^4">I<sub>y</sub> = (160 · 40<sup>3</sup>)/12 + (40 · 160<sup>3</sup>)/12 = 14 506 667&nbsp;mm<sup>4</sup> = 1450.7&nbsp;cm<sup>4</sup></div></li>
+<li><b>Section moduli:</b> <div class="ec" data-tex="W_{\text{top}} = \frac{I_x}{y_{\text{top}}} = \frac{4650.7}{7} = 664.4\,\text{cm}^3">W<sub>top</sub> = I<sub>x</sub>/y<sub>top</sub> = 4650.7/7 = 664.4&nbsp;cm<sup>3</sup></div> <div class="ec" data-tex="W_{\text{bot}} = \frac{I_x}{y_{\text{bot}}} = \frac{4650.7}{13} = 357.7\,\text{cm}^3">W<sub>bot</sub> = I<sub>x</sub>/y<sub>bot</sub> = 4650.7/13 = 357.7&nbsp;cm<sup>3</sup></div> The bottom one governs, because that fiber is farther from G.</li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../beam-calculator/">Beam calculator</a>: uses the moment of inertia and the section modulus to get the deflection and the stress.</li>
+<li><a href="../beam-formulas/">Beam formulas</a>: the deflection for each load and support case.</li>
+<li><a href="../mohrs-circle-calculator/">Mohr's circle</a>: the principal axes of inertia are found the same way as the principal stresses.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Sections of a single material. Angles positive counterclockwise from the x-axis. Rolled sections use catalog values, and there may be small differences between manufacturers.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="../beam-calculator/secciones.js"></script>
+<script src="compuesta.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!-- Página generada desde /trenes-de-engranajes/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear train and planetary gear calculator</title>
+<meta name="description" content="Calculate the gear ratio and the speed of each shaft in ordinary and planetary gear trains, step by step and with an animation.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/gear-train-calculator/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/trenes-de-engranajes/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/gear-train-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/gear-train-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gear train and planetary gear calculator">
+<meta property="og:description" content="Calculate the gear ratio and the speed of each shaft in ordinary and planetary gear trains, step by step and with an animation.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/gear-train-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-trenes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gear train calculator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/gear-train-calculator/","url":"https://calculadorasingenieria.com/en/gear-train-calculator/","name":"Gear Train Calculator: Ratios and Speeds, Step by Step","description":"Calculate the gear ratio and the speed of each shaft in ordinary and planetary gear trains, step by step and with an animation.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-trenes.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Ordinary and planetary gear trains","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Gear trains"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--e1:light-dark(#c8102e,#ff6b7f);--e2:light-dark(#1d4ed8,#7aa2ff);--e3:light-dark(#0b7a3b,#55c98a);--e4:light-dark(#b45309,#f0a040);--e5:light-dark(#7e22ce,#c792ff);--e6:light-dark(#0e7490,#4fc3d9);--e7:light-dark(#be185d,#ff8cc0);--e8:light-dark(#4d7c0f,#a8d64f);--e9:light-dark(#5b4636,#cdb09a);--e10:light-dark(#3730a3,#a5a0ff);--e11:light-dark(#0f5f58,#5fd9c9);--e12:light-dark(#7f1d1d,#ff9a8a);--sat:light-dark(#4b5563,#b6bec9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.dos{grid-template-columns:1fr 1fr}
+.mas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.mini:disabled{opacity:.4;cursor:default}
+.vel{grid-template-columns:1fr 1fr auto;align-items:end}
+.vel .mini{min-height:44px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line);overflow:hidden}
+.anim{display:flex;align-items:center;gap:12px;margin:8px 0 0}
+.anim button,.mini{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px;white-space:nowrap}
+.anim button:hover,.mini:hover{background:var(--ink);color:var(--bg)}
+.anim input{flex:1}
+.anim label{margin:0;white-space:nowrap}
+.etapa{border:1.5px solid var(--line);padding:8px 10px 0;margin-bottom:10px}
+.etapa>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.etapa b{font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+@media(max-width:480px){.res th,.res td{padding-left:3px;padding-right:3px}.res td{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu" class="aqui"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="./" aria-current="page">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../trenes-de-engranajes/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Gear trains <span>step by step</span></h1>
+  <p class="sub">Connect stages and planetary sets and get the speed and direction of each shaft, the gear ratio and the torques.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the gear train calculator, step by step</summary>
+  <ol>
+    <li><b>Number the shafts of your problem</b>Each shaft has a Roman numeral. Everything mounted on the same shaft turns together, so just give it the same number.</li>
+    <li><b>Add the stages</b>“+ External pair”, “+ Internal ring” and “+ Planetary” create a new stage connected to the output shaft. Enter its teeth and its module.</li>
+    <li><b>Connect them to each other</b>In each stage you choose which shaft each element is on. To join two trains, use the same shaft for the output of one and the input of the other. In a planetary set, the element that does not turn is marked as “Fixed”.</li>
+    <li><b>Enter the known speeds</b>One is normally enough. A planetary set with two inputs needs two. Positive is counterclockwise ↺ and negative is clockwise ↻.</li>
+    <li><b>Choose input and output</b>The gear ratio is calculated between those two shafts. You can change them to see another ratio of the same train.</li>
+    <li><b>Watch it turn</b>Press “Turn”. “Assembled” shows the whole and “By stages” each train separately, with the speeds and directions.</li>
+    <li><b>Follow the solution</b>It is complete at the end. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">If you would rather see it already filled in, press “Try an example”. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Building the train</h3>
+    <dl>
+      <dt>Shaft</dt><dd>Everything that turns together: a shaft with its gears, a ring gear or a carrier. Two elements on the same shaft have the same speed.</dd>
+      <dt>External pair</dt><dd>Two gears with teeth on the outside. The direction of rotation is reversed.</dd>
+      <dt>Pinion and internal ring</dt><dd>The ring gear has its teeth on the inside. Both turn in the same direction.</dd>
+      <dt>Planetary</dt><dd>The sun is the central gear, the ring surrounds it and the planets turn between the two, mounted on the carrier. The number of teeth of the planet follows automatically: <span data-tex="z_p = (z_r - z_s)/2">z<sub>p</sub> = (z<sub>r</sub> − z<sub>s</sub>)/2</span>.</dd>
+      <dt>Idler gear</dt><dd>It meshes with two gears at once. It changes the direction of rotation, but not the value of <span data-tex="i">i</span>. To add one, repeat its teeth, its module and its shaft: driven in one stage and driver in the next.</dd>
+      <dt>Module <span data-tex="m">m</span></dt><dd>Sets the size of the drawing and the center distances. It does not change the speeds.</dd>
+      <dt>Draw toward</dt><dd>Which side the second gear is placed on in the drawing. It does not change the calculation.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Speeds and results</h3>
+    <dl>
+      <dt>Gear ratio <span data-tex="i">i</span></dt><dd>Input speed divided by output speed. With <span data-tex="|i| &gt; 1">|i| &gt; 1</span> the train reduces. The − sign means that the output turns the other way.</dd>
+      <dt>Direction of rotation</dt><dd>↺ counterclockwise, positive speed. ↻ clockwise, negative speed.</dd>
+      <dt>Degrees of freedom</dt><dd>How many speeds must be known to find all the others. An ordinary train has one. A planetary set with nothing held fixed has two.</dd>
+      <dt>Power or torque</dt><dd>Optional. It is applied to the input shaft, and gives the torque of the other shafts.</dd>
+      <dt>Efficiency <span data-tex="\eta">η</span> per stage</dt><dd>Fraction of the power that passes to the next stage. It is only used if the stages come one after another. In other arrangements the torque split is calculated without losses, and the page says so.</dd>
+      <dt>Holding torque</dt><dd>The torque needed to keep the fixed element of a planetary set from turning.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Data">
+    <div class="row">
+      <div><label for="ej">Solved problem</label><select id="ej"><option value="">Choose…</option>
+        <optgroup label="Trenes conectados">
+        <option value="mixto">Gear pair and planetary set</option>
+        <option value="dosplan">Two planetary sets in series</option>
+        <option value="lazo">Planetary with two inputs from the same motor</option>
+        <option value="realim">Planetary with output fed back</option></optgroup>
+        <optgroup label="Tren ordinario">
+        <option value="dos">Two-stage reducer</option>
+        <option value="loca">Idler gear</option>
+        <option value="intr">Stage with internal ring</option>
+        <option value="ramas">One motor and two branches</option></optgroup>
+        <optgroup label="Un planetario">
+        <option value="cfija">Fixed ring</option>
+        <option value="pfijo">Fixed carrier</option>
+        <option value="dosent">Two independent inputs</option></optgroup>
+      </select></div>
+    </div>
+    <h2>Stages</h2>
+    <p class="hint">Two elements on the same shaft turn together. That is how one stage is connected to another.</p>
+    <div id="etapas"></div>
+    <div class="mas"><button type="button" class="mini" data-mas="ext">+ External pair</button><button type="button" class="mini" data-mas="int">+ Internal ring</button><button type="button" class="mini" data-mas="plan">+ Planetary</button></div>
+    <h2>Known speeds</h2>
+    <p class="hint">Positive is counterclockwise ↺ and negative is clockwise ↻.</p>
+    <div id="vels"></div>
+    <div class="mas"><button type="button" class="mini" id="mas-vel">+ Another speed</button></div>
+    <h2>Input and output</h2>
+    <div class="row dos">
+      <div><label for="ent">Input shaft</label><select id="ent"></select></div>
+      <div><label for="sal">Output shaft</label><select id="sal"></select></div>
+    </div>
+    <div class="row dos">
+      <div><label for="modoP">Known at the input</label><select id="modoP"><option value="P">Power (kW)</option><option value="T">Torque (N·m)</option></select></div>
+      <div><label for="pot">Power (kW, optional)</label><input id="pot" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row dos"><div><label for="eta">Efficiency per stage η</label><input id="eta" type="text" inputmode="decimal"></div><div></div></div>
+  </section>
+
+  <section aria-label="Results" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <p class="err antes" id="avisos" hidden></p>
+    <div class="figs antes">
+      <div class="fig"><div class="seg" id="vista" role="group" aria-label="What to draw" style="margin:0 0 8px"><button type="button" data-v="junto">Assembled</button><button type="button" data-v="etapas">By stages</button></div>
+        <svg id="sv-gen" class="sv" role="img" aria-label="Scale drawing of the gear train"></svg>
+        <div class="anim"><button type="button" id="play" aria-pressed="false">▶ Turn</button><label for="giro">Position</label><input id="giro" type="range" min="0" max="360" step="0.5" value="0"></div>
+        <p class="hint" id="n-dib" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div id="d-tab"><h2>Shafts</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <h2>Ratios between gears</h2>
+    <p class="hint">Each i divides the speed of the first part by that of the second, measured from outside. In a planetary set it does not match the ratio of teeth, because the carrier also turns.</p>
+    <div class="scroll"><table class="res" id="tab-rel"></table></div></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to solve a gear train</h2>
+<p>A train is solved stage by stage. Each stage gives an equation between the speeds of its shafts, and elements that share a shaft have the same speed.</p>
+<h3>1. A pair of gears</h3>
+<p>At the contact point both gears have the same velocity, so the one with fewer teeth turns faster. If the mesh is external, the direction is reversed. If it is internal, it is kept:</p>
+<div class="ec" data-tex="\text{external: } i = \frac{n_1}{n_2} = -\frac{z_2}{z_1} \qquad \text{internal: } i = \frac{n_1}{n_2} = +\frac{z_2}{z_1}">external: i = n1/n2 = −z2/z1;  internal: i = n1/n2 = +z2/z1</div>
+<h3>2. Several stages in series</h3>
+<p>When the output of one stage is the input of the next, the ratios are multiplied with their sign:</p>
+<div class="ec" data-tex="i = i_1\,i_2\cdots i_k">i = i1·i2·…·ik</div>
+<p>With an even number of external meshes the output turns like the input, and with an odd number, the other way.</p>
+<h3>3. Planetary trains: Willis equation</h3>
+<p>The axis of the planets moves, so the speeds cannot be compared directly. An observer riding on the carrier does see an ordinary train. That is why speeds relative to the carrier are used:</p>
+<div class="ec" data-tex="\frac{n_s - n_c}{n_r - n_c} = -\frac{z_r}{z_s} \qquad z_s\,n_s + z_r\,n_r = (z_s + z_r)\,n_c">(ns − nc)/(nr − nc) = −zr/zs;  zs·ns + zr·nr = (zs + zr)·nc</div>
+<p>Here <span data-tex="n_s">n<sub>s</sub></span>, <span data-tex="n_r">n<sub>r</sub></span> and <span data-tex="n_c">n<sub>c</sub></span> are the speeds of the sun, the ring and the carrier. Two of the three must be known.</p>
+<h3>4. Connected trains</h3>
+<p>Write the equation of each stage with the shared shafts. If there are as many equations as unknown speeds, the train is determined. If two trains are joined at more than one point, like a planetary set driven through both the sun and the ring, the ratios are no longer multiplied and the equations must be solved together.</p>
+<h3>5. Torques</h3>
+<p>What is lost in speed is gained in torque, except for the losses:</p>
+<div class="ec" data-tex="T_\text{out} = T_\text{in}\,i\,\eta">Tout = Tin·i·η</div>
+
+<h3>Worked example: a gear pair driving a planetary set</h3>
+<p>A 5 kW motor turns at 1500 rpm counterclockwise. Its shaft I carries a 20-tooth gear that meshes with a 50-tooth one, mounted on shaft II. That shaft drives the sun of a planetary set, with 24 teeth. The ring has 72 teeth and is fixed. The output is the carrier, shaft III. The efficiency of each stage is <span data-tex="0.98">0.98</span>. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Gear pair:</b> it is external, so shaft II turns opposite to the motor. <div class="ec" data-tex="i_1 = -\frac{50}{20} = -2.5 \qquad n_{\mathrm{II}} = \frac{1500}{-2.5} = -600\,\text{rpm}">i<sub>1</sub> = −50/20 = −2.5;  n<sub>II</sub> = 1500/(−2.5) = −600 rpm</div></li>
+<li><b>Planetary set:</b> with the ring fixed, <span data-tex="n_r = 0">n<sub>r</sub> = 0</span> in the Willis equation. <div class="ec" data-tex="n_{\mathrm{III}} = \frac{24 \cdot (-600) + 72 \cdot 0}{24 + 72} = -150\,\text{rpm}">n<sub>III</sub> = (24 · (−600) + 72 · 0)/(24 + 72) = −150 rpm</div> <div class="ec" data-tex="i_2 = \frac{-600}{-150} = 4">i<sub>2</sub> = −600/(−150) = 4</div> The carrier turns in the same direction as the sun.</li>
+<li><b>Total ratio:</b> the stages are in series. <div class="ec" data-tex="i = i_1\,i_2 = (-2.5) \cdot 4 = -10">i = i<sub>1</sub>·i<sub>2</sub> = (−2.5) · 4 = −10</div> The output turns ten times more slowly and opposite to the motor.</li>
+<li><b>Planets:</b> they have <span data-tex="(72 - 24)/2 = 24">(72 − 24)/2 = 24</span> teeth. <div class="ec" data-tex="n_{\text{planet}} = -150 - (-600 + 150) \cdot \frac{24}{24} = 300\,\text{rpm}">n<sub>planet</sub> = −150 − (−600 + 150) · 24/24 = 300 rpm</div></li>
+<li><b>Torques:</b> <div class="ec" data-tex="T_{\mathrm{I}} = \frac{5000}{157.08} = 31.83\,\text{N}\,\text{m}">T<sub>I</sub> = 5000/157.08 = 31.83 N·m</div> <div class="ec" data-tex="|T_{\mathrm{II}}| = 31.83 \cdot 2.5 \cdot 0.98 = 77.99\,\text{N}\,\text{m}">|T<sub>II</sub>| = 31.83 · 2.5 · 0.98 = 77.99 N·m</div> <div class="ec" data-tex="|T_{\mathrm{III}}| = 77.99 \cdot 4 \cdot 0.98 = 305.7\,\text{N}\,\text{m}">|T<sub>III</sub>| = 77.99 · 4 · 0.98 = 305.7 N·m</div></li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../gear-calculator/">Gear calculator</a>: diameters, forces and strength of each pair of gears.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Cylindrical gears with α = 20° and no profile shift, drawn to scale. In the “Assembled” drawing, gears on the same shaft are shown one in front of the other. Exact kinematics, and torques with a constant efficiency per stage.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="../gear-calculator/engranajes.js"></script>
+<script src="trenes.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

@@ -368,7 +368,7 @@ function dibujarEsquema() {
   tubo(yb > y2 + hd ? `M${xb},${yb} H${xi} V${y2 + hd}` : `M${xb},${yb} H${xi} V${y2 + 24}`);
   g.append(el('circle', { cx: xb, cy: yb, r: 15, fill: 'var(--bg)', stroke: COL[iv], 'stroke-width': 3 }));
   g.append(el('path', { d: `M${xb - 7},${yb - 10} L${xb + 13},${yb} L${xb - 7},${yb + 10} Z`, fill: COL[iv] }));
-  etiqueta(g, xb - 14, yb + 32, s.nb > 1 ? `${s.nb} en ${s.asoc === 'par' ? 'paralelo' : 'serie'}` : sel ? state.cat[iv].n : 'Bomba', { style: 'font-weight:700' });
+  etiqueta(g, xb - 14, yb + 32, s.nb > 1 ? s.asoc === 'par' ? `${s.nb} en paralelo` : `${s.nb} en serie` : sel ? state.cat[iv].n : 'Bomba', { style: 'font-weight:700' });
   if (hay) etiqueta(g, xb - 14, yb + 48, `${F(s.Q)} ${UQ()}`, { style: 'fill:var(--red);font-weight:700' });
   // cotas
   const cota = (x, ya, yc, t, anc, yt) => {
@@ -468,7 +468,7 @@ Informe.boton($('acciones'), () => {
   if (sel) filas.push(['Se comparan', esc(state.cat.map((b) => b.n).join(', ')) + (num(f.qmin) > 0 ? ` · caudal mínimo ${v('qmin')} ${u}` : '')], ['Resultados de', esc(state.cat[iv].n) + (iv === sel.mejor ? ' (elegida)' : '')]);
   if (f.modo === 'ec') filas.push(['Bomba', `H = A + BQ + CQ²: A = ${v('A')} m, B = ${v('B')}, C = ${v('C')} (Q en ${u})`]);
   else filas.push(['Bomba', `Puntos (Q en ${u}; H en m): ` + sol.pts.map((p) => `(${T2(p.q)}; ${isFinite(p.h) ? T2(p.h) : '—'})`).join(', ')]);
-  if (sol.nb > 1) filas.push(['Asociación', `${sol.nb} bombas iguales en ${sol.asoc === 'par' ? 'paralelo' : 'serie'}`]);
+  if (sol.nb > 1) filas.push(['Asociación', sol.asoc === 'par' ? `${sol.nb} bombas iguales en paralelo` : `${sol.nb} bombas iguales en serie`]);
   if (sol.a !== 1) filas.push(['Velocidad', `curva a ${v('n1')} rpm, gira a ${v('n2')} rpm`]);
   filas.push(['Alturas', `H<sub>g</sub> = ${v('hg')} m · H<sub>a</sub> = ${v('ha')} m`]);
   if (sol.p1 || sol.p2) filas.push(['Presiones', `p<sub>1</sub> = ${v('p1')} kPa · p<sub>2</sub> = ${v('p2')} kPa (manométricas)`]);

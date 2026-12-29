@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<!-- Página generada desde /calculadora-celosias/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truss Calculator: Method of Joints, Step by Step</title>
+<meta name="description" content="Calculate the force in every truss member step by step, by joints or by sections: Pratt, Howe, Warren or free drawing. Free, no sign-up.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/truss-calculator/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/calculadora-celosias/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/truss-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/truss-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Truss Calculator: Method of Joints, Step by Step">
+<meta property="og:description" content="Calculate the force in every truss member step by step, by joints or by sections: Pratt, Howe, Warren or free drawing. Free, no sign-up.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/truss-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-celosias.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Truss calculator: force in every member">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/truss-calculator/","url":"https://calculadorasingenieria.com/en/truss-calculator/","name":"Truss calculator by the method of joints","description":"Calculate the force in every truss member step by step, by joints or by sections: Pratt, Howe, Warren or free drawing. Free, no sign-up.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-celosias.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Trusses: method of joints and method of sections","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Trusses"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--blue:light-dark(#1d4ed8,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:70ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line)}
+.ed input,.ed select{min-height:40px;padding:6px;font-size:16px}
+.ed td:first-child{font-weight:700;width:2.2em;text-align:center}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.err{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft);margin-bottom:14px}
+.err p{margin:2px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin-bottom:12px}
+.kpi{padding:10px 12px 12px 0}
+:lang(en) #contenido #res .kpi:first-child b{font-size:17px}
+:lang(en) .seg button{padding-inline:2px;font-size:13.5px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:15px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.kpi.t b{color:var(--blue)}.kpi.c b{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;margin-bottom:10px;border:1.5px solid var(--ink)}
+.seg button{flex:1 1 70px;min-height:44px;border:0;background:none;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel{background:var(--soft);padding:8px;border-left:4px solid var(--ink)}
+.panel b{display:block;font-size:14px;margin-bottom:2px}
+#modo-hint{min-height:1.5em}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px;align-items:center}
+.leg span::before{content:"";display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lk::before{background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 11px)}
+.leg .lt{color:var(--blue)}.leg .lc{color:var(--red)}
+.leg label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;color:var(--ink);cursor:pointer}
+.leg input{width:auto;min-height:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);margin-bottom:12px;touch-action:manipulation}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res .t{color:var(--blue);font-weight:600}.res .c{color:var(--red);font-weight:600}
+.bar{height:6px;background:var(--line);min-width:50px}.bar i{display:block;height:100%;background:var(--ink)}
+.bar.mal i{background:var(--red)}
+tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;color:var(--ink);font-size:15px}
+.guia dd span{color:var(--grey)}
+.perfil{border-left:4px solid var(--ink);background:var(--soft);padding:8px 8px 2px;margin-bottom:10px}
+.perfil-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.perfil-cab b{font-size:15px}
+.perfil .row{margin-bottom:6px}
+.perfil .hint{margin:0 0 6px}
+.ed td.na{color:var(--grey);text-align:center}
+.ed input{min-width:54px}.ed select{min-width:66px}.ed select[data-c=tipo]{min-width:88px}
+#ritter .eq{margin:4px 0 8px}
+#ritter h4{margin:10px 0 6px;font-size:16px;color:var(--red)}
+#ritter p{margin:4px 0}
+.chk{display:flex!important;gap:8px;align-items:center;min-height:44px;color:var(--ink)!important;font-size:15px!important;cursor:pointer;margin:0}
+.chk input{width:auto;min-height:0}
+</style>
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu" class="aqui"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="./" aria-current="page">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../calculadora-celosias/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Truss calculator by the <span>method of joints</span></h1>
+  <p class="sub">Choose a template or draw your own and get the force in every member, the reactions and the deformed shape, by joints and by sections.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the truss calculator, step by step</summary>
+  <ol>
+    <li><b>Create the truss</b>Choose a template (Pratt, Howe, Warren or gable), enter span, height, panels and load per joint, and press “Generate truss”. For any other shape, press “Start from scratch” and draw it.</li>
+    <li><b>Draw or edit members</b>With the “Members” tool, tap a grid point and then another. Members are chained; tap the last point again to stop. “Delete” removes joints or members.</li>
+    <li><b>Add the supports</b>With “Supports”, each tap on a joint switches between free, pinned, roller in x and roller in y. The usual choice is one pinned support and one roller in x.</li>
+    <li><b>Add the loads</b>With “Loads”, tap a joint and enter P (positive downward) and <span data-tex="F_{x}">F<sub>x</sub></span> (positive to the right), in kN. You can also type everything in the joint and member tables.</li>
+    <li><b>Choose material and sections</b>They are used for the stress, buckling and displacements. You can create several sections and assign them member by member.</li>
+    <li><b>Read the results</b>In the drawing, blue is tension and red is compression. The table gives the force N, the stress and the utilization of each member; above 100% it fails.</li>
+    <li><b>Follow the solution</b>You get the full method of joints. For a single member, tap it with “View” and it is solved by the method of sections. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">If you see “mechanism”, members or supports are missing: check that the truss is made of triangles. Your data is saved in this browser. If you would rather see it already filled in, press “Try an example”. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Create the truss</h3>
+    <dl>
+      <dt>Template</dt><dd>Generates a typical truss. <b>Pratt</b>: diagonals sloping down toward the center, which work in tension under downward loads. <b>Howe</b>: the opposite, with diagonals in compression. <b>Warren</b>: alternating triangles without verticals. <b>Gable</b>: triangular roof truss.</dd>
+      <dt>Span, height and panels</dt><dd>Span L is the distance between supports. Height h is the depth of the truss. Panels are the parts into which the span is divided (more panels give shorter members). In the gable truss, h is the height of the ridge.</dd>
+      <dt>P per joint</dt><dd>Downward load applied at each top joint when generating.</dd>
+      <dt>q on the top chord</dt><dd>Distributed load in kN/m applied to all the top chord members when generating (for example, the weight of the roof). It is added to P.</dd>
+      <dt>Drawing tools</dt><dd><b>View</b>: tap a joint to edit it. <b>Members</b>: joins two grid points. <b>Supports</b>: each tap changes the support. <b>Loads</b>: tap a joint and enter its load. <b>Delete</b>: removes a joint (with its members) or a member.</dd>
+      <dt>Grid, width and height</dt><dd>Spacing of the points that joints snap to (1 m or 0.5 m) and size of the drawing area.</dd>
+    </dl>
+    <h3>Joints and members</h3>
+    <dl>
+      <dt>x, y</dt><dd>Coordinates of the joint in meters, with y upward.</dd>
+      <dt>Support</dt><dd><b>Pinned</b>: prevents movement in x and y (2 reactions). <b>Roller x</b>: roller that slides horizontally and only prevents vertical movement (1 reaction). <b>Roller y</b>: slides vertically and only prevents horizontal movement. <b>—</b>: free joint.</dd>
+      <dt><span data-tex="F_{x}">F<sub>x</sub></span> and P</dt><dd>Loads at the joint, in kN: <span data-tex="F_{x}">F<sub>x</sub></span> positive to the right and P positive downward. In a truss, loads are always applied at the joints.</dd>
+      <dt>Member (joint i – joint j)</dt><dd>Straight element pinned at both ends. It only carries axial force.</dd>
+      <dt>Section</dt><dd>Which section from the “Material and sections” list each member uses. The usual choice is a stronger section for the chords and a lighter one for verticals and diagonals.</dd>
+      <dt>q · distributed load</dt><dd>Vertical load in kN/m along the member, positive downward. Since loads on a truss must act at the joints, it is replaced by <span data-tex="q\cdot L/2">q·L/2</span> at each end. It can be measured per meter of member (self-weight) or per meter of <b>horizontal projection</b> (snow or roofing on inclined members). <span>The loaded member also bends between joints; that bending is not calculated here.</span></dd>
+      <dt>Type: member or cable</dt><dd>A <b>cable</b> only resists tension. If the loads would put it in compression, it goes <b>slack</b> <span data-tex="(N = 0)">(N = 0)</span> and the calculation is repeated without it until all the active cables are in tension. It is drawn dashed, and dotted gray when slack.</dd>
+      <dt>Diameter, E and <span data-tex="f_{u}">f<sub>u</sub></span> of the cable</dt><dd>The diameter gives <span data-tex="A = \pi \cdot d^2/4">A = π·d²/4</span>, as in a solid tie rod. <span>For a real stranded cable, use the diameter equivalent to its metallic area.</span> E is its modulus of elasticity (about 160 GPa for steel cable) and <span data-tex="f_{u}">f<sub>u</sub></span> its strength (1570 MPa is typical for steel wire). Cables are not checked for buckling.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Material and sections</h3>
+    <dl>
+      <dt>Material</dt><dd>Gives E (stiffness, in GPa), which affects the displacements, and <span data-tex="f_{y}">f<sub>y</sub></span> (yield strength, in MPa), used to check the stress.</dd>
+      <dt>Sections</dt><dd>You can create several (P1, P2…) and assign them in the member table. “Chords P1 · rest P2” distributes them automatically in the templates. A is the area (for the stress) and <span data-tex="I_{\text{min}}">I<sub>min</sub></span> the second moment of area about the weak axis (for buckling). <span data-tex="i_{\text{min}} = \sqrt{I/A}">i<sub>min</sub> = √(I/A)</span> is the radius of gyration.</dd>
+    </dl>
+    <h3>Results</h3>
+    <dl>
+      <dt>Structure</dt><dd>b + r is compared with 2n (members + reactions versus 2 × joints). <b>Statically determinate</b>: <span data-tex="b + r = 2n">b + r = 2n</span>, solved with equilibrium alone. <b>Statically indeterminate</b>: there are extra members or supports and it is also solved with stiffness. <b>Mechanism</b>: some are missing, or a part is unstable, and the truss would move.</dd>
+      <dt>N · axial force</dt><dd>Force in each member, in kN. Positive (blue) = tension: the member stretches. Negative (red) = compression: the member shortens and can buckle. The line thickness is proportional to |N|. Members with <span data-tex="N = 0">N = 0</span> are shown in dashed gray.</dd>
+      <dt>Reactions</dt><dd><span data-tex="R_{x}">R<sub>x</sub></span> and <span data-tex="R_{y}">R<sub>y</sub></span> of each support, in kN.</dd>
+      <dt>σ · stress</dt><dd><span data-tex="\sigma = N / A">σ = N / A</span>, in MPa.</dd>
+      <dt><span data-tex="N_{cr}">N<sub>cr</sub></span> · critical buckling load</dt><dd>Euler's formula for pin-ended members: <span data-tex="N_{cr} = \pi ^2\cdot E\cdot I_{\text{min}} / L^2">N<sub>cr</sub> = π²·E·I<sub>min</sub> / L²</span>. A compressed member buckles if |N| reaches <span data-tex="N_{cr}">N<sub>cr</sub></span>.</dd>
+      <dt>Utilization</dt><dd>The larger of <span data-tex="|\sigma |/f_{y}">|σ|/f<sub>y</sub></span> and <span data-tex="|N|/N_{cr}">|N|/N<sub>cr</sub></span>. Above 100% the member fails. <span>It does not include safety factors or the buckling reduction of design codes: it is for studying, not for sizing a real project.</span></dd>
+      <dt>Max. displacement and deformed shape</dt><dd>Largest movement of a joint, in mm. The deformed shape is drawn highly exaggerated (the factor is shown at the bottom right).</dd>
+      <dt>Method of sections</dt><dd>It cuts the truss through three members, one of them the one you choose, and isolates one of the two parts. Taking moments about the <b>Ritter point</b> (where the other two members intersect) gives the force with a single equation. If the other two are parallel, forces are summed in the direction perpendicular to them. It is the quick way to get a specific member without going through all the joints.</dd>
+      <dt>Step-by-step solution</dt><dd>Classification, distributed loads transferred to the joints, reactions, method of joints (first the zero-force members and then joint by joint, with at most two unknowns in each) and check of the most loaded member, in equations. “Copy LaTeX” gives you the code, including the section cut.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><div hidden><select id="ej" aria-label="Examples"><option value="">Choose…</option><option value="pratt">Pratt bridge</option><option value="howe">Howe with distributed load</option><option value="warren">Six-panel Warren</option><option value="agua">Gable roof</option><option value="mens">Two-panel cantilever</option></select></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Truss data">
+    <h2>Template</h2>
+    <div class="row">
+      <div><label for="tp">Type</label><select id="tp"><option value="pratt">Pratt</option><option value="howe">Howe</option><option value="warren">Warren</option><option value="dosaguas">Gable</option></select></div>
+      <div><label for="tn">Panels</label><input id="tn" type="text" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="tL">Span L (m)</label><input id="tL" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="th">Height h (m)</label><input id="th" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="tP">P per joint (kN)</label><input id="tP" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="tq">q top chord (kN/m)</label><input id="tq" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="err" id="mal-tpl" role="alert" hidden></p>
+    <div class="btns"><button class="btn main" type="button" id="gen">Generate truss</button></div>
+    <p class="hint">Generating replaces the joints and members below. You can then edit them by hand.</p>
+
+    <details class="plegar" id="pl-nudos" open><summary><h2>Joints <span class="res" id="n-nudos"></span></h2></summary>
+    <p class="hint">P positive downward, F<sub>x</sub> positive to the right. Support: Pinned, Roller x (roller that slides horizontally) or Roller y (slides vertically).</p>
+    <div class="scroll"><table class="ed" id="tn-nudos"></table></div>
+    <div class="btns"><button class="btn" type="button" id="add-n">+ Joint</button></div>
+    </details>
+
+    <details class="plegar" id="pl-barras" open><summary><h2>Members <span class="res" id="n-barras"></span></h2></summary>
+    <p class="hint">Each member joins two joints by their number. Choose its section and, if you like, a distributed load q in kN/m (positive downward), which is transferred to the joints as q·L/2 at each end.</p>
+    <div class="scroll"><table class="ed" id="tb-barras"></table></div>
+    <div class="row">
+      <div><label for="qm">q measured per meter of</label><select id="qm"><option value="real">member length</option><option value="proy">horizontal projection</option></select></div>
+    </div>
+    <div class="btns"><button class="btn" type="button" id="add-b">+ Member</button></div>
+    </details>
+
+    <details class="plegar" id="pl-cables" open><summary><h2>Cables <span class="res" id="n-cables"></span></h2></summary>
+    <p class="hint">Cables only work in tension: if one would be compressed, it goes slack and does not count. Draw them with the “Cables” tool or by changing the type in the member table.</p>
+    <div class="row">
+      <div><label for="cd">Diameter (mm)</label><input id="cd" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="cE">E (GPa)</label><input id="cE" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="cfu">f<sub>u</sub> (MPa)</label><input id="cfu" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint" id="cab-props"></p>
+    </details>
+
+    <details class="plegar" id="pl-perf" open><summary><h2>Material and sections <span class="res" id="n-perf"></span></h2></summary>
+    <div class="row">
+      <div><label for="mat">Material</label><select id="mat"></select></div>
+    </div>
+    <p class="hint">You can define several sections and choose in the member table which one each member uses.</p>
+    <div id="perfiles"></div>
+    <div class="btns"><button class="btn" type="button" id="add-p">+ Section</button><button class="btn" type="button" id="auto-p">Chords P1 · rest P2</button></div>
+    <p class="hint" id="auto-hint"></p>
+    </details>
+  </section>
+
+  <section aria-label="Results" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="tools antes2">
+      <div class="seg" role="group" aria-label="Tool">
+        <button type="button" data-modo="ver">View</button>
+        <button type="button" data-modo="barra">Members</button>
+        <button type="button" data-modo="cable">Cables</button>
+        <button type="button" data-modo="apoyo">Supports</button>
+        <button type="button" data-modo="carga">Loads</button>
+        <button type="button" data-modo="borrar">Delete</button>
+      </div>
+      <div class="row" id="grid-opts">
+        <div><label for="gg">Grid</label><select id="gg"><option value="1">1 m</option><option value="0.5">0.5 m</option></select></div>
+        <div><label for="gw">Width (m)</label><input id="gw" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div><label for="gh">Height (m)</label><input id="gh" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div><label>&nbsp;</label><button class="btn" type="button" id="limpiar" style="width:100%">Start from scratch</button></div>
+      </div>
+      <p class="hint" id="modo-hint"></p>
+    </div>
+    <div class="leg antes"><span class="lt">Tension</span><span class="lc">Compression</span><span class="lk">Cable</span><label><input type="checkbox" id="def"> Deformed shape (exaggerated)</label></div>
+    <svg id="sv" class="antes" height="380" role="img" aria-label="Drawing of the truss with the member forces"></svg>
+    <div id="errores" class="antes" aria-live="polite"></div>
+    <div id="panel-nudo" class="row panel antes" hidden></div>
+    <details class="plegar" id="pl-esf" open><summary><h2>Member forces <span class="res" id="n-esf"></span></h2></summary>
+    <div class="scroll"><table class="res" id="tres"></table></div>
+    </details>
+    <h2>Method of sections</h2>
+    <p class="hint">Choose a member or tap it in the drawing with the “View” tool. The truss is cut through it and two others, and its force comes from a single equilibrium equation of one of the two parts.</p>
+    <div class="row">
+      <div><label for="rb">Member</label><select id="rb"></select></div>
+      <div><label>&nbsp;</label><label class="chk"><input type="checkbox" id="rver"> Show the cut in the drawing</label></div>
+    </div>
+    <div class="pasos" id="ritter" aria-live="polite"></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to solve a truss by the method of joints</h2>
+<p>A truss is calculated by assuming that the joints are pins and that loads act only at the joints. Each member then carries only axial force: tension (positive) or compression (negative).</p>
+<h3>1. Is it statically determinate?</h3>
+<p>With <span data-tex="b">b</span> members, <span data-tex="r">r</span> reactions and <span data-tex="n">n</span> joints, a plane truss is statically determinate if, besides being stable, it satisfies:</p>
+<div class="ec" data-tex="b + r = 2\,n">b + r = 2n</div>
+<p>If <span data-tex="b + r &gt; 2n">b + r &gt; 2n</span> it is statically indeterminate and the calculator solves it with the stiffness method; if <span data-tex="b + r &lt; 2n">b + r &lt; 2n</span> it is a mechanism.</p>
+<h3>2. Method of joints</h3>
+<p>Each joint is isolated and two equilibrium equations are written. Start at a joint with only two unknown members and move on joint by joint. With the forces assumed to be tensile (pointing away from the joint):</p>
+<div class="ec" data-tex="\sum F_x = \sum_i N_i \cos\theta_i + F_x = 0 \qquad \sum F_y = \sum_i N_i \sin\theta_i + F_y = 0">ΣFx = Σ Ni·cosθi + Fx = 0;  ΣFy = Σ Ni·sinθi + Fy = 0</div>
+<h3>3. Method of sections</h3>
+<p>To get a specific member without going through the whole truss, cut it through three members that do not meet at a point and take moments about the point where the other two intersect. This leaves one equation with a single unknown.</p>
+<h3>4. Stress and Euler buckling</h3>
+<div class="ec" data-tex="\sigma = \frac{N}{A} \qquad\qquad N_{cr} = \frac{\pi^2 E I_{\text{min}}}{L_k^2}">σ = N / A;  Ncr = π²·E·Imin / Lk²</div>
+<p>In pin-ended members the buckling length <span data-tex="L_k">L<sub>k</sub></span> is the length of the member. Only members in compression can buckle; cables do not take compression.</p>
+
+<h3>Worked example: 12 m Pratt truss</h3>
+<p>Pratt truss with a 12 m span and 2 m height, 6 panels of 2 m, a pinned support at joint 1 and a roller at joint 7, and 10 kN at each of the 7 joints of the top chord (joints 8 to 14). 60.3 × 4 mm tube members in S275 steel. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Static determinacy:</b> there are 25 members, 3 reactions and 14 joints. <div class="ec" data-tex="b + r = 25 + 3 = 28 = 2 \cdot 14 = 2n">b + r = 25 + 3 = 28 = 2 ·14 = 2n</div></li>
+<li><b>Reactions</b>, by symmetry: <div class="ec" data-tex="R_1 = R_7 = \frac{7 \cdot 10}{2} = 35\,\text{kN}">R<sub>1</sub> = R<sub>7</sub> = (7 ·10)/2 = 35 kN</div></li>
+<li><b>Joint 1</b> (left support, horizontal member 1–2 and vertical member 1–8). The vertical member is in compression and member 1–2 is a zero-force member: <div class="ec" data-tex="\sum F_y = 35 + N_{1-8} = 0 \quad\Rightarrow\quad N_{1-8} = -35\,\text{kN}">ΣF<sub>y</sub> = 35 + N<sub>1−8</sub> = 0; ⇒; N<sub>1−8</sub> = −35 kN</div> <div class="ec" data-tex="\sum F_x = N_{1-2} = 0">ΣF<sub>x</sub> = N<sub>1−2</sub> = 0</div></li>
+<li><b>Joint 8</b> (top left, with diagonal 8–2 at 45°). The diagonal works in tension and the chord in compression: <div class="ec" data-tex="\sum F_y = -10 + 35 - N_{8-2} \sin 45° = 0 \quad\Rightarrow\quad N_{8-2} = 35.36\,\text{kN}">ΣF<sub>y</sub> = −10 + 35 − N<sub>8−2</sub> sen 45° = 0; ⇒; N<sub>8−2</sub> = 35.36 kN</div> <div class="ec" data-tex="\sum F_x = N_{8-9} + 35.36 \cos 45° = 0 \quad\Rightarrow\quad N_{8-9} = -25\,\text{kN}">ΣF<sub>x</sub> = N<sub>8−9</sub> + 35.36 cos 45° = 0; ⇒; N<sub>8−9</sub> = −25 kN</div></li>
+<li><b>Section cut at the center:</b> cut through member 11–12 of the top chord and take moments about joint 4 (<span data-tex="x = 6\,\text{m}">x = 6 m</span>) for the left part: <div class="ec" data-tex="M_4 = 35 \cdot 6 - 10 \cdot (6 + 4 + 2 + 0) = 90\,\text{kN}\cdot\text{m}">M<sub>4</sub> = 35 ·6 − 10 ·(6 + 4 + 2 + 0) = 90 kN·m</div> The lever arm is the height, 2 m, so the member is in compression: <div class="ec" data-tex="N_{11-12} = -\frac{90}{2} = -45\,\text{kN}">N<sub>11−12</sub> = −90/2 = −45 kN</div></li>
+<li><b>Buckling</b>, with <span data-tex="I = 28.17\,\text{cm}^4">I = 28.17 cm<sup>4</sup></span> and <span data-tex="L = 2\,\text{m}">L = 2 m</span>: <div class="ec" data-tex="N_{cr} = \frac{\pi^2 \cdot 210\,000 \cdot 28.17 \cdot 10^4}{2000^2} \approx 146.0\cdot 10^3\,\text{N} = 146.0\,\text{kN}">N<sub>cr</sub> = (π<sup>2</sup> ·210 000 ·28.17 ·10<sup>4</sup>)/2000<sup>2</sup> ≈ 146.0·10<sup>3</sup> N = 146.0 kN</div> The most compressed member (45 kN) is at 31% and passes.</li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../beam-calculator/">Beam calculator</a>: if the members work in bending and not only in tension or compression.</li>
+<li><a href="../section-properties-calculator/">Centroid and moments of inertia of sections</a>: the minimum moment of inertia you need for buckling.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Plane pin-jointed trusses. Distributed loads are transferred to the joints (q·L/2) and their local bending is not calculated; self-weight is neglected unless you enter it as q. Euler buckling with pin-ended members (buckling length = member length) and no safety factors. Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="truss.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const fmt = Cerchas.fmt;
+// Acepta coma o punto decimal, sea cual sea el idioma del navegador
+const num = (s) => { const v = String(s ?? '').trim().replace(/^\s*[-−]?[1-9]\d{0,2}(,\d{3})+(?=\.|\s*$)/, function (m) { return m.replace(/,/g, ''); }).replace(',', '.').replace('−', '-'); return v === '' ? NaN : Number(v); };
+const num0 = (s) => (String(s ?? '').trim() === '' ? 0 : num(s)); // vacío = 0; un texto no válido da error
+const coma = (s) => String(s ?? '').replace('.', '.');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const MAT = {
+  s275: { n: 'Steel S275', E: 210, fy: 275 },
+  s355: { n: 'Steel S355', E: 210, fy: 355 },
+  al: { n: 'Aluminum 6061-T6', E: 70, fy: 240 },
+  mad: { n: 'Timber C24', E: 11, fy: 24 },
+};
+const CAMPOS = { tubo: [['d', 'D (mm)'], ['t', 't (mm)']], rhueca: [['b', 'b (mm)'], ['h', 'h (mm)'], ['t', 't (mm)']], circ: [['d', 'd (mm)']], rect: [['b', 'b (mm)'], ['h', 'h (mm)']], manual: [['A', 'A (cm²)'], ['I', 'I min (cm⁴)']] };
+const DEF = { tubo: { d: '60.3', t: '4' }, rhueca: { b: '60', h: '60', t: '4' }, circ: { d: '30' }, rect: { b: '40', h: '60' }, manual: { A: '7', I: '25' } };
+
+function propsSeccion(t, d) {
+  const v = Object.fromEntries(Object.entries(d).map(([k, x]) => [k, num(x)]));
+  const pos = (k) => v[k] > 0;
+  for (const [k] of CAMPOS[t]) if (!pos(k)) return { ok: false, e: 'Section: a dimension is missing or is not positive.' };
+  if (t === 'manual') return { ok: true, A: v.A, I: v.I };
+  if (t === 'tubo') { const di = v.d - 2 * v.t; if (di <= 0) return { ok: false, e: 'Section: thickness too large.' }; return { ok: true, A: Math.PI * (v.d ** 2 - di ** 2) / 400, I: Math.PI * (v.d ** 4 - di ** 4) / 64e4 }; }
+  if (t === 'circ') return { ok: true, A: Math.PI * v.d ** 2 / 400, I: Math.PI * v.d ** 4 / 64e4 };
+  if (t === 'rect') return { ok: true, A: v.b * v.h / 100, I: Math.min(v.b * v.h ** 3, v.h * v.b ** 3) / 12e4 };
+  if (t === 'rhueca') { const bi = v.b - 2 * v.t, hi = v.h - 2 * v.t; if (bi <= 0 || hi <= 0) return { ok: false, e: 'Section: thickness too large.' }; return { ok: true, A: (v.b * v.h - bi * hi) / 100, I: Math.min(v.b * v.h ** 3 - bi * hi ** 3, v.h * v.b ** 3 - hi * bi ** 3) / 12e4 }; }
+}
+
+const SECS = [['tubo', 'Circular tube'], ['rhueca', 'Rectangular tube'], ['circ', 'Solid round'], ['rect', 'Solid rectangular'], ['manual', 'Enter A and I']];
+let state = { cab: { d: '12', E: '160', fu: '1570' }, grid: { g: '1', w: '12', h: '4' }, tpl: { tipo: 'pratt', L: '12', h: '2', n: '6', P: '10', q: '0' }, nodos: [], barras: [], mat: 's275', perfiles: [{ sec: 'tubo', dims: { ...DEF.tubo } }], qModo: 'real', ritter: '', rver: true, def: false };
+const INICIAL = JSON.stringify(state);
+let sel = -1, ultimo = null, ultimoRitter = null;
+const nPerf = () => state.perfiles.length;
+const perfilDe = (b) => Math.min(nPerf(), Math.max(1, Math.round(num(b.p)) || 1));
+const limpiaBarra = (x, k) => ({ ...x, i: String(num(x.i) > k + 1 ? num(x.i) - 1 : num(x.i)), j: String(num(x.j) > k + 1 ? num(x.j) - 1 : num(x.j)) });
+
+// Primer dato de la plantilla que no vale: [id del campo, mensaje]
+function revisarPlantilla(t) {
+  if (!Number.isInteger(num(t.n)) || num(t.n) < 2) return ['tn', 'The number of panels must be an integer, 2 or more.'];
+  for (const [k, n] of [['L', 'The span L'], ['h', 'The height h']]) if (!(num(t[k]) > 0) || !isFinite(num(t[k]))) return ['t' + k, `${n} must be a number greater than 0.`];
+  for (const [k, n] of [['P', 'The load P'], ['q', 'The load q']]) if (String(t[k] ?? '').trim() && !isFinite(num(t[k]))) return ['t' + k, `${n} must be a number.`];
+  return null;
+}
+function marcarPlantilla(mal) {
+  $('mal-tpl').hidden = !mal; $('mal-tpl').textContent = mal ? mal[1] + ' The truss has not changed.' : '';
+  for (const k of ['tn', 'tL', 'th', 'tP', 'tq']) {
+    if (mal && mal[0] === k) { $(k).setAttribute('aria-invalid', 'true'); $(k).setAttribute('aria-describedby', 'mal-tpl'); } else { $(k).removeAttribute('aria-invalid'); $(k).removeAttribute('aria-describedby'); }
+  }
+  if (mal) $(mal[0]).focus();
+}
+function generar() {
+  const t = state.tpl, n = Math.max(2, Math.round(num(t.n)) || 2);
+  const nn = t.tipo === 'dosaguas' && n % 2 ? n + 1 : n;
+  if (nn !== n) t.n = String(nn);
+  const c = Cerchas.plantilla(t.tipo, num(t.L) || 1, num(t.h) || 1, nn, num(t.P) || 0);
+  state.nodos = c.nodos.map((o) => ({ x: String(o.x), y: String(o.y), apoyo: o.apoyo, Fx: '0', P: String(o.P) }));
+  const q = num(t.q) || 0;
+  state.barras = c.barras.map((b) => ({ i: String(b.i + 1), j: String(b.j + 1), g: b.g, p: '1', q: b.g === 'sup' && q ? String(q) : '0' }));
+}
+function pintarTablas() {
+  const ap = [['libre', '—'], ['fijo', 'Pinned'], ['rodillo', 'Roller x'], ['rodilloV', 'Roller y']];
+  $('tn-nudos').innerHTML = '<tr><th>No.</th><th>x (m)</th><th>y (m)</th><th>Support</th><th>F<sub>x</sub> (kN)</th><th>P (kN)</th><th><span class="oculto">Remove</span></th></tr>' + state.nodos.map((n, k) => `<tr id="fila-n${k}"${k === sel ? ' class="sel"' : ''}><td>${k + 1}</td>${['x', 'y'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Joint ${k + 1} ${c}"></td>`).join('')}<td><select id="n${k}-apoyo" data-n="${k}" data-c="apoyo" aria-label="Support of joint ${k + 1}">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>${['Fx', 'P'].map((c) => `<td><input id="n${k}-${c}" data-n="${k}" data-c="${c}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n[c]))}" aria-label="Joint ${k + 1} ${c}"></td>`).join('')}<td><button class="del" type="button" data-deln="${k}" aria-label="Remove joint ${k + 1}">×</button></td></tr>`).join('');
+  const opP = (b) => state.perfiles.map((_, p) => `<option value="${p + 1}"${perfilDe(b) === p + 1 ? ' selected' : ''}>P${p + 1}</option>`).join('');
+  $('tb-barras').innerHTML = '<tr><th>No.</th><th>Joint i</th><th>Joint j</th><th>Type</th><th>Section</th><th>q (kN/m)</th><th><span class="oculto">Remove</span></th></tr>' + state.barras.map((b, k) => `<tr><td>${k + 1}</td>${['i', 'j'].map((c) => `<td><input id="b${k}-${c}" data-b="${k}" data-c="${c}" type="text" inputmode="numeric" autocomplete="off" value="${esc(b[c])}" aria-label="Member ${k + 1} joint ${c}"></td>`).join('')}<td><select id="b${k}-tipo" data-b="${k}" data-c="tipo" aria-label="Type of element ${k + 1}"><option value="barra">Member</option><option value="cable"${b.cable ? ' selected' : ''}>Cable</option></select></td>${b.cable ? '<td class="na">—</td><td class="na">—</td>' : `<td><select id="b${k}-p" data-b="${k}" data-c="p" aria-label="Section of member ${k + 1}">${opP(b)}</select></td><td><input id="b${k}-q" data-b="${k}" data-c="q" type="text" inputmode="decimal" autocomplete="off" value="${esc(b.q ?? '0')}" aria-label="Distributed load on member ${k + 1}"></td>`}<td><button class="del" type="button" data-delb="${k}" aria-label="Remove member ${k + 1}">×</button></td></tr>`).join('');
+}
+function pintarPerfiles() {
+  $('perfiles').innerHTML = state.perfiles.map((pf, p) => {
+    pf.dims ||= { ...DEF[pf.sec] };
+    for (const [k] of CAMPOS[pf.sec]) if (pf.dims[k] == null) pf.dims[k] = DEF[pf.sec][k];
+    const usos = state.barras.filter((b) => !b.cable && perfilDe(b) === p + 1).length;
+    return `<div class="perfil"><div class="perfil-cab"><b>Section P${p + 1}</b><span class="hint" style="margin:0">${usos} member${usos === 1 ? '' : 's'}</span>${nPerf() > 1 ? `<button class="del" type="button" data-delp="${p}" aria-label="Remove section P${p + 1}">×</button>` : ''}</div>
+    <div class="row"><div><label for="p${p}-sec">Section</label><select id="p${p}-sec" data-p="${p}" data-c="sec">${SECS.map(([v, l]) => `<option value="${v}"${pf.sec === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    <div class="row">${CAMPOS[pf.sec].map(([k, l]) => `<div><label for="p${p}-${k}">${l}</label><input id="p${p}-${k}" data-p="${p}" data-dim="${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(pf.dims[k]))}"></div>`).join('')}</div>
+    <p class="hint" id="p${p}-props"></p></div>`;
+  }).join('');
+}
+function pintarDatos() {
+  for (const k of ['tipo', 'L', 'h', 'n', 'P', 'q']) $('t' + (k === 'tipo' ? 'p' : k)).value = k === 'tipo' ? state.tpl[k] : coma(state.tpl[k] ?? '0');
+  $('mat').value = state.mat; $('def').checked = !!state.def; $('qm').value = state.qModo || 'real'; $('rver').checked = state.rver !== false;
+  state.cab ||= { d: '12', E: '160', fu: '1570' }; $('cd').value = coma(state.cab.d); $('cE').value = coma(state.cab.E); $('cfu').value = coma(state.cab.fu);
+  pintarTablas(); pintarPerfiles();
+}
+$('mat').innerHTML = Object.entries(MAT).map(([k, m]) => `<option value="${k}">${m.n} (E = ${m.E} GPa, f<sub>y</sub> = ${m.fy} MPa)</option>`.replace(/<\/?sub>/g, '')).join('');
+
+function calcular() {
+  const nc = state.barras.filter((b) => b.cable).length, s = (n) => (n === 1 ? '' : 's'), nb = state.barras.length;
+  $('n-nudos').textContent = `${state.nodos.length} joint${s(state.nodos.length)}`; $('n-barras').textContent = `${nb} member${s(nb)}`; $('n-esf').textContent = '';
+  $('n-cables').textContent = nc ? `${nc} cable${s(nc)}` : 'none'; $('n-perf').textContent = `${(MAT[state.mat] || MAT.s275).n} · ${state.perfiles.length === 1 ? '1 section' : `${state.perfiles.length} sections`}`;
+  const m = MAT[state.mat] || MAT.s275, sps = state.perfiles.map((pf) => propsSeccion(pf.sec, pf.dims || DEF[pf.sec]));
+  sps.forEach((sp, p) => { const el = $(`p${p}-props`); if (el) el.innerHTML = sp.ok ? `A = <b>${fmt(sp.A)} cm²</b> · I<sub>min</sub> = <b>${fmt(sp.I)} cm⁴</b> · i<sub>min</sub> = ${fmt(Math.sqrt(sp.I / sp.A) * 10, 1)} mm` : ''; });
+  const c = {
+    E: m.E, fy: m.fy, qModo: state.qModo === 'proy' ? 'proy' : 'real',
+    perfiles: sps.map((sp) => (sp.ok ? { A: sp.A, I: sp.I } : { A: NaN, I: NaN })),
+    nodos: state.nodos.map((n) => ({ x: num(n.x), y: num(n.y), apoyo: n.apoyo, Fx: num0(n.Fx), P: num0(n.P) })),
+    barras: state.barras.map((b) => ({ i: num(b.i) - 1, j: num(b.j) - 1, cable: !!b.cable, p: perfilDe(b) - 1, q: b.cable ? 0 : num0(b.q) })),
+  };
+  const usados = new Set(c.barras.filter((b) => !b.cable).map((b) => b.p));
+  const errSec = sps.map((sp, p) => (!sp.ok && usados.has(p) ? (nPerf() > 1 ? `Section P${p + 1}: ` : '') + sp.e.replace('Section: ', '') : null)).filter(Boolean);
+  const cb = state.cab || {}, dcab = num(cb.d);
+  c.cable = { A: dcab > 0 ? Math.PI * dcab * dcab / 400 : NaN, E: num(cb.E), fu: num(cb.fu) };
+  $('cab-props').innerHTML = dcab > 0 ? `A = π·d²/4 = <b>${fmt(c.cable.A, 3)} cm²</b>` : '';
+  const r = Cerchas.resolver(c);
+  const vacio = !state.nodos.length;
+  const errs = vacio ? [] : [...errSec, ...(r.ok ? [] : r.errores.filter((e) => !errSec.length || !(r.errores.deArea || []).includes(e)))];
+  $('errores').innerHTML = errs.length ? `<div class="err" role="alert">${errs.map((e) => `<p>${e}</p>`).join('')}</div>` : '';
+  ultimo = { r, c };
+  if (!r.ok) { $('kpis').innerHTML = [['Structure', esc(r.clase || 'incomplete')], ['Largest tension', '—'], ['Largest compression', '—'], ['Utilization of the most loaded member', '—'], ['Largest displacement', '—']].map(([t, v]) => `<div class="kpi"><small>${t}</small><b>${v}</b><small>&nbsp;</small></div>`).join(''); $('tres').innerHTML = ''; ultimoRitter = null; pintarRitter(); pintarPasos(r.pasos || []); dibujar(); return; }
+  const N = r.N, it = N.reduce((a, v, k) => (v > N[a] ? k : a), 0), ic = N.reduce((a, v, k) => (v < N[a] ? k : a), 0);
+  let umax = 0; for (let k = 0; k < c.nodos.length; k++) umax = Math.max(umax, Math.hypot(r.u[2 * k], r.u[2 * k + 1]));
+  const k = [
+    ['Structure', /\d/.test(r.clase) ? `indeterminate (${r.clase.match(/\d+/)[0]})` : r.clase, r.flojos.length ? `${r.flojos.length} slack cable${r.flojos.length > 1 ? 's' : ''}` : ''],
+    ['Largest tension', N[it] > 0 ? `${fmt(N[it])} <i>kN</i>` : '—', N[it] > 0 ? `member ${it + 1}` : '', 't'],
+    ['Largest compression', N[ic] < 0 ? `${fmt(N[ic])} <i>kN</i>` : '—', N[ic] < 0 ? `member ${ic + 1}` : '', 'c'],
+  ];
+  if (r.barras) k.push(['Utilization of the most loaded member', `${fmt(r.barras[r.peor].util * 100, 0)} <i>%</i>`, `member ${r.peor + 1} · ${r.barras[r.peor].util <= 1 ? 'passes' : 'FAILS'}`, 'main' + (r.barras[r.peor].util > 1 ? ' mal' : '')]);
+  k.push(['Largest displacement', `${fmt(umax, 2)} <i>mm</i>`]);
+  $('kpis').innerHTML = k.map(([t, v, s, cl]) => `<div class="kpi ${cl || ''}"><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('');
+  $('tres').innerHTML = '<tr><th>Member</th><th>Joints</th><th>Section</th><th>L (m)</th><th>N (kN)</th><th>State</th><th>σ (MPa)</th><th>N<sub>cr</sub> (kN)</th><th>Utilization</th></tr>' + c.barras.map((b, m) => {
+    const x = r.barras[m], cl = N[m] > 0 ? 't' : N[m] < 0 ? 'c' : '';
+    return `<tr><td>${m + 1}</td><td>${b.i + 1}–${b.j + 1}</td><td>${b.cable ? 'cable' : 'P' + (b.p + 1)}</td><td>${fmt(r.geo[m].L, 3)}</td><td class="${cl}">${fmt(N[m])}</td><td class="${cl}">${b.cable ? (r.flojos.includes(m) ? 'Slack cable' : N[m] > 0 ? 'Cable in tension' : 'Unloaded cable') : N[m] > 0 ? 'Tension' : N[m] < 0 ? 'Compression' : 'Zero'}</td><td>${fmt(x.sigma, 1)}</td><td>${N[m] < 0 && x.Ncr ? fmt(x.Ncr, 1) : '—'}</td><td><div class="bar${x.util > 1 ? ' mal' : ''}" title="${fmt(x.util * 100, 0)} %"><i style="width:${Math.min(100, x.util * 100)}%"></i></div>${fmt(x.util * 100, 0)} %</td></tr>`;
+  }).join('');
+  $('n-esf').textContent = `${nb} member${s(nb)}`;
+  calcRitter();
+  pintarPasos(r.pasos);
+  dibujar();
+}
+function calcRitter() {
+  const { r, c } = ultimo;
+  let m = num(state.ritter) - 1;
+  if (!(m >= 0 && m < c.barras.length)) {
+    // automática: la barra más cargada que se pueda despejar con un corte
+    const orden = c.barras.map((_, k) => k).sort((a, b) => Math.abs(r.N[b]) - Math.abs(r.N[a]));
+    m = -1;
+    for (const k of orden) { const R = Cerchas.ritter(c, r, k); if (R.ok) { m = k; ultimoRitter = { ...R, m }; break; } }
+    if (m < 0) ultimoRitter = { ok: false, pasos: ['No member was found that can be cut with a section through only three members.'], m: -1 };
+  } else ultimoRitter = { ...Cerchas.ritter(c, r, m), m };
+  pintarRitter();
+}
+function pintarRitter() {
+  const c = ultimo?.c, nb = c ? c.barras.length : 0, v = state.ritter || '';
+  $('rb').innerHTML = `<option value="">Automatic${ultimoRitter && ultimoRitter.m >= 0 && !v ? ` (member ${ultimoRitter.m + 1})` : ''}</option>` + Array.from({ length: nb }, (_, k) => `<option value="${k + 1}">Member ${k + 1} (${c.barras[k].i + 1}–${c.barras[k].j + 1})</option>`).join('');
+  $('rb').value = num(v) >= 1 && num(v) <= nb ? v : '';
+  const ps = ultimoRitter ? ultimoRitter.pasos : [];
+  $('ritter').innerHTML = ps.map((p) => (p.startsWith('<h4>') ? p.replace('<h4>', '<h4 aria-level="3">') : p.startsWith('$$') ? linea(p) : `<p>${linea(p)}</p>`)).join('');
+}
+
+function etiquetador(W, H) {
+  const cajas = [];
+  const choca = (c) => c.x < 0 || c.x + c.w > W || c.y < 0 || c.y + c.h > H || cajas.some((o) => c.x < o.x + o.w && o.x < c.x + c.w && c.y < o.y + o.h && o.y < c.y + c.h);
+  const f = (x, ys, texto, forzar) => {
+    const w = texto.length * 6.6 + 6, h = 14;
+    for (const y of ys) { const c = { x: x - w / 2, y: y - 11, w, h }; if (!choca(c)) { cajas.push(c); return { x, y }; } }
+    if (forzar) { const y = ys[0]; cajas.push({ x: x - w / 2, y: y - 11, w, h }); return { x, y }; }
+    return null;
+  };
+  f.reservar = (x, y, w, h) => cajas.push({ x: x - w / 2, y: y - h / 2, w, h });
+  return f;
+}
+function flecha(x1, y1, x2, y2, c, w = 2) {
+  const a = Math.atan2(y2 - y1, x2 - x1), l = 9, s = 5, bx = x2 - l * Math.cos(a), by = y2 - l * Math.sin(a), px = -Math.sin(a) * s, py = Math.cos(a) * s;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w}"/><polygon points="${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}" fill="${c}"/>`;
+}
+function dibujar() {
+  const svg = $('sv'); if (!ultimo) return;
+  const { r, c } = ultimo, W = svg.clientWidth || 700;
+  const ok = c.nodos.filter((n) => isFinite(n.x) && isFinite(n.y));
+  const editar = modo !== 'ver' || !ok.length;
+  const G = grid();
+  const xs = ok.map((n) => n.x), ys = ok.map((n) => n.y);
+  if (editar) xs.push(0, G.w), ys.push(0, G.h);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const mx = W < 500 ? 36 : 56, mt = 70, mb = editar ? 100 : 70;
+  // alto del dibujo ajustado a la forma de la celosía (sin huecos enormes en el móvil)
+  const H = Math.round(Math.max(240, Math.min(380, mt + mb + (maxy - miny) * (W - 2 * mx) / Math.max(maxx - minx, 1e-6))));
+  if (+svg.getAttribute('height') !== H) svg.setAttribute('height', H);
+  const esc2 = Math.min((W - 2 * mx) / Math.max(maxx - minx, 1e-6), (H - mt - mb) / Math.max(maxy - miny, 1e-6));
+  const ox = (W - (maxx - minx) * esc2) / 2, oy = mt + ((H - mt - mb) - (maxy - miny) * esc2) / 2;
+  const X = (x) => ox + (x - minx) * esc2, Y = (y) => oy + (maxy - y) * esc2;
+  vista = { X, Y, inv: (px, py) => [minx + (px - ox) / esc2, maxy - (py - oy) / esc2], esc: esc2 };
+  const put = etiquetador(W, H);
+  const N = r.ok ? r.N : null, Nmax = N ? Math.max(1e-9, ...N.map(Math.abs)) : 1;
+  let s = '', lab = '';
+  if (editar) {
+    const x0 = Math.min(0, minx), x1 = Math.max(G.w, maxx), y0 = Math.min(0, miny), y1 = Math.max(G.h, maxy);
+    for (let x = Math.ceil(x0 / G.g - 1e-9) * G.g; x <= x1 + 1e-9; x += G.g) { const ent = Math.abs(x - Math.round(x)) < 1e-9; s += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(y0)}" y2="${Y(y1)}" stroke="var(--line)" stroke-width="${ent ? 1.2 : .6}"${ent ? '' : ' stroke-dasharray="3 3"'}/>`; if (ent) { lab += `<text x="${X(x)}" y="${Y(y0) + 48}" text-anchor="middle" style="font-size:10px;fill:var(--grey)">${fmt(x, 0)}</text>`; put.reservar(X(x), Y(y0) + 44, 14, 12); } }
+    for (let y = Math.ceil(y0 / G.g - 1e-9) * G.g; y <= y1 + 1e-9; y += G.g) { const ent = Math.abs(y - Math.round(y)) < 1e-9; s += `<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="${ent ? 1.2 : .6}"${ent ? '' : ' stroke-dasharray="3 3"'}/>`; if (ent) { lab += `<text x="${X(x0) - 14}" y="${Y(y) + 4}" text-anchor="end" style="font-size:10px;fill:var(--grey)">${fmt(y, 0)}</text>`; put.reservar(X(x0) - 20, Y(y), 14, 12); } }
+  }
+  // deformada
+  if (state.def && r.ok) {
+    let um = 0; c.nodos.forEach((n, k) => { um = Math.max(um, Math.hypot(r.u[2 * k], r.u[2 * k + 1])); });
+    const f = um > 0 ? (0.06 * Math.max(maxx - minx, maxy - miny)) / (um / 1000) : 0;
+    c.barras.forEach((b) => { const a = c.nodos[b.i], d = c.nodos[b.j]; if (!a || !d) return; s += `<line x1="${X(a.x + r.u[2 * b.i] / 1000 * f)}" y1="${Y(a.y + r.u[2 * b.i + 1] / 1000 * f)}" x2="${X(d.x + r.u[2 * b.j] / 1000 * f)}" y2="${Y(d.y + r.u[2 * b.j + 1] / 1000 * f)}" stroke="var(--grey)" stroke-width="1.5" stroke-dasharray="5 4"/>`; });
+    lab += `<text x="${W - 6}" y="${H - 6}" text-anchor="end" style="fill:var(--grey)">deformed shape ×${fmt(f, 0)}</text>`;
+  }
+  // corte de Ritter: la parte que no se estudia se atenúa
+  const RC = r.ok && modo === 'ver' && state.rver !== false && ultimoRitter?.ok ? ultimoRitter.corte : null;
+  const enS = RC ? new Set(RC.lado) : null;
+  const tenue = (b, m) => RC && !RC.barras.includes(m) && !enS.has(b.i) && !enS.has(b.j);
+  // cargas repartidas sobre las barras (cada valor de q se rotula una sola vez)
+  const qRot = new Set();
+  c.barras.forEach((b, m) => {
+    const a = c.nodos[b.i], d = c.nodos[b.j]; if (!b.q || !a || !d || !isFinite(a.x + a.y + d.x + d.y)) return;
+    const x1 = X(a.x), y1 = Y(a.y), x2 = X(d.x), y2 = Y(d.y), up = b.q < 0, nf = Math.max(2, Math.min(7, Math.round(Math.hypot(x2 - x1, y2 - y1) / 28)));
+    let g = '';
+    for (let j = 0; j <= nf; j++) { const t = (j + 0.5 * (j === 0) - 0.5 * (j === nf)) / nf, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; g += up ? flecha(x, y - 8, x, y - 26, 'var(--grey)', 1.2) : flecha(x, y - 26, x, y - 8, 'var(--grey)', 1.2); }
+    g += `<line x1="${x1}" y1="${y1 - 26}" x2="${x2}" y2="${y2 - 26}" stroke="var(--grey)" stroke-width="1.2"/>`;
+    s += g;
+    const tq = `q = ${fmt(Math.abs(b.q), 1)} kN/m`, p = qRot.has(b.q) ? null : put((x1 + x2) / 2, [(y1 + y2) / 2 - 32, (y1 + y2) / 2 - 44, (y1 + y2) / 2 - 56], tq);
+    if (p) qRot.add(b.q);
+    if (p) lab += `<text x="${p.x}" y="${p.y}" text-anchor="middle" style="fill:var(--grey);font-size:11px;font-weight:600">${tq}</text>`;
+  });
+  // barras
+  c.barras.forEach((b, m) => {
+    const a = c.nodos[b.i], d = c.nodos[b.j]; if (!a || !d || !isFinite(a.x + a.y + d.x + d.y)) return;
+    if (tenue(b, m)) s += '<g opacity=".22">';
+    const cierra = tenue(b, m) ? '</g>' : '';
+    const v = N ? N[m] : 0, col = !N || Math.abs(v) < 1e-9 ? 'var(--grey)' : v > 0 ? 'var(--blue)' : 'var(--red)';
+    if (b.cable) {
+      const flojo = r.ok && r.flojos.includes(m), w = N && !flojo ? 1.5 + 2.5 * Math.abs(v) / Nmax : 1.5;
+      s += `<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(d.x)}" y2="${Y(d.y)}" stroke="${flojo || !N || !v ? 'var(--grey)' : 'var(--blue)'}" stroke-width="${w.toFixed(1)}" stroke-dasharray="${flojo ? '2 5' : '10 3 2 3'}" stroke-linecap="round"/>` + cierra;
+      return;
+    }
+    const w = N ? 2 + 5 * Math.abs(v) / Nmax : 2;
+    s += `<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(d.x)}" y2="${Y(d.y)}" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"${N && Math.abs(v) < 1e-9 ? ' stroke-dasharray="4 4"' : ''}/>` + cierra;
+  });
+  // línea de corte y punto de Ritter
+  if (RC) {
+    const mids = RC.barras.map((m) => { const b = c.barras[m], a = c.nodos[b.i], d = c.nodos[b.j]; return [(X(a.x) + X(d.x)) / 2, (Y(a.y) + Y(d.y)) / 2]; });
+    let i0 = 0, j0 = 1, dm = -1;
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const dd = Math.hypot(mids[i][0] - mids[j][0], mids[i][1] - mids[j][1]); if (dd > dm) { dm = dd; i0 = i; j0 = j; } }
+    const ux = (mids[j0][0] - mids[i0][0]) / (dm || 1), uy = (mids[j0][1] - mids[i0][1]) / (dm || 1);
+    const ord = mids.slice().sort((p, q) => (p[0] - mids[i0][0]) * ux + (p[1] - mids[i0][1]) * uy - ((q[0] - mids[i0][0]) * ux + (q[1] - mids[i0][1]) * uy));
+    const pts = [[ord[0][0] - ux * 24, ord[0][1] - uy * 24], ...ord, [ord[2][0] + ux * 24, ord[2][1] + uy * 24]];
+    s += `<polyline points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="8 5"/>`;
+    const e = pts[pts.length - 1]; lab += `<text x="${e[0] + 4}" y="${e[1] + 4}" style="fill:var(--red);font-weight:700">cut</text>`; put.reservar(e[0] + 20, e[1], 40, 14);
+    if (RC.O) { const ox2 = X(RC.O[0]), oy2 = Y(RC.O[1]); if (ox2 > 0 && ox2 < W && oy2 > 0 && oy2 < H) { s += `<circle cx="${ox2}" cy="${oy2}" r="13" fill="none" stroke="var(--red)" stroke-width="2"/>`; lab += `<text x="${ox2 + 15}" y="${oy2 - 12}" style="fill:var(--red);font-weight:800">O</text>`; put.reservar(ox2 + 19, oy2 - 16, 14, 14); } }
+  }
+  // nudos (se reservan antes que las etiquetas)
+  c.nodos.forEach((n, k) => { if (isFinite(n.x + n.y)) put.reservar(X(n.x), Y(n.y), 20, 20); });
+  // apoyos y cargas
+  c.nodos.forEach((n, k) => {
+    if (!isFinite(n.x + n.y)) return;
+    const x = X(n.x), y = Y(n.y);
+    if (n.apoyo === 'fijo' || n.apoyo === 'rodillo') {
+      s += `<polygon points="${x},${y + 8} ${x - 11},${y + 27} ${x + 11},${y + 27}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+      s += n.apoyo === 'rodillo' ? `<circle cx="${x - 6}" cy="${y + 32}" r="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x + 6}" cy="${y + 32}" r="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/><line x1="${x - 15}" x2="${x + 15}" y1="${y + 37}" y2="${y + 37}" stroke="var(--ink)" stroke-width="2"/>` : `<line x1="${x - 15}" x2="${x + 15}" y1="${y + 28}" y2="${y + 28}" stroke="var(--ink)" stroke-width="2"/>`;
+      put.reservar(x, y + 24, 32, 30);
+    } else if (n.apoyo === 'rodilloV') {
+      s += `<polygon points="${x - 8},${y} ${x - 27},${y - 11} ${x - 27},${y + 11}" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="${x - 37}" x2="${x - 37}" y1="${y - 15}" y2="${y + 15}" stroke="var(--ink)" stroke-width="2"/>`;
+      put.reservar(x - 24, y, 30, 32);
+    }
+    if (n.P) {
+      const up = n.P < 0;
+      s += up ? flecha(x, y - 8, x, y - 46, 'var(--ink)') : flecha(x, y - 46, x, y - 8, 'var(--ink)');
+      put.reservar(x, y - 27, 10, 38);
+      const t = `${fmt(Math.abs(n.P), 1)} kN`, p = put(x, [y - 52, y - 66], t, 1);
+      lab += `<text x="${p.x}" y="${p.y}" text-anchor="middle" style="font-weight:700">${t}</text>`;
+    }
+    if (n.Fx) {
+      const dir = n.Fx > 0 ? 1 : -1;
+      s += flecha(x - dir * 46, y, x - dir * 8, y, 'var(--ink)');
+      const t = `${fmt(Math.abs(n.Fx), 1)} kN`, p = put(x - dir * 30, [y - 8, y + 18], t, 1);
+      lab += `<text x="${p.x}" y="${p.y}" text-anchor="middle" style="font-weight:700">${t}</text>`;
+    }
+  });
+  // reacciones
+  if (r.ok) r.reac.forEach((R, k) => {
+    const n = c.nodos[k]; if (R.apoyo === 'libre') return;
+    const x = X(n.x), y = Y(n.y), parts = [];
+    if (APO[R.apoyo][1]) parts.push(`R<tspan dy="3" style="font-size:9px">y</tspan><tspan dy="-3"> = ${fmt(R.Ry)}</tspan>`);
+    if (APO[R.apoyo][0]) parts.push(`R<tspan dy="3" style="font-size:9px">x</tspan><tspan dy="-3"> = ${fmt(R.Rx)}</tspan>`);
+    parts.forEach((t, j) => { const plain = t.replace(/<[^>]+>/g, ''); const p = put(x, [y + 56 + 14 * j, y + 64 + 14 * j, y + 78 + 14 * j, y - 20], plain, 1); lab += `<text x="${p.x}" y="${p.y}" text-anchor="middle" style="fill:var(--grey);font-weight:600">${t}</text>`; });
+  });
+  // etiquetas de esfuerzo en el centro de cada barra
+  if (N) c.barras.forEach((b, m) => {
+    const a = c.nodos[b.i], d = c.nodos[b.j]; if (!a || !d) return;
+    if (tenue(b, m)) return;
+    const x = (X(a.x) + X(d.x)) / 2, y = (Y(a.y) + Y(d.y)) / 2, t = b.cable && r.flojos.includes(m) ? 'slack' : fmt(N[m], 1);
+    const p = put(x, [y + 4, y - 9, y + 17, y - 22, y + 30], t);
+    if (p) lab += `<rect x="${p.x - t.length * 3.3 - 3}" y="${p.y - 11}" width="${t.length * 6.6 + 6}" height="14" fill="var(--bg)" opacity=".85"/><text x="${p.x}" y="${p.y}" text-anchor="middle" style="font-weight:700;fill:${N[m] > 0 ? 'var(--blue)' : N[m] < 0 ? 'var(--red)' : 'var(--grey)'}">${t}</text>`;
+  });
+  // nudos encima de todo
+  c.nodos.forEach((n, k) => {
+    if (!isFinite(n.x + n.y)) return;
+    s += `<g data-nudo="${k}" style="cursor:pointer"><circle cx="${X(n.x)}" cy="${Y(n.y)}" r="9" fill="${k === sel ? 'var(--ink)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(n.x)}" y="${Y(n.y) + 4}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:${k === sel ? 'var(--bg)' : 'var(--ink)'}">${k + 1}</text></g>`;
+  });
+  svg.innerHTML = s + lab + '<g id="tmp"></g>';
+  previsual();
+}
+const APO = Cerchas.APOYOS;
+
+// ---- Dibujo a mano sobre la cuadrícula ----
+let modo = 'ver', vista = null, inicio = null, cursor = null;
+const HINTS = {
+  ver: 'Tap a joint to see and change its loads and support, or a member to solve it by the method of sections.',
+  cable: 'Same as with members, but it creates cables (they only work in tension). If there is already a member between those two joints, it becomes a cable.',
+  barra: 'Tap a grid point and then another to create a member. You can keep chaining members; tap the last point again to stop.',
+  apoyo: 'Tap a joint to change its support: free → pinned → roller in x → roller in y.',
+  carga: 'Tap a joint and enter its load in the box.',
+  borrar: 'Tap a joint to delete it with its members, or tap a member to delete only that member.',
+};
+function grid() {
+  const g = num(state.grid?.g) === 0.5 ? 0.5 : 1;
+  return { g, w: Math.max(g, num(state.grid?.w) || 12), h: Math.max(g, num(state.grid?.h) || 4) };
+}
+const ajustar = (v) => { const g = grid().g; return +(Math.round(v / g) * g).toFixed(6); };
+function puntoSvg(e) { const b = $('sv').getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+function nudoEn(px, py, radio = 14) {
+  let k = -1, d = radio;
+  state.nodos.forEach((n, i) => { const x = num(n.x), y = num(n.y); if (!isFinite(x + y)) return; const dd = Math.hypot(vista.X(x) - px, vista.Y(y) - py); if (dd < d) { d = dd; k = i; } });
+  return k;
+}
+function nudoEnCoord(x, y) { return state.nodos.findIndex((n) => Math.abs(num(n.x) - x) < 1e-6 && Math.abs(num(n.y) - y) < 1e-6); }
+function asegurarNudo(x, y) { let k = nudoEnCoord(x, y); if (k < 0) { state.nodos.push({ x: String(x), y: String(y), apoyo: 'libre', Fx: '0', P: '0' }); k = state.nodos.length - 1; } return k; }
+function barraEn(px, py) {
+  let k = -1, d = 9;
+  state.barras.forEach((b, m) => {
+    const a = state.nodos[num(b.i) - 1], c = state.nodos[num(b.j) - 1]; if (!a || !c) return;
+    const ax = vista.X(num(a.x)), ay = vista.Y(num(a.y)), cx = vista.X(num(c.x)), cy = vista.Y(num(c.y));
+    const L2 = (cx - ax) ** 2 + (cy - ay) ** 2; if (!L2) return;
+    const t = Math.max(0, Math.min(1, ((px - ax) * (cx - ax) + (py - ay) * (cy - ay)) / L2));
+    const dd = Math.hypot(px - (ax + t * (cx - ax)), py - (ay + t * (cy - ay)));
+    if (dd < d) { d = dd; k = m; }
+  });
+  return k;
+}
+function borrarNudo(k) {
+  state.nodos.splice(k, 1);
+  state.barras = state.barras.filter((x) => num(x.i) !== k + 1 && num(x.j) !== k + 1).map((x) => limpiaBarra(x, k));
+  if (sel === k) sel = -1; else if (sel > k) sel--;
+}
+function previsual() {
+  const g = $('tmp'); if (!g || !vista) return;
+  let s = '';
+  if ((modo === 'barra' || modo === 'cable') && cursor) {
+    const [x, y] = cursor;
+    if (inicio) s += `<line x1="${vista.X(inicio[0])}" y1="${vista.Y(inicio[1])}" x2="${vista.X(x)}" y2="${vista.Y(y)}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    s += `<circle cx="${vista.X(x)}" cy="${vista.Y(y)}" r="6" fill="var(--red)" opacity=".7"/><text x="${vista.X(x) + 10}" y="${vista.Y(y) - 8}" style="font-size:11px;font-weight:600">(${fmt(x, 1)}; ${fmt(y, 1)})</text>`;
+  }
+  if ((modo === 'barra' || modo === 'cable') && inicio) s += `<circle cx="${vista.X(inicio[0])}" cy="${vista.Y(inicio[1])}" r="7" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
+  g.innerHTML = s;
+}
+function pintarModo() {
+  document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === modo));
+  $('modo-hint').textContent = HINTS[modo];
+  $('gg').value = String(grid().g); $('gw').value = coma(state.grid?.w ?? '12'); $('gh').value = coma(state.grid?.h ?? '4');
+  $('sv').style.cursor = modo === 'ver' ? 'default' : 'crosshair';
+}
+function pintarPanel() {
+  const p = $('panel-nudo'), n = state.nodos[sel];
+  p.hidden = !n || !['ver', 'carga', 'apoyo'].includes(modo);
+  if (p.hidden) return;
+  const ap = [['libre', 'Free'], ['fijo', 'Pinned'], ['rodillo', 'Roller x'], ['rodilloV', 'Roller y']];
+  p.innerHTML = `<div style="grid-column:1/-1"><b>Joint ${sel + 1} · (${fmt(num(n.x), 2)}, ${fmt(num(n.y), 2)}) m</b></div>
+    <div><label for="pn-P">P downward (kN)</label><input id="pn-P" data-pn="P" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n.P))}"></div>
+    <div><label for="pn-Fx">F<sub>x</sub> (kN)</label><input id="pn-Fx" data-pn="Fx" type="text" inputmode="decimal" autocomplete="off" value="${esc(coma(n.Fx))}"></div>
+    <div><label for="pn-ap">Support</label><select id="pn-ap" data-pn="apoyo">${ap.map(([v, l]) => `<option value="${v}"${n.apoyo === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+}
+function cambio() { pintarTablas(); pintarPanel(); guardar(); calcular(); }
+$('sv').addEventListener('click', (e) => {
+  if (!vista) return;
+  const [px, py] = puntoSvg(e);
+  const kn = nudoEn(px, py);
+  if (modo === 'ver' || modo === 'carga') {
+    if (kn < 0 && modo === 'ver') { const kb = barraEn(px, py); if (kb >= 0) { state.ritter = String(kb + 1); state.rver = true; $('rver').checked = true; guardar(); calcRitter(); dibujar(); } return; }
+    if (kn < 0) return;
+    sel = kn; pintarTablas(); pintarPanel(); dibujar();
+    if (modo === 'carga') $('pn-P')?.select();
+    return;
+  }
+  if (modo === 'apoyo') {
+    if (kn < 0) return;
+    const orden = ['libre', 'fijo', 'rodillo', 'rodilloV'], n = state.nodos[kn];
+    n.apoyo = orden[(orden.indexOf(n.apoyo) + 1) % orden.length]; sel = kn; return cambio();
+  }
+  if (modo === 'borrar') {
+    if (kn >= 0) { borrarNudo(kn); return cambio(); }
+    const kb = barraEn(px, py); if (kb >= 0) { state.barras.splice(kb, 1); return cambio(); }
+    return;
+  }
+  if (modo === 'barra' || modo === 'cable') {
+    const [mx, my] = vista.inv(px, py);
+    const p = kn >= 0 ? [num(state.nodos[kn].x), num(state.nodos[kn].y)] : [ajustar(mx), ajustar(my)];
+    if (!inicio) { inicio = p; previsual(); return; }
+    if (Math.abs(p[0] - inicio[0]) < 1e-9 && Math.abs(p[1] - inicio[1]) < 1e-9) { inicio = null; previsual(); return; }
+    const a = asegurarNudo(inicio[0], inicio[1]), b = asegurarNudo(p[0], p[1]);
+    const ex = state.barras.find((x) => (num(x.i) === a + 1 && num(x.j) === b + 1) || (num(x.i) === b + 1 && num(x.j) === a + 1));
+    if (ex) ex.cable = modo === 'cable';
+    else state.barras.push({ i: String(a + 1), j: String(b + 1), ...(modo === 'cable' ? { cable: true } : {}) });
+    inicio = p; cambio();
+  }
+});
+$('sv').addEventListener('pointermove', (e) => {
+  if ((modo !== 'barra' && modo !== 'cable') || !vista) return;
+  const [px, py] = puntoSvg(e), kn = nudoEn(px, py), [mx, my] = vista.inv(px, py);
+  cursor = kn >= 0 ? [num(state.nodos[kn].x), num(state.nodos[kn].y)] : [ajustar(mx), ajustar(my)];
+  previsual();
+});
+$('sv').addEventListener('pointerleave', () => { cursor = null; previsual(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && inicio) { inicio = null; previsual(); } });
+
+// ---- Paso a paso en LaTeX (KaTeX) ----
+let ultimosPasos = [];
+function tex(src, display) {
+  if (!window.katex) return `<code>${esc(src)}</code>`;
+  try { return katex.renderToString(src, { displayMode: display, throwOnError: false, strict: false }); } catch (_) { return `<code>${esc(src)}</code>`; }
+}
+function linea(p) {
+  return p.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<div class="eq">${tex(m, true)}</div>`).replace(/\$([^$]+?)\$/g, (_, m) => tex(m, false));
+}
+function pintarPasos(pasos) {
+  ultimosPasos = pasos || [];
+  $('pasos').innerHTML = ultimosPasos.map((p) => (p.startsWith('<h4>') ? p : p.startsWith('$$') ? linea(p) : `<p>${linea(p)}</p>`)).join('');
+}
+function latexDoc() {
+  const out = ['% Generated by the calculator. Requires \\usepackage{amsmath,amssymb}'];
+  for (const p of [...ultimosPasos, ...(ultimoRitter?.pasos || [])]) {
+    if (p.startsWith('<h4>')) { out.push('', `\\subsection*{${p.replace(/<[^>]+>/g, '')}}`); continue; }
+    let s = p.replace(/<b>([\s\S]*?)<\/b>/g, '\\textbf{$1}').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '\\&');
+    s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `
+\\[
+${m}
+\\]
+`);
+    out.push(s.trim(), '');
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+addEventListener('katex-listo', () => { pintarPasos(ultimosPasos); pintarRitter(); });
+$('copiar-tex').addEventListener('click', async (e) => {
+  e.preventDefault(); e.stopPropagation();
+  const txt = latexDoc(), b = $('copiar-tex');
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied ✓'; }
+  catch (_) { $('tex-src').hidden = false; $('tex-src').value = txt; $('tex-src').select(); b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy LaTeX'; }, 2000);
+});
+
+// eventos
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.modo) { modo = b.dataset.modo; inicio = null; cursor = null; pintarModo(); pintarPanel(); return dibujar(); }
+  if (b.id === 'limpiar') { state.nodos = []; state.barras = []; sel = -1; inicio = null; modo = 'barra'; pintarModo(); pintarPanel(); pintarTablas(); }
+  else if (b.id === 'gen') { const mal = revisarPlantilla(state.tpl); marcarPlantilla(mal); if (mal) return; generar(); sel = -1; pintarTablas(); pintarPanel(); }
+  else if (b.id === 'add-n') { const u = state.nodos[state.nodos.length - 1]; state.nodos.push({ x: u ? String(num(u.x) + 1) : '0', y: u ? u.y : '0', apoyo: 'libre', Fx: '0', P: '0' }); pintarTablas(); }
+  else if (b.id === 'add-b') { const n = state.nodos.length; state.barras.push({ i: String(Math.max(1, n - 1)), j: String(n), p: '1', q: '0' }); pintarTablas(); }
+  else if (b.id === 'add-p') { const u = state.perfiles[nPerf() - 1]; state.perfiles.push({ sec: u.sec, dims: { ...u.dims } }); pintarTablas(); pintarPerfiles(); }
+  else if (b.dataset.delp) {
+    const p = +b.dataset.delp + 1;
+    state.perfiles.splice(p - 1, 1);
+    state.barras.forEach((x) => { const v = Math.round(num(x.p)) || 1; x.p = String(v === p ? 1 : v > p ? v - 1 : v); });
+    pintarTablas(); pintarPerfiles();
+  } else if (b.id === 'auto-p') {
+    if (nPerf() < 2) { const u = state.perfiles[0]; state.perfiles.push(u.sec === 'tubo' ? { sec: 'tubo', dims: { d: '42.4', t: '3.2' } } : { sec: u.sec, dims: { ...u.dims } }); }
+    let sinG = 0;
+    state.barras.forEach((x) => { if (x.cable) return; let g = x.g; if (!g) { sinG++; const a = state.nodos[num(x.i) - 1], d = state.nodos[num(x.j) - 1]; g = a && d && Math.abs(num(a.y) - num(d.y)) < 1e-9 ? 'inf' : 'alma'; } x.p = g === 'alma' ? '2' : '1'; });
+    $('auto-hint').textContent = sinG ? 'In members drawn by hand, the horizontal ones are treated as chords.' : '';
+    pintarTablas(); pintarPerfiles();
+  }
+  else if (b.dataset.deln) {
+    const k = +b.dataset.deln;
+    borrarNudo(k); sel = -1; pintarTablas();
+  } else if (b.dataset.delb) { state.barras.splice(+b.dataset.delb, 1); pintarTablas(); }
+  else return;
+  guardar(); calcular();
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.pn) { state.nodos[sel][t.dataset.pn] = t.value; pintarTablas(); }
+  else if (t.dataset.n) { state.nodos[+t.dataset.n][t.dataset.c] = t.value; if (+t.dataset.n === sel) pintarPanel(); }
+  else if (['gg', 'gw', 'gh'].includes(t.id)) { state.grid = { ...(state.grid || {}), [t.id.slice(1)]: t.value }; guardar(); return dibujar(); }
+  else if (t.dataset.b) { if (t.dataset.c === 'tipo') { state.barras[+t.dataset.b].cable = t.value === 'cable'; pintarTablas(); } else { state.barras[+t.dataset.b][t.dataset.c] = t.value; if (t.dataset.c === 'q') { guardar(); calcular(); return; } } pintarPerfiles(); }
+  else if (t.dataset.p && t.dataset.c === 'sec') { const pf = state.perfiles[+t.dataset.p]; pf.sec = t.value; pf.dims = { ...DEF[t.value] }; pintarPerfiles(); }
+  else if (t.dataset.p && t.dataset.dim) state.perfiles[+t.dataset.p].dims[t.dataset.dim] = t.value;
+  else if (t.id === 'qm') state.qModo = t.value;
+  else if (t.id === 'rb') { state.ritter = t.value; guardar(); calcRitter(); return dibujar(); }
+  else if (t.id === 'rver') { state.rver = t.checked; guardar(); return dibujar(); }
+  else if (['cd', 'cE', 'cfu'].includes(t.id)) state.cab = { ...(state.cab || {}), [{ cd: 'd', cE: 'E', cfu: 'fu' }[t.id]]: t.value };
+  else if (t.id === 'tp') { state.tpl.tipo = t.value; return guardar(); }
+  else if (['tL', 'th', 'tn', 'tP', 'tq'].includes(t.id)) { state.tpl[t.id.slice(1)] = t.value; if (!$('mal-tpl').hidden) marcarPlantilla(null); return guardar(); }
+  else if (t.id === 'mat') state.mat = t.value;
+  else if (t.id === 'def') { state.def = t.checked; guardar(); return dibujar(); }
+  else return;
+  guardar(); calcular();
+});
+function guardar() { soltarEjemplo(); try { localStorage.setItem('cerchas-v1-en', JSON.stringify(state)); } catch (_) {} }
+window.claude?.hot?.snapshot?.(() => state);
+const objs = (a) => Array.isArray(a) && a.every((x) => x && typeof x === 'object');
+const valida = (d) => !!(d && objs(d.nodos) && objs(d.barras || []) && d.nodos.every((n) => APO[n.apoyo]) && (d.perfiles === undefined || objs(d.perfiles)) && (d.tpl === undefined || (d.tpl && typeof d.tpl === 'object')));
+function start(d) {
+  if (valida(d)) state = d;
+  else { try { const s = JSON.parse(localStorage.getItem('cerchas-v1-en')); if (valida(s)) state = s; } catch (_) {} }
+  state.barras ||= []; state.tpl ||= JSON.parse(INICIAL).tpl;
+  if (!state.nodos.length) generar();
+  state.grid ||= { g: '1', w: '12', h: '4' }; state.tpl.q ??= '0'; state.qModo ||= 'real'; state.ritter ??= ''; state.rver ??= true;
+  if (!Array.isArray(state.perfiles) || !state.perfiles.length) { const sc = state.sec && DEF[state.sec] ? state.sec : 'tubo'; state.perfiles = [{ sec: sc, dims: { ...DEF[sc], ...((state.dims || {})[sc] || {}) } }]; }
+  state.perfiles.forEach((pf) => { if (!DEF[pf.sec]) pf.sec = 'tubo'; pf.dims ||= { ...DEF[pf.sec] }; });
+  pintarDatos(); pintarModo(); calcular();
+}
+const huella = (d) => ({ nodos: d.nodos, barras: d.barras, perfiles: d.perfiles, mat: d.mat, cab: d.cab, qModo: d.qModo });
+const poner = (d) => { marcarPlantilla(null); sel = -1; inicio = null; modo = 'ver'; start(d); pintarPanel(); guardar(); };
+const restaurar = (d) => { const m = modo; poner(d); modo = m; pintarModo(); dibujar(); };
+const EJEMPLOS = {
+  pratt: { tpl: { tipo: 'pratt', L: '18', h: '3', n: '6', P: '10', q: '0' }, nota: 'The diagonals work in tension and the verticals in compression, which suits steel: the short members are the ones that can buckle.' },
+  howe: { tpl: { tipo: 'howe', L: '12', h: '2', n: '6', P: '0', q: '6' }, nota: 'The opposite of the Pratt: the diagonals are in compression. The distributed load on the top chord is transferred to the joints.' },
+  warren: { tpl: { tipo: 'warren', L: '15', h: '2.5', n: '6', P: '15', q: '0' }, nota: 'Triangles without verticals: the diagonals alternate between tension and compression.' },
+  agua: { tpl: { tipo: 'dosaguas', L: '10', h: '2.5', n: '4', P: '8', q: '0' }, nota: 'The rafters are in compression and the bottom tie, in tension, keeps the supports from spreading.' },
+  mens: { d: { nodos: [['0', '0', 'fijo', '0'], ['0', '2', 'fijo', '0'], ['2', '0', 'libre', '0'], ['2', '2', 'libre', '10'], ['4', '0', 'libre', '0'], ['4', '2', 'libre', '10']].map(([x, y, apoyo, P]) => ({ x, y, apoyo, Fx: '0', P })), barras: [['1', '3', 'inf'], ['3', '5', 'inf'], ['2', '4', 'sup'], ['4', '6', 'sup'], ['3', '4', 'mon'], ['5', '6', 'mon'], ['2', '3', 'dia'], ['4', '5', 'dia']].map(([i, j, g]) => ({ i, j, g, p: '1', q: '0' })) }, nota: 'Held to the wall at two joints. As in a cantilever beam, there is tension at the top and compression at the bottom.' },
+};
+function datosEjemplo(e) {
+  const d = JSON.parse(INICIAL);
+  if (e.tpl) { d.tpl = { ...e.tpl }; d.nodos = []; d.barras = []; d.grid = { g: '1', w: e.tpl.L, h: String(Math.ceil(num(e.tpl.h)) + 1) }; }
+  return { ...d, ...JSON.parse(JSON.stringify(e.d || {})), ritter: '' };
+}
+// Ejemplos: cada uno cambia solo lo que lo distingue del de partida
+let ejJson = '';
+function ponerEjemplo(k) {
+  const e = EJEMPLOS[k]; if (!e) return;
+  X.cambiar(() => poner(datosEjemplo(e)), true);
+  ejJson = JSON.stringify(huella(state)); $('ej').value = k; $('nota-ej').innerHTML = e.nota;
+}
+// al tocar los datos deja de ser el ejemplo
+function soltarEjemplo() { if ($('ej').value && ejJson && JSON.stringify(huella(state)) !== ejJson) { $('ej').value = ''; $('nota-ej').textContent = ''; ejJson = ''; } }
+$('ej').addEventListener('change', (e) => ponerEjemplo(e.target.value));
+function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
+$('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+if (matchMedia('(max-width:860px)').matches) for (const k of ['nudos', 'barras', 'cables', 'perf', 'esf']) $('pl-' + k).open = false;
+
+// ---- Informe en PDF y enlace para compartir ----
+Informe.boton($('acciones'), () => {
+  if (!ultimo || !ultimo.r.ok) return 'Correct the truss before exporting.';
+  const { r, c } = ultimo, m = MAT[state.mat] || MAT.s275, RC = ultimoRitter && ultimoRitter.ok;
+  const seccion = (pf) => `${SECS.find(([k]) => k === pf.sec)[1]} (${CAMPOS[pf.sec].map(([k, l]) => `${l.replace(/ \(.*/, '')} = ${esc(coma(pf.dims[k]))}`).join(', ')}${pf.sec === 'manual' ? ' in cm² and cm⁴' : ' mm'})`;
+  // dibujo en modo «Ver», sin nudo marcado y con o sin el corte de Ritter
+  const vistaDe = (corte) => {
+    const a = [modo, sel, state.rver];
+    modo = 'ver'; sel = -1; state.rver = corte; dibujar();
+    try { return Informe.dibujo($('sv')); } finally { [modo, sel, state.rver] = a; dibujar(); }
+  };
+  return {
+    titulo: 'Truss calculation', nombre: 'truss', pie: 'the truss calculator',
+    filas: [
+      ['Truss', `${c.nodos.length} joints and ${c.barras.length} members · ${esc(r.clase)}`],
+      ['Material', `${esc(m.n)} · E = ${m.E} GPa · f<sub>y</sub> = ${m.fy} MPa`],
+      ['Sections', state.perfiles.map((pf, p) => `P${p + 1}: ${seccion(pf)}`).join('<br>')],
+    ].concat(c.barras.some((b) => b.cable) ? [['Cables', `d = ${esc(coma(state.cab.d))} mm · E = ${esc(coma(state.cab.E))} GPa · f<sub>u</sub> = ${esc(coma(state.cab.fu))} MPa`]] : [])
+      .concat(c.barras.some((b) => b.q) ? [['Loads q', state.qModo === 'proy' ? 'Per meter of horizontal projection' : 'Per meter of member']] : []),
+    kpis: [$('kpis')],
+    figuras: [[() => vistaDe(false), 'Forces in kN (blue: tension; red: compression)']].concat(RC ? [[() => vistaDe(true), `Section cut through member ${ultimoRitter.m + 1}`]] : []), tituloFiguras: 'Drawing',
+    tablas: [['Joints and loads', $('tn-nudos')], ['Member forces', $('tres')]],
+    pasos: [['Step-by-step solution', $('pasos')], ['Method of sections', $('ritter')]],
+  };
+});
+const X = Extras.iniciar({ clave: 'cerchas-v1-en', barra: $('acciones'), estado: () => state, valido: valida, poner, restaurar, huella, vacio: (d) => !d.nodos.length });
+{ // un ejemplo guardado sin tocar no cuenta como datos propios
+  const e = JSON.parse(INICIAL), p = Cerchas.plantilla('pratt', 12, 2, 6, 10);
+  if (state.mat === e.mat && JSON.stringify(state.perfiles) === JSON.stringify(e.perfiles) && state.nodos.length === p.nodos.length && state.barras.length === p.barras.length
+    && p.nodos.every((n, k) => { const o = state.nodos[k]; return num(o.x) === n.x && num(o.y) === n.y && o.apoyo === n.apoyo && num0(o.P) === n.P && !num0(o.Fx); }) && state.barras.every((b, k) => num(b.i) === p.barras[k].i + 1 && num(b.j) === p.barras[k].j + 1 && !num0(b.q) && !b.cable)) X.marcarEjemplo();
+}
+const ro = new ResizeObserver(() => dibujar()); ro.observe($('sv'));
+}
+</script>
+<script src="../../comun/katex/katex.min.js" defer onload="window.dispatchEvent(new Event('katex-listo'))"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

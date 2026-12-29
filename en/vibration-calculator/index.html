@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<!-- Página generada desde /vibraciones-un-grado-de-libertad/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single degree of freedom vibration calculator, step by step</title>
+<meta name="description" content="Calculate free, damped and forced single degree of freedom vibrations step by step: natural frequency, resonance and transmissibility.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/vibration-calculator/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/vibraciones-un-grado-de-libertad/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/vibration-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/vibration-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Single degree of freedom vibration calculator, step by step">
+<meta property="og:description" content="Calculate free, damped and forced single degree of freedom vibrations step by step: natural frequency, resonance and transmissibility.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/vibration-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-vibraciones.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Single degree of freedom vibration calculator">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/vibration-calculator/","url":"https://calculadorasingenieria.com/en/vibration-calculator/","name":"Vibration Calculator: Single Degree of Freedom, Step by Step","description":"Calculate free, damped and forced single degree of freedom vibrations step by step: natural frequency, resonance and transmissibility.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-vibraciones.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Single degree of freedom vibrations","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Vibrations"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--red);min-height:36px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.res td:first-child i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0}
+.res tr[data-r]{cursor:pointer}.res tr[data-r]:hover td{background:var(--soft)}
+.res tr.sel td{background:var(--dome)}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:currentColor}
+.leg .lr{color:var(--red)}.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .ld{color:var(--ink)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);margin:6px 0 0}
+.seg button{min-height:40px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.modos{display:grid;grid-template-columns:1fr 1.25fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
+.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.modos button:last-child{border-right:0}
+.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.sv-c{cursor:crosshair}
+.mov{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px}
+@media(max-width:620px){.mov{grid-template-columns:minmax(0,1fr)}}
+.anim{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:2px 0 4px}
+.anim button{min-height:40px;min-width:108px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 12px}
+.anim button:hover{background:var(--ink);color:var(--bg)}
+.anim label{margin:0;display:flex;align-items:center;gap:8px}
+.anim input{width:130px}
+.anim output{font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.cab h3{margin:0}.cab .seg{margin:0;grid-auto-columns:auto}.cab .seg button{padding:0 12px;min-height:36px}
+.cab~.lect{top:52px}
+.leg .lg{color:var(--grey)}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu" class="aqui"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="./" aria-current="page">Vibrations</a></div></details><details name="menu"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../vibraciones-un-grado-de-libertad/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Single degree of freedom vibrations <span>step by step</span></h1>
+  <p class="sub">Enter mass, stiffness and damping and see how the system moves, on its own or driven by a force.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the vibration calculator, step by step</summary>
+  <ol>
+    <li><b>Choose the type of vibration</b>“Free” if there is no damper and no force, “Damped” if there is only a damper and “Forced” if something keeps the system vibrating.</li>
+    <li><b>Enter the mass and the stiffness</b>If you are not given <span data-tex="k">k</span>, choose where it comes from: static deflection, springs in series or parallel, or a beam.</li>
+    <li><b>Add the damping</b>With the coefficient <span data-tex="c">c</span>, with <span data-tex="\zeta">ζ</span> or with two amplitudes measured on a record.</li>
+    <li><b>Define the excitation</b>For forced vibration, choose the cause and enter the frequency in rad/s, Hz or rpm. You can also tap the resonance curve to change it.</li>
+    <li><b>Set the initial conditions</b><span data-tex="x_0">x₀</span> and <span data-tex="v_0">v₀</span> at <span data-tex="t = 0">t = 0</span>. If you are asked for the position at a given time, enter it in “Evaluate at t”.</li>
+    <li><b>Watch the motion</b>The animation is synchronized with the plot. Tap the plot to go to a given time and change the speed with the slider.</li>
+    <li><b>Follow the solution</b>It is complete at the end. “Copy LaTeX” takes the equations, “Download PDF” creates a report and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">Phase angles are in radians inside sines and cosines. You can use a decimal point or comma. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Data</h3>
+    <dl>
+      <dt><span data-tex="m">m</span> · mass</dt><dd>Vibrating mass, in kg. For a machine, the total mass, including the unbalanced part.</dd>
+      <dt><span data-tex="k">k</span> · stiffness</dt><dd>Force needed to deform the spring one unit of length. If you do not know it, get it from the static deflection (<span data-tex="k = \dfrac{m\,g}{\delta_{st}}">k = mg/δ<sub>st</sub></span>), from several springs or from a beam.</dd>
+      <dt><span data-tex="c">c</span> · damping</dt><dd>Viscous damper: its force is proportional to the velocity. It is measured in <span data-tex="\text{N}\cdot\text{s/m}">N·s/m</span>.</dd>
+      <dt><span data-tex="\zeta">ζ</span> · damping ratio</dt><dd>Ratio of <span data-tex="c">c</span> to the critical damping. A steel structure is usually between 0.01 and 0.05; a car suspension, between 0.2 and 0.4.</dd>
+      <dt>Two measured amplitudes</dt><dd>Peak of one cycle and peak <span data-tex="n">n</span> cycles later, on a real record. They give the logarithmic decrement and <span data-tex="\zeta">ζ</span>.</dd>
+      <dt>Harmonic force</dt><dd>A force <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span> (or sine) on the mass. Cosine or sine only changes the transient and the time origin.</dd>
+      <dt>Rotating unbalance</dt><dd>Motors, fans or washing machines: a mass <span data-tex="m_0">m<sub>0</sub></span> rotates at a distance <span data-tex="e">e</span> from the axis. The force <span data-tex="m_0\,e\,\omega^2">m<sub>0</sub>eω²</span> grows with the speed.</dd>
+      <dt>Base motion</dt><dd>The ground moves with amplitude <span data-tex="Y">Y</span>: a car on a wavy road or a device on a vibrating floor.</dd>
+      <dt><span data-tex="x_0">x₀</span> and <span data-tex="v_0">v₀</span></dt><dd>Displacement and velocity of the mass at <span data-tex="t = 0">t = 0</span>, measured from static equilibrium and positive upward.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Results</h3>
+    <dl>
+      <dt><span data-tex="\omega_n">ω<sub>n</sub></span>, <span data-tex="f_n">f<sub>n</sub></span> and <span data-tex="T_n">T<sub>n</sub></span></dt><dd>Natural frequency in rad/s, in Hz, and period. It is the frequency at which the system vibrates if left alone without damping.</dd>
+      <dt><span data-tex="\omega_d">ω<sub>d</sub></span></dt><dd>Frequency of the damped free vibration, <span data-tex="\omega_d = \omega_n\sqrt{1 - \zeta^2}">ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²)</span>. For small <span data-tex="\zeta">ζ</span> it is almost equal to <span data-tex="\omega_n">ω<sub>n</sub></span>.</dd>
+      <dt><span data-tex="\delta">δ</span> · logarithmic decrement</dt><dd>Logarithm of the ratio of two successive peaks.</dd>
+      <dt>Transient and steady state</dt><dd>The transient depends on the initial conditions and dies out. The steady state has the frequency of the excitation and is maintained.</dd>
+      <dt><span data-tex="r">r</span> · frequency ratio</dt><dd><span data-tex="r = \dfrac{\omega}{\omega_n}">r = ω/ω<sub>n</sub></span>. Near 1 there is resonance; above <span data-tex="\sqrt{2}">√2</span>, the mounting isolates.</dd>
+      <dt><span data-tex="X">X</span> and <span data-tex="\varphi">φ</span></dt><dd>Steady-state amplitude and lag of the mass relative to the excitation.</dd>
+      <dt>Magnification factor</dt><dd><span data-tex="\dfrac{X}{\delta_0}">X/δ<sub>0</sub></span>: how many times larger the amplitude is than the deformation <span data-tex="F_0">F<sub>0</sub></span> would give if applied slowly.</dd>
+      <dt><span data-tex="T_R">T<sub>R</sub></span> · transmissibility</dt><dd>Fraction of the force that reaches the ground, <span data-tex="\dfrac{F_T}{F_0}">F<sub>T</sub>/F<sub>0</sub></span>. If the base moves, it is <span data-tex="\dfrac{X}{Y}">X/Y</span>, and the formula is the same.</dd>
+      <dt>Phase plane</dt><dd>Velocity versus displacement. Without damping it is a closed ellipse; with damping, a curve that ends at the origin.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Data">
+    <h2>Type of vibration</h2>
+    <div class="modos" role="group" aria-label="Type of vibration">
+      <button type="button" data-modo="lib">Free</button><button type="button" data-modo="amo">Damped</button><button type="button" data-modo="for">Forced</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option><option value="lib">Free with initial velocity</option><option value="amo">Damped free</option><option value="dec">Damping from a measurement</option><option value="crit">Critical damping</option><option value="sob">Overdamped</option><option value="fue">Harmonic force above resonance</option><option value="res">Resonance without damping</option><option value="bat">Beating</option><option value="mot">Unbalanced motor on a beam</option><option value="cam">Vehicle on a wavy road</option><option value="ais">Vibration mounts for 10%</option></select></div>
+    </div>
+
+    <h2>Mass and stiffness</h2>
+    <div class="row">
+      <div><label for="m">Mass m (kg)</label><input id="m" type="text" inputmode="decimal"></div>
+      <div><label for="lu">Displacement unit</label><select id="lu"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="kt">Stiffness from</label><select id="kt"><option value="k">Known stiffness k</option><option value="dst">Static deflection under the weight</option><option value="par">Springs in parallel</option><option value="ser">Springs in series</option><option value="vol">Cantilever beam, mass at the end</option><option value="bi">Simply supported beam, mass at the center</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="k">Stiffness k</label><input id="k" type="text" inputmode="decimal"></div>
+      <div><label for="dst">Deflection δst</label><input id="dst" type="text" inputmode="decimal"></div>
+      <div><label for="k1">k₁</label><input id="k1" type="text" inputmode="decimal"></div>
+      <div><label for="k2">k₂</label><input id="k2" type="text" inputmode="decimal"></div>
+      <div><label for="k3">k₃ (optional)</label><input id="k3" type="text" inputmode="decimal"></div>
+      <div><label for="ku">Unit of k</label><select id="ku"><option value="N/m">N/m</option><option value="kN/m">kN/m</option><option value="N/mm">N/mm</option></select></div>
+      <div><label for="E">E (GPa)</label><input id="E" type="text" inputmode="decimal"></div>
+      <div><label for="I">I (cm⁴)</label><input id="I" type="text" inputmode="decimal"></div>
+      <div><label for="L">L (m)</label><input id="L" type="text" inputmode="decimal"></div>
+    </div>
+    <div data-si="amo for">
+    <h2>Damping</h2>
+    <div class="row">
+      <div><label for="ct">Damping from</label><select id="ct"><option value="c">Known coefficient c</option><option value="z">Damping ratio ζ</option><option value="d">Two measured amplitudes</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="c">c (N·s/m)</label><input id="c" type="text" inputmode="decimal"></div>
+      <div><label for="z">ζ (0.05 = 5%)</label><input id="z" type="text" inputmode="decimal"></div>
+      <div><label for="x1">Amplitude x₁</label><input id="x1" type="text" inputmode="decimal"></div>
+      <div><label for="xn">Amplitude after n cycles</label><input id="xn" type="text" inputmode="decimal"></div>
+      <div><label for="n">Cycles n</label><input id="n" type="text" inputmode="decimal"></div>
+    </div>
+    </div>
+    <div data-si="for">
+    <h2>Excitation</h2>
+    <div class="row">
+      <div><label for="exc">What makes the system vibrate</label><select id="exc"><option value="f">Harmonic force on the mass</option><option value="d">Rotating unbalance</option><option value="b">Harmonic motion of the base</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="F0">Force F₀ (N)</label><input id="F0" type="text" inputmode="decimal"></div>
+      <div><label for="m0">Unbalanced mass m₀ (kg)</label><input id="m0" type="text" inputmode="decimal"></div>
+      <div><label for="e">Eccentricity e (mm)</label><input id="e" type="text" inputmode="decimal"></div>
+      <div><label for="Y">Base amplitude Y</label><input id="Y" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="w">Frequency</label><input id="w" type="text" inputmode="decimal"></div>
+      <div><label for="wu">Unit</label><select id="wu"><option value="rad/s">rad/s</option><option value="Hz">Hz</option><option value="rpm">rpm</option></select></div>
+      <div><label for="fn">Function</label><select id="fn"><option value="cos">Cosine</option><option value="sin">Sine</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="tr">Desired transmissibility (%, optional)</label><input id="tr" type="text" inputmode="decimal" placeholder="For example 10"></div>
+    </div>
+    </div>
+
+    <h2>Initial conditions</h2>
+    <div class="row">
+      <div><label for="x0">x₀</label><input id="x0" type="text" inputmode="decimal"></div>
+      <div><label for="v0">v₀</label><input id="v0" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="t">Evaluate at t (s, optional)</label><input id="t" type="text" inputmode="decimal" placeholder="For example 0.5"></div>
+      <div><label for="tf">Plot up to t (s, optional)</label><input id="tf" type="text" inputmode="decimal" placeholder="Automatic"></div>
+    </div>
+  </section>
+
+  <section aria-label="Results" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <p class="hint antes" id="avisos"></p>
+    <div class="figs antes" id="figs">
+      <div class="mov">
+        <div class="fig"><h3>System</h3><svg id="sv-sis" class="sv" role="img" aria-label="Animation of the mass-spring-damper system"></svg></div>
+        <div class="fig"><div class="cab"><h3 id="t-resp">Response</h3><div class="seg" id="mag" role="group" aria-label="Quantity to plot"><button type="button" data-g="0">x(t)</button><button type="button" data-g="1">v(t)</button><button type="button" data-g="2">a(t)</button></div></div>
+          <svg id="sv-t" class="sv sv-c" role="img" aria-label="Plot of the response over time"></svg><div class="lect" id="lect-t" hidden></div></div>
+      </div>
+      <div class="anim"><button type="button" id="play">Pause</button><label for="vel">Speed <input id="vel" type="range" min="-2" max="2" step="0.25"></label><output id="reloj"></output></div>
+      <div class="leg" id="leg"></div>
+      <div class="fig" id="fig-fr"><div class="cab"><h3 id="t-fr">Resonance curve</h3><div class="seg" id="cual" role="group" aria-label="Curve to draw"></div></div>
+        <svg id="sv-fr" class="sv sv-c" role="img" aria-label="Frequency response curve"></svg><div class="lect" id="lect-fr" hidden></div>
+        <p class="hint" style="margin-top:6px">In red, your system; in gray, other damping values. Tap the curve to change the excitation frequency.</p></div>
+      <div class="fig" id="fig-fa"><h3>Phase φ</h3><svg id="sv-fa" class="sv" role="img" aria-label="Phase curve"></svg></div>
+      <div class="fig" id="fig-pf"><h3>Phase plane</h3><svg id="sv-pf" class="sv" role="img" aria-label="Phase plane, velocity versus displacement"></svg></div>
+    </div>
+    <div id="caja-tab" style="margin-top:22px"><h2 id="t-tab"></h2>
+    <p class="hint" id="h-tab"></p>
+    <div class="scroll"><table class="res" id="tab"></table></div></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to solve a single degree of freedom vibration</h2>
+<p>A system has one degree of freedom if a single coordinate is enough to know where it is. Many machines and structures can be studied this way: a mass <span data-tex="m">m</span>, a spring of stiffness <span data-tex="k">k</span> and a damper <span data-tex="c">c</span>. If <span data-tex="x">x</span> is measured from static equilibrium, the weight is balanced by the initial deformation of the spring and disappears from the equation:</p>
+<div class="ec" data-tex="m\,\ddot{x} + c\,\dot{x} + k\,x = F(t)">m·ẍ + c·ẋ + k·x = F(t)</div>
+<h3>1. Undamped free vibration</h3>
+<p>With <span data-tex="c = 0">c = 0</span> and <span data-tex="F = 0">F = 0</span>, the mass always oscillates with the same amplitude and at its natural frequency:</p>
+<div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} \qquad x(t) = X\cos(\omega_n t - \varphi) \qquad X = \sqrt{x_0^2 + \left(\frac{\dot{x}_0}{\omega_n}\right)^2}">ωn = √(k/m);  x(t) = X·cos(ωn·t − φ);  X = √(x0² + (v0/ωn)²)</div>
+<h3>2. Damped free vibration</h3>
+<p>The damping ratio compares <span data-tex="c">c</span> with the critical value, which separates motions with and without oscillation:</p>
+<div class="ec" data-tex="\zeta = \frac{c}{2\sqrt{k\,m}} \qquad \omega_d = \omega_n\sqrt{1 - \zeta^2} \qquad x(t) = X\,e^{-\zeta\omega_n t}\cos(\omega_d t - \varphi)">ζ = c/(2√(k·m));  ωd = ωn·√(1 − ζ²);  x(t) = X·e^(−ζωn·t)·cos(ωd·t − φ)</div>
+<ul>
+<li><b><span data-tex="\zeta &lt; 1">ζ &lt; 1</span>, underdamped:</b> it oscillates and gradually dies out. It is the most common case.</li>
+<li><b><span data-tex="\zeta = 1">ζ = 1</span>, critical:</b> it returns to equilibrium as fast as possible without oscillating.</li>
+<li><b><span data-tex="\zeta &gt; 1">ζ &gt; 1</span>, overdamped:</b> it does not oscillate either, and takes longer.</li>
+</ul>
+<p>To measure <span data-tex="\zeta">ζ</span> in a real system, two peaks <span data-tex="n">n</span> cycles apart are compared:</p>
+<div class="ec" data-tex="\delta = \frac{1}{n}\ln\frac{x_1}{x_{n+1}} \qquad \zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}}">δ = (1/n)·ln(x1/xn+1);  ζ = δ/√(4π² + δ²)</div>
+<h3>3. Forced vibration and resonance</h3>
+<p>With a force <span data-tex="F_0\cos\omega t">F<sub>0</sub>·cos ωt</span>, the free vibration dies out and a motion at the frequency of the force remains. With <span data-tex="r = \omega/\omega_n">r = ω/ω<sub>n</sub></span>:</p>
+<div class="ec" data-tex="X = \frac{F_0/k}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} \qquad \tan\varphi = \frac{2\zeta r}{1 - r^2}">X = (F0/k)/√((1 − r²)² + (2ζr)²);  tan φ = 2ζr/(1 − r²)</div>
+<p>When <span data-tex="r">r</span> approaches 1, the denominator becomes small and the amplitude soars: this is resonance. At <span data-tex="r = 1">r = 1</span> only damping limits it:</p>
+<div class="ec" data-tex="X = \frac{F_0}{2\,\zeta\,k}">X = F<sub>0</sub>/(2ζk)</div>
+<h3>4. Isolating a machine</h3>
+<p>The force that reaches the ground passes through the spring and the damper:</p>
+<div class="ec" data-tex="T_R = \frac{F_T}{F_0} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}}">TR = √((1 + (2ζr)²)/((1 − r²)² + (2ζr)²))</div>
+<p>All the curves pass through <span data-tex="T_R = 1">T<sub>R</sub> = 1</span> at <span data-tex="r = \sqrt{2}">r = √2</span>. To isolate, you must work above it, with soft mounts. There damping makes the isolation worse, but it is needed to pass through resonance at start-up.</p>
+
+<h3>Worked example: 10 kg mass with a harmonic force</h3>
+<p>A mass of <span data-tex="10\,\text{kg}">10 kg</span> sits on a spring of <span data-tex="4000\,\text{N/m}">4000 N/m</span> and a damper of <span data-tex="40\,\text{N}\cdot\text{s/m}">40 N·s/m</span>. A force of amplitude <span data-tex="100\,\text{N}">100 N</span> is applied to it at <span data-tex="30\,\text{rad/s}">30 rad/s</span>. Find the steady-state amplitude, the phase and the force that reaches the ground. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Natural frequency:</b> <div class="ec" data-tex="\omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{4000}{10}} = 20\,\text{rad/s}">ω<sub>n</sub> = √(k/m) = √(4000/10) = 20 rad/s</div> <div class="ec" data-tex="f_n = \frac{\omega_n}{2\pi} = \frac{20}{2\pi} = 3.18\,\text{Hz}">f<sub>n</sub> = ω<sub>n</sub>/(2π) = 3.18 Hz</div></li>
+<li><b>Damping:</b> <div class="ec" data-tex="c_c = 2\,m\,\omega_n = 2 \cdot 10 \cdot 20 = 400\,\text{N}\cdot\text{s/m}">c<sub>c</sub> = 2·m·ω<sub>n</sub> = 2 · 10 · 20 = 400 N·s/m</div> <div class="ec" data-tex="\zeta = \frac{c}{c_c} = \frac{40}{400} = 0.1">ζ = c/c<sub>c</sub> = 40/400 = 0.1</div></li>
+<li><b>Frequency ratio:</b> <div class="ec" data-tex="r = \frac{\omega}{\omega_n} = \frac{30}{20} = 1.5">r = ω/ω<sub>n</sub> = 30/20 = 1.5</div></li>
+<li><b>Static deformation due to <span data-tex="F_0">F<sub>0</sub></span>:</b> <div class="ec" data-tex="\delta_0 = \frac{F_0}{k} = \frac{100}{4000} = 0.025\,\text{m} = 25\,\text{mm}">δ<sub>0</sub> = F<sub>0</sub>/k = 100/4000 = 0.025 m = 25 mm</div></li>
+<li><b>Amplitude:</b> <div class="ec" data-tex="X = \frac{\delta_0}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}} = \frac{25}{\sqrt{(1 - 2.25)^2 + 0.3^2}} = 25 \cdot 0.7779 = 19.45\,\text{mm}">X = δ<sub>0</sub>/√((1 − r²)² + (2ζr)²) = 25/√((1 − 2.25)² + 0.3²) = 25 · 0.7779 = 19.45 mm</div></li>
+<li><b>Phase:</b> <div class="ec" data-tex="\tan\varphi = \frac{2\zeta r}{1 - r^2} = \frac{0.3}{-1.25} = -0.24">tan φ = 2ζr/(1 − r²) = 0.3/(−1.25) = −0.24</div> Since the denominator is negative, <span data-tex="\varphi">φ</span> is in the second quadrant: <span data-tex="\varphi = 166.5^\circ">φ = 166.5°</span>. The mass moves almost opposite to the force.</li>
+<li><b>Transmitted force:</b> <div class="ec" data-tex="T_R = \sqrt{1 + (2\zeta r)^2} \cdot 0.7779 = \sqrt{1 + 0.3^2} \cdot 0.7779 = 0.8122">T<sub>R</sub> = √(1 + 0.3²) · 0.7779 = 0.8122</div> <div class="ec" data-tex="F_T = T_R\,F_0 = 0.8122 \cdot 100 = 81.2\,\text{N}">F<sub>T</sub> = T<sub>R</sub>·F<sub>0</sub> = 0.8122 · 100 = 81.2 N</div></li>
+<li><b>If the frequency dropped to <span data-tex="20\,\text{rad/s}">20 rad/s</span></b> (<span data-tex="r = 1">r = 1</span>): <div class="ec" data-tex="X = \frac{\delta_0}{2\zeta} = \frac{25}{2 \cdot 0.1} = 125\,\text{mm}">X = δ<sub>0</sub>/(2ζ) = 25/(2 · 0.1) = 125 mm</div> It is more than six times larger.</li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../beam-calculator/">Beam calculator</a>: the static deflection gives the stiffness of a beam.</li>
+<li><a href="../beam-formulas/">Beam formulas</a>: to calculate the stiffness of a beam as the force divided by the deflection.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Linear system with viscous damping and negligible spring mass. x positive upward, from static equilibrium. Always check against your notes, since some books define the phase with the other sign.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="vibra.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

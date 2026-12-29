@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!-- Página generada desde /ciclo-rankine/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rankine cycle: calculate the efficiency step by step</title>
+<meta name="description" content="Calculate the Rankine cycle efficiency step by step: simple, reheat and regenerative, with plant layout and T-s diagram.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/rankine-cycle-calculator/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/ciclo-rankine/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/rankine-cycle-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/rankine-cycle-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rankine cycle: calculate the efficiency step by step">
+<meta property="og:description" content="Calculate the Rankine cycle efficiency step by step: simple, reheat and regenerative, with plant layout and T-s diagram.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/rankine-cycle-calculator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-rankine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rankine cycle calculator: plant layout and T-s diagram">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/rankine-cycle-calculator/","url":"https://calculadorasingenieria.com/en/rankine-cycle-calculator/","name":"Rankine Cycle Calculator: Efficiency Step by Step","description":"Calculate the Rankine cycle efficiency step by step: simple, reheat and regenerative, with plant layout and T-s diagram.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-rankine.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Rankine cycle","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Rankine cycle"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9);--vio:light-dark(#7c22ce,#c58bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:7.2em}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-bottom:6px}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+.sv{border:1.5px solid var(--line);cursor:crosshair}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.leg .lr{color:var(--red)}.leg .lbl{color:var(--blue)}
+.res tr.ideal td{color:var(--grey);font-style:italic}
+.res tr.tot td{font-weight:800;border-top:1.5px solid var(--ink)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+.fs{border:0;padding:0;margin:0}
+.ciclos{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:14px;border:1.5px solid var(--ink)}
+.ciclos button{min-height:44px;border:0;background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.ciclos button:nth-child(odd){border-right:1.5px solid var(--ink)}.ciclos button:nth-child(n+3){border-top:1.5px solid var(--ink)}
+.ciclos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cal{border-left:4px solid var(--red);padding-left:10px;margin-bottom:14px}.cal .row{margin-bottom:8px}
+.fila{display:flex;gap:6px;align-items:end}.fila>div{flex:1}
+.kpi b{white-space:nowrap;font-size:clamp(20px,2vw,24px)}
+#mas-cal{width:100%;margin-bottom:16px}
+.fig{margin-bottom:18px}.fig h2{margin-bottom:8px}
+#sv-esq{display:block;height:auto;margin:0 auto}
+.res td:nth-child(2){font-size:15px}
+#tcomp td:first-child,#tcomp th:first-child{display:none}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu" class="aqui"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="./" aria-current="page">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../ciclo-rankine/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Rankine cycle: <span>efficiency step by step</span></h1>
+  <p class="sub">Enter the data of your problem and get the states, the efficiency, the plant layout and the T-s diagram.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the Rankine cycle calculator, step by step</summary>
+  <ol>
+    <li><b>Choose the cycle</b>Simple, with reheat, with regeneration or with both. The data requested changes with each one.</li>
+    <li><b>Choose the units</b>When you change them, the data you have already entered is converted. You can use a decimal point or comma.</li>
+    <li><b>Enter the boiler and the condenser</b>Boiler pressure and turbine inlet temperature, or “Saturated vapor”. The condenser can be given by pressure or by temperature.</li>
+    <li><b>Set the efficiencies</b>100% if the turbine and the pump are ideal. Otherwise, the isentropic efficiency in your problem.</li>
+    <li><b>Add the reheat and the feedwater heaters</b>For each extraction, its pressure and the type of heater. You can add up to three, in any order.</li>
+    <li><b>Read the results</b>The numbers in the layout and in the T-s diagram are those of the state table. Tap a row of the table to highlight that state in both drawings.</li>
+    <li><b>Follow the solution</b>It is complete at the end, with the tables and the balances of each heater. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">Your data is saved in this browser: when you return you will find the last cycle you calculated. If you would rather see it already filled in, press “Try an example”. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>The cycles</h3>
+    <dl>
+      <dt>Simple Rankine</dt><dd>It is the cycle of steam power plants: the pump raises the pressure of the liquid water, the boiler turns it into steam at constant pressure, the turbine expands it and the condenser returns it to saturated liquid.</dd>
+      <dt>Reheat</dt><dd>The steam expands in a high-pressure turbine, returns to the boiler to be heated and finishes expanding in a low-pressure one. It allows a higher boiler pressure without the steam leaving too wet.</dd>
+      <dt>Regeneration</dt><dd>Part of the steam is extracted from the turbine to preheat the water going to the boiler. It gives less work per kilogram, but it saves more heat and the efficiency rises.</dd>
+      <dt>Numbering of the states</dt><dd>First the water line, from the condenser outlet (1) to the boiler; then the turbine, and finally the drains. <span>Your problem may number them differently: follow the layout.</span></dd>
+    </dl>
+    <h3>Feedwater heaters</h3>
+    <dl>
+      <dt>Open (mixing)</dt><dd>The extracted steam mixes with the water, and saturated liquid leaves at the extraction pressure. It needs a pump after it.</dd>
+      <dt>Closed, cascaded drain</dt><dd>The streams do not mix. The steam condenses, and the liquid passes through a valve to the heater at the next lower pressure or to the condenser.</dd>
+      <dt>Closed, pumped drain</dt><dd>The condensed steam is pumped to the pressure of the water line and mixes with it after the heater.</dd>
+      <dt>Terminal difference</dt><dd>Degrees the water falls short, at the outlet of a closed heater, of the saturation temperature of the extracted steam. With 0 it is the ideal heater. <span>If your problem gives the outlet temperature of the water, subtract: <span data-tex="T_{\text{sat}} - T_{\text{out}}">T<sub>sat</sub> − T<sub>outlet</sub></span>.</span></dd>
+      <dt><span data-tex="y">y</span> · extraction fraction</dt><dd>Part of each kilogram of boiler steam that is diverted to a heater. The subscript is the number of the extraction state.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Data</h3>
+    <dl>
+      <dt><span data-tex="\eta_t">η<sub>t</sub></span> · turbine efficiency</dt><dd>Isentropic efficiency: <span data-tex="\eta_t = \dfrac{h_{\text{in}} - h_{\text{out}}}{h_{\text{in}} - h_{\text{out,s}}}">η<sub>t</sub> = (h<sub>in</sub> − h<sub>out</sub>)/(h<sub>in</sub> − h<sub>out,s</sub>)</span>. The states with “s” are those of the ideal expansion.</dd>
+      <dt>Efficiency with extractions</dt><dd>There are two conventions: always applying it from the turbine inlet, or section by section, from one extraction to the next. The result changes slightly, so check which one your course uses.</dd>
+      <dt><span data-tex="\eta_b">η<sub>b</sub></span> · pump efficiency</dt><dd><span data-tex="w_b = \dfrac{v\,\Delta p}{\eta_b}">w<sub>b</sub> = (v Δp)/(η<sub>b</sub>)</span>, with water as an incompressible liquid.</dd>
+      <dt>Flow rate or power</dt><dd>Optional. The steam flow rate gives the powers; the net power gives the required flow rate.</dd>
+      <dt>Cooling water temperature rise</dt><dd>Optional. Degrees by which the water cooling the condenser heats up; its flow rate is calculated from them.</dd>
+    </dl>
+    <h3>Results</h3>
+    <dl>
+      <dt>Efficiency <span data-tex="\eta">η</span></dt><dd><span data-tex="\eta = w_{\text{net}}/q_{\text{in}}">η = w<sub>net</sub>/q<sub>in</sub></span>. The heat in includes that of the reheater.</dd>
+      <dt>Work and heat</dt><dd>In kJ per kilogram of steam leaving the boiler. With extractions, each device is multiplied by the fraction that passes through it.</dd>
+      <dt>Quality at the outlet</dt><dd>Vapor fraction at the turbine outlet. It should not drop below 0.88 or 0.90, because the droplets erode the blades.</dd>
+      <dt>Specific steam consumption</dt><dd>Kilograms of steam per kWh produced: <span data-tex="3600/w_{\text{net}}">3600/w<sub>net</sub></span>.</dd>
+      <dt>Comparison</dt><dd>The same problem without reheat or without regeneration, to see what each improvement contributes.</dd>
+      <dt>T-s diagram</dt><dd>Red: heat in; blue: heat out; black: turbine and pumps; purple: exchanges inside the heaters. The thin background lines are isobars and lines of constant enthalpy, volume and quality, and they can be turned off one by one; the isobars of the cycle itself are more visible. The real expansion is dashed, because only its ends are known. <span>With extractions the mass flow is not the same along all the lines, so the enclosed area is not the net work.</span></dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Cycle data">
+    <h2>Cycle</h2>
+    <div class="ciclos" role="group" aria-label="Type of cycle">
+      <button type="button" data-ciclo="simple">Simple</button><button type="button" data-ciclo="recal">Reheat</button><button type="button" data-ciclo="regen">Regeneration</button><button type="button" data-ciclo="ambos">Both</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option><option value="simple">Ideal simple Rankine</option><option value="real">Saturated steam, real turbine and pump</option><option value="recal">With reheat</option><option value="regen">Regeneration with open heater</option><option value="ambos">Reheat and two heaters</option><option value="cascada">Reheat and cascaded drain</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="up">Pressure</label><select id="up"><option value="MPa">MPa</option><option value="bar">bar</option><option value="kPa">kPa</option></select></div>
+      <div><label for="tu">Temperature</label><select id="tu"><option value="C">°C</option><option value="K">K</option></select></div>
+    </div>
+
+    <h2>Boiler and turbine</h2>
+    <div class="row">
+      <div><label for="ent">Turbine inlet</label><select id="ent"><option value="T">Temperature</option><option value="sat">Saturated vapor</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="pcal" id="l-pcal">Boiler p</label><input id="pcal" type="text" inputmode="decimal"></div>
+      <div id="c-Tcal"><label for="Tcal" id="l-Tcal">Inlet T</label><input id="Tcal" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="etat" id="l-etat">Turbine η (%)</label><input id="etat" type="text" inputmode="decimal"></div>
+      <div><label for="etab" id="l-etab">Pump η (%)</label><input id="etab" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row" id="c-conv">
+      <div><label for="conv">Turbine η with extractions</label><select id="conv"><option value="ent">From the turbine inlet</option><option value="tramo">Section by section</option></select></div>
+    </div>
+
+    <h2>Condenser</h2>
+    <div class="row">
+      <div><label for="mcon">Known value</label><select id="mcon"><option value="p">Pressure</option><option value="T">Temperature</option></select></div>
+      <div><label for="vcon" id="l-vcon">Pressure</label><input id="vcon" type="text" inputmode="decimal"></div>
+    </div>
+
+    <div id="c-recal">
+      <h2>Reheat</h2>
+      <div class="row">
+        <div><label for="pr" id="l-pr">Reheat p</label><input id="pr" type="text" inputmode="decimal"></div>
+        <div><label for="Tr" id="l-Tr">Outlet T</label><input id="Tr" type="text" inputmode="decimal"></div>
+      </div>
+    </div>
+
+    <div id="c-regen">
+      <h2>Feedwater heaters</h2>
+      <div id="cals"></div>
+      <button type="button" class="btn" id="mas-cal">+ Add heater</button>
+    </div>
+
+    <h2>Power (optional)</h2>
+    <div class="row">
+      <div><label for="mpot">Known value</label><select id="mpot"><option value="m">Steam flow rate</option><option value="W">Net power</option></select></div>
+      <div><label for="vpot" id="l-vpot">Flow rate</label><input id="vpot" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="dTw" id="l-dTw">Cooling water temperature rise (°C)</label><input id="dTw" type="text" inputmode="decimal"></div>
+    </div>
+  </section>
+
+  <section aria-label="Layout, diagram and results" id="res">
+    <div class="acciones antes" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="fig antes2"><h2>Plant layout</h2><div class="scroll"><svg id="sv-esq" role="img" aria-label="Plant layout with the numbered states"></svg></div></div>
+    <div class="fig" style="position:static"><h2>T-s diagram</h2>
+      <div class="leg"><span style="color:var(--red)">Heat in</span><span class="lb">Heat out</span><span class="ld">Turbine and pumps</span><span style="color:var(--vio)">Inside the heaters</span></div>
+      <div class="chk"><label><input type="checkbox" id="o-p"> <span style="color:var(--blue)">Isobars</span></label><label><input type="checkbox" id="o-h"> <span style="color:var(--ora)">Constant enthalpy (kJ/kg)</span></label><label><input type="checkbox" id="o-v"> <span style="color:var(--teal)">Constant volume (m³/kg)</span></label><label><input type="checkbox" id="o-x"> <span style="color:var(--grey)">Quality x</span></label></div>
+      <div style="position:relative"><svg id="sv-ts" class="sv" role="img" aria-label="Temperature-entropy diagram of the Rankine cycle"></svg><div class="lect" id="lect-ts" hidden aria-live="polite"></div></div>
+      <p class="hint" id="avisos" style="margin-top:8px"></p>
+    </div>
+    <div><h2>States</h2><div class="scroll"><table class="res" id="test"></table></div></div>
+    <div><h2>Devices</h2><div class="scroll"><table class="res" id="tproc"></table></div></div>
+    <div id="sec-comp"><h2>What each improvement contributes</h2><div class="scroll"><table class="res" id="tcomp"></table></div></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to solve a Rankine cycle</h2>
+<p>Find the enthalpies of all the states in the steam tables and apply the first law to each device as a steady-flow open system, <span data-tex="q - w = \Delta h">q − w = Δh</span>. These formulas use the numbering of the simple cycle: 1 condenser outlet, 2 pump outlet, 3 turbine inlet and 4 turbine outlet.</p>
+<h3>1. Pump and turbine</h3>
+<p>Liquid water is barely compressed, so the pump consumes very little. In the turbine, the inlet entropy gives the outlet quality:</p>
+<div class="ec" data-tex="w_b = \frac{v_1\,(p_2 - p_1)}{\eta_b} \qquad x_{4s} = \frac{s_3 - s_f}{s_{fg}} \qquad h_4 = h_3 - \eta_t\,(h_3 - h_{4s})">wb = v1(p2 − p1)/ηb;  x4s = (s3 − sf)/sfg;  h4 = h3 − ηt(h3 − h4s)</div>
+<h3>2. Efficiency</h3>
+<div class="ec" data-tex="\eta = \frac{w_t - w_b}{q_{\text{in}}} = \frac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2} = 1 - \frac{h_4 - h_1}{h_3 - h_2}">η = (wt − wb)/qin = ((h3 − h4) − (h2 − h1))/(h3 − h2) = 1 − (h4 − h1)/(h3 − h2)</div>
+<p>It rises if the boiler pressure or temperature increases, or if the condenser pressure drops. Raising only the boiler pressure, or lowering the condenser pressure, worsens the quality at the turbine outlet; reheat corrects it.</p>
+<h3>3. Extraction fraction</h3>
+<p>With regeneration, the unknown is the extracted fraction <span data-tex="y">y</span>. It comes from the energy balance of the heater. For an open one and for a closed one with a drain:</p>
+<div class="ec" data-tex="\text{open: }\ y = \frac{h_{\text{out}} - h_{\text{water}}}{h_{\text{ext}} - h_{\text{water}}} \qquad \text{closed: }\ y = \frac{h_{\text{out}} - h_{\text{water}}}{h_{\text{ext}} - h_{\text{drain}}}">open: y = (hout − hwater)/(hext − hwater);  closed: y = (hout − hwater)/(hext − hdrain)</div>
+<p>These are the expressions for a single heater through which 1 kg of water flows. With several, they are solved from the highest pressure to the lowest, subtracting what has already been extracted.</p>
+
+<h3>Worked example: regenerative cycle with an open heater</h3>
+<p>Steam enters the turbine at 15 MPa and 600 °C, and the condenser is at 10 kPa. Steam is extracted at 1.2 MPa for an open heater. The turbine and the pumps are isentropic. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Pump 1:</b> at 10 kPa, <span data-tex="h_1 = 191.81\,\text{kJ/kg}">h<sub>1</sub> = 191.81 kJ/kg</span> and <span data-tex="v_1 = 0.0010103\,\text{m}^3\text{/kg}">v<sub>1</sub> = 0.0010103 m<sup>3</sup>/kg</span>. <div class="ec" data-tex="w_{b,1} = v_1\,(p_2 - p_1) = 0.0010103 \cdot (1200 - 10) = 1.20\,\text{kJ/kg}">w<sub>b,1</sub> = v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0.0010103 · (1200 − 10) = 1.20 kJ/kg</div> <div class="ec" data-tex="h_2 = h_1 + w_{b,1} = 191.81 + 1.20 = 193.01\,\text{kJ/kg}">h<sub>2</sub> = h<sub>1</sub> + w<sub>b,1</sub> = 191.81 + 1.20 = 193.01 kJ/kg</div></li>
+<li><b>Heater and pump 2:</b> saturated liquid leaves at 1.2 MPa, with <span data-tex="h_3 = 798.50\,\text{kJ/kg}">h<sub>3</sub> = 798.50 kJ/kg</span> and <span data-tex="v_3 = 0.0011385\,\text{m}^3\text{/kg}">v<sub>3</sub> = 0.0011385 m<sup>3</sup>/kg</span>. <div class="ec" data-tex="w_{b,3} = v_3\,(p_4 - p_3) = 0.0011385 \cdot (15000 - 1200) = 15.71\,\text{kJ/kg}">w<sub>b,3</sub> = v<sub>3</sub> (p<sub>4</sub> − p<sub>3</sub>) = 0.0011385 · (15000 − 1200) = 15.71 kJ/kg</div> <div class="ec" data-tex="h_4 = h_3 + w_{b,3} = 798.50 + 15.71 = 814.21\,\text{kJ/kg}">h<sub>4</sub> = h<sub>3</sub> + w<sub>b,3</sub> = 798.50 + 15.71 = 814.21 kJ/kg</div></li>
+<li><b>Turbine inlet:</b> at 15 MPa and 600 °C, <span data-tex="h_5 = 3583.31\,\text{kJ/kg}">h<sub>5</sub> = 3583.31 kJ/kg</span> and <span data-tex="s_5 = 6.6797\,\text{kJ/(kg}\cdot\text{K)}">s<sub>5</sub> = 6.6797 kJ/(kg·K)</span>.</li>
+<li><b>Expansion:</b> with that entropy, at 1.2 MPa the steam is at 217.2 °C and <span data-tex="h_6 = 2858.88\,\text{kJ/kg}">h<sub>6</sub> = 2858.88 kJ/kg</span>. At 10 kPa the quality is <span data-tex="x_7 = 0.8041">x<sub>7</sub> = 0.8041</span> and <span data-tex="h_7 = 2115.29\,\text{kJ/kg}">h<sub>7</sub> = 2115.29 kJ/kg</span>.</li>
+<li><b>Extracted fraction:</b> <div class="ec" data-tex="y = \frac{h_3 - h_2}{h_6 - h_2} = \frac{798.50 - 193.01}{2858.88 - 193.01} = 0.2271">y = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>6</sub> − h<sub>2</sub>) = (798.50 − 193.01)/(2858.88 − 193.01) = 0.2271</div></li>
+<li><b>Heat:</b> <div class="ec" data-tex="q_{\text{in}} = h_5 - h_4 = 3583.31 - 814.21 = 2769.10\,\text{kJ/kg}">q<sub>in</sub> = h<sub>5</sub> − h<sub>4</sub> = 3583.31 − 814.21 = 2769.10 kJ/kg</div> <div class="ec" data-tex="q_{\text{out}} = (1 - y)\,(h_7 - h_1) = 0.7729 \cdot (2115.29 - 191.81) = 1486.61\,\text{kJ/kg}">q<sub>out</sub> = (1 − y) (h<sub>7</sub> − h<sub>1</sub>) = 0.7729 · (2115.29 − 191.81) = 1486.61 kJ/kg</div></li>
+<li><b>Efficiency:</b> <div class="ec" data-tex="\eta = 1 - \frac{q_{\text{out}}}{q_{\text{in}}} = 1 - \frac{1486.61}{2769.10} = 0.463 = 46.3\,\%">η = 1 − (q<sub>out</sub>)/(q<sub>in</sub>) = 1 − (1486.61)/(2769.10) = 0.463 = 46.3 %</div> Without regeneration it would be 43.0%.</li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../steam-tables/">Steam tables</a>: the properties of water in any state, with the interpolation.</li>
+<li><a href="../otto-diesel-brayton-cycles/">Otto, Diesel and Brayton cycles</a>: gas cycles, such as Brayton.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Water properties from IAPWS-IF97, from 0 to 800 °C and up to 100 MPa. Pressure and heat losses in the pipes are not included. Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="../steam-tables/if97.js"></script>
+<script src="rankine.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

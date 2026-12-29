@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- Página generada desde /tablas-vapor-agua/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online steam tables with interpolation</title>
+<meta name="description" content="Online steam tables with the interpolation explained step by step: enthalpy, entropy, quality and T-s diagram based on IAPWS-IF97.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/steam-tables/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/tablas-vapor-agua/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/steam-tables/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/steam-tables/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online steam tables with interpolation">
+<meta property="og:description" content="Online steam tables with the interpolation explained step by step: enthalpy, entropy, quality and T-s diagram based on IAPWS-IF97.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/steam-tables/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-vapor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steam tables: Rankine cycle on the T-s diagram">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/steam-tables/","url":"https://calculadorasingenieria.com/en/steam-tables/","name":"Steam Tables with Interpolation, Step by Step","description":"Online steam tables with the interpolation explained step by step: enthalpy, entropy, quality and T-s diagram based on IAPWS-IF97.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-vapor.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Properties of water and steam","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Steam tables"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:8.2em}.ed td{vertical-align:top}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+@media(max-width:600px){#lect{position:relative;top:auto;right:auto;margin-top:6px}}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../"><span class="largo">Engineering </span>Calculators <b>step by step</b></a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu" class="aqui"><summary>Thermodynamics</summary><div><a href="./" aria-current="page">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../tablas-vapor-agua/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Steam tables with <span>step-by-step interpolation</span></h1>
+  <p class="sub">Enter two properties of water and get the rest, without interpolating by hand, with the point placed on the T-s diagram.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the steam tables, step by step</summary>
+  <ol>
+    <li><b>Choose the pressure unit</b>kPa, bar or MPa. All pressures are absolute.</li>
+    <li><b>Enter the states</b>In each row choose the pair of properties you know (p and T, p and x, p and s…) and enter the two values, with a decimal point or comma. “+ State” adds a row and “Clear list” starts from scratch.</li>
+    <li><b>For a single state</b>Leave just one row: “Properties of the states” shows the phase, T, p, v, u, h, s and the quality.</li>
+    <li><b>For a cycle</b>Enter the states in the order in which the water goes through them and choose “In order and close cycle”. If a process is isentropic, choose “p, same s” and the starting state; for a valve, “p, same h”; and for a real turbine or pump, “p, eff. ηs”.</li>
+    <li><b>Read the diagram and the balance</b>Hover over or tap the T-s diagram to read any point. “Cycle balance” gives the heat and work of each device and the efficiency; with the flow rate ṁ you also get the powers.</li>
+    <li><b>Follow the solution</b>Under “Step-by-step solution” choose a state and you will see how the phase is determined and how to interpolate in the table. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">Inside the dome, p and T are not enough to fix the state: use the quality x, h or s as the second value. If you would rather see it already filled in, press “Try an example”. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Defining a state</h3>
+    <dl>
+      <dt>Two independent properties</dt><dd>The state of a simple pure substance is fixed by two independent intensive properties. Choose the pair you know: <b>p and T</b>, <b>p and x</b>, <b>T and x</b>, <b>p and h</b>, <b>p and s</b> or <b>T and s</b>. <span>Inside the dome p and T are not independent (one fixes the other), so the quality is needed there.</span></dd>
+      <dt>p · pressure</dt><dd>Absolute, in the unit you choose (kPa, bar or MPa). 1 bar = 100 kPa = 0.1 MPa.</dd>
+      <dt>T · temperature</dt><dd>In °C, from 0.01 °C (triple point) to 800 °C.</dd>
+      <dt>x · quality</dt><dd>Mass fraction of vapor in a liquid-vapor mixture: 0 is saturated liquid and 1 saturated vapor.</dd>
+      <dt>h · enthalpy and s · entropy</dt><dd>Specific, in kJ/kg and kJ/(kg·K). The reference is that of the usual tables: <span data-tex="u = 0">u = 0</span> and <span data-tex="s = 0">s = 0</span> for saturated liquid at the triple point.</dd>
+      <dt>p, same s · p, same h</dt><dd>The second value is taken from another state without copying it: if you change that state, this one is recalculated. Same s is used for ideal (isentropic) turbines and pumps, and same h for valves.</dd>
+      <dt>p, eff. ηs</dt><dd>For a real device: choose the inlet state and enter the isentropic efficiency in %. If the pressure rises, it is treated as a pump or compressor, and if it drops, as a turbine. The solution first calculates the ideal state “s”.</dd>
+      <dt>Join states</dt><dd>Draws the process between consecutive states. If two states have the same pressure, the line follows the isobar (as in a heat exchanger or a boiler). Otherwise a straight dashed line is drawn, which only shows the order. With “close cycle” the last state is joined to the first.</dd>
+    </dl>
+    <h3>T-s diagram</h3>
+    <dl>
+      <dt>Saturation dome</dt><dd>On the left, the saturated liquid line <span data-tex="(x = 0)">(x = 0)</span>; on the right, the saturated vapor line <span data-tex="(x = 1)">(x = 1)</span>. They meet at the critical point: 373.95 °C and 220.64 bar. Inside there is a mixture; to the left, compressed liquid; to the right, superheated steam.</dd>
+      <dt>Isobars (blue)</dt><dd>Constant pressure lines. They are horizontal inside the dome because the phase change takes place at constant T. In the liquid region they almost coincide with the saturated liquid curve.</dd>
+      <dt>Constant quality (gray)</dt><dd>Lines from <span data-tex="x = 0.1">x = 0.1</span> to 0.9 inside the dome.</dd>
+      <dt>Constant enthalpy (orange) and constant volume (teal)</dt><dd>Constant enthalpy and constant specific volume lines. Constant enthalpy lines are used for throttling processes (valves), in which h does not change.</dd>
+      <dt>Area under a process</dt><dd>In a reversible process, the heat per unit mass is <span data-tex="q = \int T\,ds">q = ∫T·ds</span>: the area under the curve on the diagram.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Results</h3>
+    <dl>
+      <dt>Phase</dt><dd><b>Compressed liquid</b> (or subcooled): <span data-tex="T &lt; T_{\text{sat}}(p)">T &lt; T<sub>sat</sub>(p)</span>. <b>Mixture</b>: inside the dome. <b>Superheated steam</b>: <span data-tex="T &gt; T_{\text{sat}}(p)">T &gt; T<sub>sat</sub>(p)</span>. <b>Supercritical</b>: p and T above the critical point.</dd>
+      <dt>v · specific volume</dt><dd>In m³/kg. It is the inverse of the density.</dd>
+      <dt>u · internal energy</dt><dd><span data-tex="u = h - p\cdot v">u = h − p·v</span>, in kJ/kg (with p in kPa).</dd>
+      <dt>Mixture</dt><dd>Any property <span data-tex="y = v, u, h, s">y = v, u, h, s</span> equals <span data-tex="y = y_{f} + x\cdot (y_{g} - y_{f})">y = y<sub>f</sub> + x·(y<sub>g</sub> − y<sub>f</sub>)</span>, with f for saturated liquid and g for saturated vapor. <span data-tex="y_{fg} = y_{g} - y_{f}">y<sub>fg</sub> = y<sub>g</sub> − y<sub>f</sub></span>.</dd>
+      <dt>Interpolation</dt><dd>In the superheated steam tables (rows every 50 °C) and compressed liquid tables (every 20 °C) the solution interpolates linearly between the two rows around the value, as you would in an exam, and compares it with the exact value. <span>The table at the exact pressure of the state is used; if your book does not include that pressure, you would also have to interpolate between pressures.</span></dd>
+      <dt>Compressed liquid approximation</dt><dd>If you have no compressed liquid table, use saturated liquid at the same T: <span data-tex="v \approx v_{f}(T)">v ≈ v<sub>f</sub>(T)</span>, <span data-tex="h \approx h_{f}(T) + v_{f}\cdot (p - p_{\text{sat}})">h ≈ h<sub>f</sub>(T) + v<sub>f</sub>·(p − p<sub>sat</sub>)</span>. The solution tells you the error involved.</dd>
+      <dt>Reading the diagram</dt><dd>Hovering (or tapping) calculates the state at that point of T and s. “Add as state” adds it to the list.</dd>
+      <dt>Cycle balance</dt><dd>Each process between consecutive states is a steady-flow device. Per unit mass, neglecting kinetic and potential energy: <span data-tex="q - w = h_{\text{out}} - h_{\text{in}}">q − w = h<sub>out</sub> − h<sub>in</sub></span>. <b>Turbine, pump or compressor</b> (adiabatic): <span data-tex="q = 0">q = 0</span> and <span data-tex="w = h_{e} - h_{s}">w = h<sub>e</sub> − h<sub>s</sub></span>. <b>Boiler, condenser or heat exchanger</b>: <span data-tex="w = 0">w = 0</span> and <span data-tex="q = h_{s} - h_{e}">q = h<sub>s</sub> − h<sub>e</sub></span>. <b>Valve</b>: <span data-tex="q = 0">q = 0</span>, <span data-tex="w = 0">w = 0</span> and h is conserved. “Auto” chooses from the data: same pressure is a heat exchanger, same enthalpy is a valve and otherwise, adiabatic. <span data-tex="q &gt; 0">q &gt; 0</span> is heat in and <span data-tex="w &gt; 0">w &gt; 0</span> is work out.</dd>
+      <dt>Thermal efficiency η</dt><dd><span data-tex="\eta = w_{\text{net}} / q_{\text{in}}">η = w<sub>net</sub> / q<sub>in</sub></span>, with <span data-tex="w_{\text{net}} = w_{\text{turbines}} - w_{\text{pumps}} = q_{\text{in}} - q_{\text{out}}">w<sub>net</sub> = w<sub>turbines</sub> − w<sub>pumps</sub> = q<sub>in</sub> − q<sub>out</sub></span>. It is compared with the Carnot efficiency between the maximum and minimum T of the cycle: <span data-tex="\eta _{\text{Carnot}} = 1 - T_{\text{min}}/T_{\text{max}}">η<sub>Carnot</sub> = 1 − T<sub>min</sub>/T<sub>max</sub></span>, in kelvins.</dd>
+      <dt>Back work ratio</dt><dd>Fraction of the turbine work spent in the pumps: <span data-tex="r_{bw} = w_{\text{pumps}} / w_{\text{turbines}}">r<sub>bw</sub> = w<sub>pumps</sub> / w<sub>turbines</sub></span>.</dd>
+      <dt>Isentropic efficiency <span data-tex="\eta _{s}">η<sub>s</sub></span></dt><dd>Compares the real device with the ideal one that reaches the same pressure with the same entropy (state “s”). Turbine: <span data-tex="\eta _{s} = \dfrac{h_{e} - h_{s}}{h_{e} - h_{s,s}}">η<sub>s</sub> = (h<sub>e</sub> − h<sub>s</sub>)/(h<sub>e</sub> − h<sub>s,s</sub>)</span>. Pump: <span data-tex="\eta _{s} = \dfrac{h_{s,s} - h_{e}}{h_{s} - h_{e}}">η<sub>s</sub> = (h<sub>s,s</sub> − h<sub>e</sub>)/(h<sub>s</sub> − h<sub>e</sub>)</span>.</dd>
+      <dt>Mass flow rate ṁ</dt><dd>If you enter it, the results are multiplied by ṁ and given in kW: <span data-tex="\dot Q = \dot m\cdot q">Q̇ = ṁ·q</span> and <span data-tex="\dot W = \dot m\cdot w">Ẇ = ṁ·w</span>.</dd>
+      <dt>Accuracy</dt><dd>Properties from the IAPWS-IF97 industrial formulation, the one used by textbook tables. <span>It may differ in the last digit from your book, which rounds or uses IAPWS-95.</span></dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#t-tres">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="States">
+    <h2>States</h2>
+    <div class="row">
+      <div><label for="up">Pressure unit</label><select id="up"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option></select></div>
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option><option value="rankine">Simple Rankine cycle</option><option value="recal">Rankine with reheat</option><option value="real">Rankine with real turbine and pump</option><option value="valv">Throttling in a valve</option><option value="frig">Wet steam and quality</option></select></div>
+    </div>
+    <div class="scroll"><table class="ed" id="ted"></table></div>
+    <div class="btns"><button class="btn" type="button" id="add">+ State</button><button class="btn" type="button" id="vaciar">Clear list</button></div>
+
+    <h2>Diagram</h2>
+    <div class="row">
+      <div><label for="vista">View</label><select id="vista"><option value="full">Full (0–800 °C)</option><option value="camp">Dome (0–400 °C)</option></select></div>
+      <div><label for="unir">Join states</label><select id="unir"><option value="no">No</option><option value="orden">In order</option><option value="ciclo">In order and close cycle</option></select></div>
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" id="o-p"> Isobars</label>
+      <label><input type="checkbox" id="o-x"> Constant quality</label>
+      <label><input type="checkbox" id="o-h"> Constant enthalpy</label>
+      <label><input type="checkbox" id="o-v"> Constant volume</label>
+    </div>
+  </section>
+
+  <section aria-label="Diagram and results" id="res">
+    <div class="acciones antes" id="acciones"></div>
+    <div class="leg"><span class="ld">Dome</span><span class="lb">Isobars</span><span class="lx">Quality x</span><span class="lo">Constant enthalpy (kJ/kg)</span><span class="lt">Constant volume (m³/kg)</span></div>
+    <div class="fig">
+      <svg id="sv" role="img" aria-label="Temperature-entropy diagram of water with the saturation dome and the states"></svg>
+      <div id="lect" hidden aria-live="polite"></div>
+    </div>
+    <p id="cargando">Calculating the lines of the diagram…</p>
+    <h2 id="t-tres">Properties of the states</h2>
+    <div class="scroll"><table class="res" id="tres"></table></div>
+    <h2>Cycle balance</h2>
+    <p class="hint" id="bal-hint"></p>
+    <div class="row"><div><label for="mdot">Mass flow rate ṁ (kg/s, optional, for powers)</label><input id="mdot" type="text" inputmode="decimal" placeholder="For example 50"></div></div>
+    <div class="kpis" id="bal-kpis"></div>
+    <div class="scroll"><table class="res bal" id="tbal"></table></div>
+    <p class="hint" id="bal-aviso"></p>
+    <details id="det-bal">
+      <summary>Step-by-step balance</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-bal" class="cop">Copy LaTeX</button></div>
+      <textarea id="tex-bal" hidden readonly aria-label="LaTeX code of the balance"></textarea>
+      <div class="pasos" id="pasos-bal"></div>
+    </details>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><select id="ver" aria-label="State to solve"></select><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="kpis" id="kpis"></div>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to read and interpolate the steam tables</h2>
+<p>The properties of water depend on two independent variables. They are first used to determine the phase and then to choose the right table: saturation, superheated steam or compressed liquid. The calculator uses the IAPWS-IF97 formulation, the same one behind textbook tables.</p>
+<h3>1. Determining the phase</h3>
+<ul>
+<li><span data-tex="T &lt; T_{\text{sat}}(p)">T &lt; T<sub>sat</sub>(p)</span>: compressed (or subcooled) liquid.</li>
+<li><span data-tex="T = T_{\text{sat}}(p)">T = T<sub>sat</sub>(p)</span>: liquid-vapor mixture; a second value is needed, such as the quality <span data-tex="x">x</span>, <span data-tex="h">h</span> or <span data-tex="s">s</span>.</li>
+<li><span data-tex="T &gt; T_{\text{sat}}(p)">T &gt; T<sub>sat</sub>(p)</span>: superheated steam.</li>
+</ul>
+<h3>2. Liquid-vapor mixture and quality</h3>
+<p>The quality <span data-tex="x">x</span> is the mass fraction that is vapor. Any specific property of the mixture is obtained from those of saturated liquid (<span data-tex="f">f</span>) and saturated vapor (<span data-tex="g">g</span>):</p>
+<div class="ec" data-tex="y = y_f + x\,(y_g - y_f) \quad\Rightarrow\quad x = \frac{s - s_f}{s_g - s_f}">y = yf + x·(yg − yf)  ⇒  x = (s − sf) / (sg − sf)</div>
+<h3>3. Linear interpolation in the tables</h3>
+<p>When the value falls between two rows of the table, interpolate linearly:</p>
+<div class="ec" data-tex="y = y_1 + \frac{x - x_1}{x_2 - x_1}\,(y_2 - y_1)">y = y1 + (x − x1)/(x2 − x1)·(y2 − y1)</div>
+<p><b>Example:</b> enthalpy of steam at 10 MPa and 520 °C. In the superheated steam table at 10 MPa, at 500 °C <span data-tex="h = 3375.06\,\text{kJ/kg}">h = 3375.06 kJ/kg</span> and at 550 °C <span data-tex="h = 3501.94\,\text{kJ/kg}">h = 3501.94 kJ/kg</span>:</p>
+<div class="ec" data-tex="h = 3375.06 + \frac{520 - 500}{550 - 500}\,(3501.94 - 3375.06) = 3425.81\ \text{kJ/kg}">h = 3375.06 + (520 − 500)/(550 − 500)·(3501.94 − 3375.06) = 3425.81 kJ/kg</div>
+<p>The exact IAPWS-IF97 value is 3426.31 kJ/kg: linear interpolation is off by only 0.5 kJ/kg.</p>
+
+<h3>Worked example: simple Rankine cycle</h3>
+<p>Ideal Rankine cycle between 10 kPa and 10 MPa with steam at 500 °C at the turbine inlet. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>State 1</b>, saturated liquid at 10 kPa: <span data-tex="h_1 = 191.81\,\text{kJ/kg}">h<sub>1</sub> = 191.81 kJ/kg</span>, <span data-tex="v_1 = 0.0010103\,\text{m}^3\text{/kg}">v<sub>1</sub> = 0.0010103 m<sup>3</sup>/kg</span> and <span data-tex="s_1 = 0.6492\,\text{kJ/(kg}\cdot\text{K)}">s<sub>1</sub> = 0.6492 kJ/(kg·K)</span>.</li>
+<li><b>Pump</b> (isentropic): <div class="ec" data-tex="w_b \approx v_1\,(p_2 - p_1) = 0.0010103 \cdot (10\,000 - 10) = 10.09\,\text{kJ/kg}">w<sub>b</sub> ≈ v<sub>1</sub> (p<sub>2</sub> − p<sub>1</sub>) = 0.0010103 ·(10 000 − 10) = 10.09 kJ/kg</div> <div class="ec" data-tex="h_2 \approx h_1 + w_b = 191.81 + 10.09 = 201.9\,\text{kJ/kg}">h<sub>2</sub> ≈ h<sub>1</sub> + w<sub>b</sub> = 191.81 + 10.09 = 201.9 kJ/kg</div> With exact IF97, <span data-tex="h_2 = 201.88\,\text{kJ/kg}">h<sub>2</sub> = 201.88 kJ/kg</span>.</li>
+<li><b>State 3</b>, superheated steam at 10 MPa and 500 °C: <span data-tex="h_3 = 3375.06\,\text{kJ/kg}">h<sub>3</sub> = 3375.06 kJ/kg</span> and <span data-tex="s_3 = 6.5993\,\text{kJ/(kg}\cdot\text{K)}">s<sub>3</sub> = 6.5993 kJ/(kg·K)</span>.</li>
+<li><b>Turbine</b> (isentropic down to 10 kPa, <span data-tex="s_4 = s_3">s<sub>4</sub> = s<sub>3</sub></span>): <div class="ec" data-tex="x_4 = \frac{s_4 - s_f}{s_{fg}} = \frac{6.5993 - 0.6492}{7.4997} = 0.7934">x<sub>4</sub> = (s<sub>4</sub> − s<sub>f</sub>)/s<sub>fg</sub> = (6.5993 − 0.6492)/7.4997 = 0.7934</div> <div class="ec" data-tex="h_4 = h_f + x_4\,h_{fg} = 191.81 + 0.7934 \cdot 2392.07 \approx 2089.64\,\text{kJ/kg}">h<sub>4</sub> = h<sub>f</sub> + x<sub>4</sub> h<sub>fg</sub> = 191.81 + 0.7934 ·2392.07 ≈ 2089.64 kJ/kg</div></li>
+<li><b>Balance:</b> <div class="ec" data-tex="q_{\text{in}} = h_3 - h_2 = 3375.06 - 201.88 = 3173.2\,\text{kJ/kg}">q<sub>in</sub> = h<sub>3</sub> − h<sub>2</sub> = 3375.06 − 201.88 = 3173.2 kJ/kg</div> <div class="ec" data-tex="w_{\text{turbine}} = h_3 - h_4 = 3375.06 - 2089.64 = 1285.4\,\text{kJ/kg}">w<sub>turbine</sub> = h<sub>3</sub> − h<sub>4</sub> = 3375.06 − 2089.64 = 1285.4 kJ/kg</div> <div class="ec" data-tex="w_{\text{net}} = w_{\text{turbine}} - w_b = 1285.4 - 10.1 = 1275.3\,\text{kJ/kg}">w<sub>net</sub> = w<sub>turbine</sub> − w<sub>b</sub> = 1285.4 − 10.1 = 1275.3 kJ/kg</div></li>
+<li><b>Efficiency:</b> <div class="ec" data-tex="\eta = \frac{w_{\text{net}}}{q_{\text{in}}} = \frac{1275.3}{3173.2} = 0.402 = 40.2\,\%">η = w<sub>net</sub>/q<sub>in</sub> = 1275.3/3173.2 = 0.402 = 40.2 %</div> A Carnot cycle between the same temperatures would give 58.7%.</li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../rankine-cycle-calculator/">Rankine cycle</a>: the full cycle, with reheat and regeneration.</li>
+<li><a href="../r134a-refrigeration-cycle/">R134a refrigeration cycle</a>: the same tables, for refrigeration.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Water properties from IAPWS-IF97 (regions 1 to 4), from 0.01 to 800 °C and up to 100 MPa. Reference: u = 0 and s = 0 for saturated liquid at the triple point. Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="if97.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

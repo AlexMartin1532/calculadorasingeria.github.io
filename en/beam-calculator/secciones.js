@@ -21,12 +21,12 @@
     otro: { nombre: 'Other (enter E)', E: null, gM: 1, grados: [] },
   };
   const CAMPOS = {
-    rect: [['b', 'ancho b'], ['h', 'canto h']],
-    rhueca: [['b', 'ancho b'], ['h', 'canto h'], ['t', 'espesor t']],
+    rect: [['b', 'width b'], ['h', 'depth h']],
+    rhueca: [['b', 'width b'], ['h', 'depth h'], ['t', 'thickness t']],
     circ: [['d', 'diameter d']],
-    tubo: [['d', 'outer diameter D'], ['t', 'espesor t']],
-    dobleT: [['h', 'canto h'], ['b', 'flange width b'], ['tf', 'flange thickness tf'], ['tw', 'web thickness tw']],
-    T: [['h', 'canto h'], ['b', 'flange width b'], ['tf', 'flange thickness tf'], ['tw', 'web thickness tw']],
+    tubo: [['d', 'outer diameter D'], ['t', 'thickness t']],
+    dobleT: [['h', 'depth h'], ['b', 'flange width b'], ['tf', 'flange thickness tf'], ['tw', 'web thickness tw']],
+    T: [['h', 'depth h'], ['b', 'flange width b'], ['tf', 'flange thickness tf'], ['tw', 'web thickness tw']],
   };
   const NOMBRES = { rect: 'Rectangular', rhueca: 'Hollow rectangular', circ: 'Solid circular', tubo: 'Circular tube', dobleT: 'Custom I-section', T: 'T-section', IPE: 'IPE section', HEB: 'HEB section', HEA: 'HEA section', UPN: 'UPN section' };
 
@@ -82,7 +82,7 @@
       } else if (tipo === 'dobleT') {
         if (2 * tf >= h || tw > b) return err('Section: the thicknesses do not fit in those dimensions.');
         A = 2 * b * tf + (h - 2 * tf) * tw; I = (b * h ** 3 - (b - tw) * (h - 2 * tf) ** 3) / 12; ymax = h / 2;
-        S = b * tf * (h - tf) / 2 + tw * (h / 2 - tf) ** 2 / 2; bw = tw; pasoS = `$S = b\\,t_f\\,\\tfrac{h - t_f}{2} + \\tfrac{t_w}{2}\\left(\\tfrac{h}{2} - t_f\\right)^2 = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ y $b = t_w$.`;
+        S = b * tf * (h - tf) / 2 + tw * (h / 2 - tf) ** 2 / 2; bw = tw; pasoS = `$S = b\\,t_f\\,\\tfrac{h - t_f}{2} + \\tfrac{t_w}{2}\\left(\\tfrac{h}{2} - t_f\\right)^2 = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ and $b = t_w$.`;
         pasos.push(`$$I = \\frac{b\\,h^3 - (b - t_w)(h - 2t_f)^3}{12} = \\frac{${tx(b, 1)}\\cdot ${tx(h, 1)}^3 - ${tx(b - tw, 1)}\\cdot ${tx(h - 2 * tf, 1)}^3}{12} = \\mathbf{${tx(I / 1e4)}}\\,\\text{cm}^4$$`);
       } else if (tipo === 'T') {
         if (tf >= h || tw > b) return err('Section: the thicknesses do not fit in those dimensions.');
@@ -92,10 +92,10 @@
         I = I1 + A1 * (yc - y1) ** 2 + I2 + A2 * (y2 - yc) ** 2;
         ymax = Math.max(yc, h - yc);
         // El eje neutro puede caer en el alma o en el ala; en este caso manda la unión ala-alma
-        if (yc >= tf) { S = tw * (h - yc) ** 2 / 2; bw = tw; pasoS = `$S = \\tfrac{t_w\\,(h - y_G)^2}{2} = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ y $b = t_w$.`; }
+        if (yc >= tf) { S = tw * (h - yc) ** 2 / 2; bw = tw; pasoS = `$S = \\tfrac{t_w\\,(h - y_G)^2}{2} = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ and $b = t_w$.`; }
         else {
           const Se = b * yc * yc / 2, Su = A2 * (y2 - yc);
-          if (Su / tw >= Se / b) { S = Su; bw = tw; puntoTau = 'at the junction of the flange and the web (the neutral axis falls inside the flange, which is wider)'; pasoS = `$S = A_2\\,(y_2 - y_G) = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ y $b = t_w$.`; }
+          if (Su / tw >= Se / b) { S = Su; bw = tw; puntoTau = 'at the junction of the flange and the web (the neutral axis falls inside the flange, which is wider)'; pasoS = `$S = A_2\\,(y_2 - y_G) = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$ and $b = t_w$.`; }
           else { S = Se; bw = b; pasoS = `$S = \\tfrac{b\\,y_G^2}{2} = ${tx(S / 1e3, 1)}\\,\\text{cm}^3$.`; }
         }
         pasos.push('Centroid measured from the top face (1: flange, 2: web):'); pasos.push(`$$y_G = \\frac{A_1 y_1 + A_2 y_2}{A_1 + A_2} = \\frac{${tx(A1, 0)}\\cdot ${tx(y1, 1)} + ${tx(A2, 0)}\\cdot ${tx(y2, 1)}}{${tx(A, 0)}} = \\mathbf{${tx(yc, 2)}}\\,\\text{mm}$$`);

@@ -184,7 +184,7 @@ function dibujarEsquema() {
     if (cal.length > 1) tx(`C${k.i + 1}`, k.x - 14, YT - 36, 'fill:var(--grey)');
   });
   // bombas de la línea de agua y números de estado
-  const linea = bombas.filter((b) => !b.a.desc.startsWith('Drenaje'));
+  const linea = bombas.filter((b) => !b.a.esDren);
   for (const b of linea) {
     const k = cal.find((q) => q.sal === b.a), px = k ? k.x - 62 : xc - 34;
     bomba(px, YT, b.nom, true);
