@@ -112,8 +112,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Tablas de vapor de agua con <span>interpolación paso a paso</span></h1>
-  <p class="sub">Define estados del agua con dos propiedades, míralos sobre el diagrama temperatura-entropía y sigue cómo se leen e interpolan en las tablas. Pasa el ratón o toca el diagrama para leer cualquier punto. También tienes la <a href="../calculadora-vigas/">calculadora de vigas</a> y la <a href="../calculadora-celosias/">de celosías</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Escribe dos propiedades del agua y obtén las demás, sin interpolar a mano, con el punto situado en el diagrama T-s.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -173,14 +173,15 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#res">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc">
-  <section aria-label="Estados">
+  <section id="datos" aria-label="Estados">
     <h2>Estados</h2>
     <div class="row">
       <div><label for="up">Unidad de presión</label><select id="up"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option></select></div>
       <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option><option value="rankine">Ciclo Rankine simple</option><option value="recal">Rankine con recalentamiento</option><option value="real">Rankine con turbina y bomba reales</option><option value="valv">Estrangulamiento en válvula</option><option value="frig">Vapor húmedo y título</option></select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
     <div class="scroll"><table class="ed" id="ted"></table></div>
     <div class="btns"><button class="btn" type="button" id="add">+ Estado</button><button class="btn" type="button" id="vaciar">Vaciar lista</button></div>
 

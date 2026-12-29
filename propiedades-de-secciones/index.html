@@ -124,8 +124,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Centro de gravedad e inercias de secciones <span>paso a paso</span></h1>
-  <p class="sub">Dibuja una sección o móntala con rectángulos, círculos, triángulos y perfiles laminados. Obtén el centro de gravedad, los momentos de inercia por el teorema de Steiner, los ejes principales y los módulos resistentes, con la resolución completa. Con ellos puedes seguir en la <a href="../calculadora-vigas/">calculadora de vigas</a> y en el <a href="../circulo-de-mohr/">círculo de Mohr</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena una sección en T y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Junta rectángulos, círculos y perfiles y obtén el centro de gravedad, las inercias y los ejes principales.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -173,8 +173,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
+  <section id="datos" aria-label="Datos">
     <h2>Sección</h2>
     <div class="row">
       <div><label for="ej">Ejemplos</label><select id="ej"><option value="">Elegir…</option>
@@ -188,7 +190,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <option value="trap">Trapecio como polígono</option>
       </select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
     <div class="row">
       <div><label for="u">Medidas en</label><select id="u"><option>mm</option><option>cm</option><option>m</option><option value="in">pulgadas</option></select></div>
       <div><label for="ur">Resultados en</label><select id="ur"><option>mm</option><option>cm</option><option>m</option><option value="in">pulgadas</option></select></div>

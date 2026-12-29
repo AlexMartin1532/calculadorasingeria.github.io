@@ -45,9 +45,9 @@ function calcular() {
 const un = (n, w = state.ur) => `<i> ${esc(w)}${n > 1 ? '<sup>' + n + '</sup>' : ''}</i>`;
 function pintarKpis(ok) {
   if (!ok) { $('kpis').innerHTML = ''; return; }
-  const s = sol, q = s.k, k = (v, t) => `<div class="kpi"><b>${v}</b><small>${t}</small></div>`;
-  $('kpis').innerHTML = k(F(s.A * q * q) + un(2), 'Área A') + k(F(s.xG) + un(1, state.u), 'x<sub>G</sub>') + k(F(s.yG) + un(1, state.u), 'y<sub>G</sub>')
-    + k(F(s.Ix * q ** 4) + un(4), 'I<sub>x</sub>') + k(F(s.Iy * q ** 4) + un(4), 'I<sub>y</sub>') + k(F(s.Ixy * q ** 4) + un(4), 'I<sub>xy</sub>');
+  const s = sol, q = s.k, k = (v, t, cl = '') => `<div class="kpi ${cl}"><b>${v}</b><small>${t}</small></div>`;
+  $('kpis').innerHTML = k(F(s.A * q * q) + un(2), 'Área A') + k(F(s.xG) + un(1, state.u), 'Centro de gravedad, x<sub>G</sub>') + k(F(s.yG) + un(1, state.u), 'Centro de gravedad, y<sub>G</sub>')
+    + k(F(s.Ix * q ** 4) + un(4), 'Inercia respecto a x, I<sub>x</sub>', 'main') + k(F(s.Iy * q ** 4) + un(4), 'Inercia respecto a y, I<sub>y</sub>') + k(F(s.Ixy * q ** 4) + un(4), 'Producto de inercia, I<sub>xy</sub>');
 }
 function pintarTablas(ok) {
   if (!ok) { $('tab').innerHTML = ''; $('steiner').innerHTML = ''; return; }

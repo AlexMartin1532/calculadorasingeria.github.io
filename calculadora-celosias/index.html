@@ -121,8 +121,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de celosías por el <span>método de los nudos</span></h1>
-  <p class="sub">Diseña una celosía plana desde una plantilla, dibujándola sobre una cuadrícula o nudo a nudo, y obtén los esfuerzos en cada barra, las reacciones, la deformada y la comprobación a tensión y pandeo, con el método de los nudos y el de las secciones (Ritter) paso a paso. Para vigas, usa la <a href="../calculadora-vigas/">calculadora de vigas</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Elige una plantilla o dibuja la tuya y obtén el esfuerzo de cada barra, las reacciones y la deformada, por nudos y por secciones.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 <div class="wrap"><details class="guia uso" id="uso">
   <summary>Cómo usar la calculadora de celosías, paso a paso</summary>
@@ -185,8 +185,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </details></div>
 
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><div hidden><select id="ej" aria-label="Ejemplos"><option value="">Elegir…</option><option value="pratt">Puente Pratt</option><option value="howe">Howe con carga repartida</option><option value="warren">Warren de seis paneles</option><option value="agua">Cubierta a dos aguas</option><option value="mens">Ménsula de dos paneles</option></select></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos de la celosía">
+  <section id="datos" aria-label="Datos de la celosía">
     <h2>Plantilla</h2>
     <div class="row">
       <div><label for="tp">Tipo</label><select id="tp"><option value="pratt">Pratt</option><option value="howe">Howe</option><option value="warren">Warren</option><option value="dosaguas">A dos aguas</option></select></div>
@@ -407,16 +409,16 @@ function calcular() {
   const errs = vacio ? [] : [...errSec, ...(r.ok ? [] : r.errores.filter((e) => !/Perfil \d+: el área|El área A/.test(e) || !errSec.length))];
   $('errores').innerHTML = errs.length ? `<div class="err" role="alert">${errs.map((e) => `<p>${e}</p>`).join('')}</div>` : '';
   ultimo = { r, c };
-  if (!r.ok) { $('kpis').innerHTML = [['Estructura', esc(r.clase || 'incompleta')], ['Máx. tracción', '—'], ['Máx. compresión', '—'], ['Utilización máx.', '—'], ['Desplaz. máx.', '—']].map(([t, v]) => `<div class="kpi"><small>${t}</small><b>${v}</b><small>&nbsp;</small></div>`).join(''); $('tres').innerHTML = ''; ultimoRitter = null; pintarRitter(); pintarPasos(r.pasos || []); dibujar(); return; }
+  if (!r.ok) { $('kpis').innerHTML = [['Estructura', esc(r.clase || 'incompleta')], ['Mayor tracción', '—'], ['Mayor compresión', '—'], ['Aprovechamiento de la barra más cargada', '—'], ['Mayor desplazamiento', '—']].map(([t, v]) => `<div class="kpi"><small>${t}</small><b>${v}</b><small>&nbsp;</small></div>`).join(''); $('tres').innerHTML = ''; ultimoRitter = null; pintarRitter(); pintarPasos(r.pasos || []); dibujar(); return; }
   const N = r.N, it = N.reduce((a, v, k) => (v > N[a] ? k : a), 0), ic = N.reduce((a, v, k) => (v < N[a] ? k : a), 0);
   let umax = 0; for (let k = 0; k < c.nodos.length; k++) umax = Math.max(umax, Math.hypot(r.u[2 * k], r.u[2 * k + 1]));
   const k = [
     ['Estructura', r.clase.replace(/hiperestática de grado (\d+)/, 'hiperest. ($1)'), r.flojos.length ? `${r.flojos.length} cable${r.flojos.length > 1 ? 's' : ''} destensado${r.flojos.length > 1 ? 's' : ''}` : ''],
-    ['Máx. tracción', N[it] > 0 ? `${fmt(N[it])} <i>kN</i>` : '—', N[it] > 0 ? `barra ${it + 1}` : '', 't'],
-    ['Máx. compresión', N[ic] < 0 ? `${fmt(N[ic])} <i>kN</i>` : '—', N[ic] < 0 ? `barra ${ic + 1}` : '', 'c'],
+    ['Mayor tracción', N[it] > 0 ? `${fmt(N[it])} <i>kN</i>` : '—', N[it] > 0 ? `barra ${it + 1}` : '', 't'],
+    ['Mayor compresión', N[ic] < 0 ? `${fmt(N[ic])} <i>kN</i>` : '—', N[ic] < 0 ? `barra ${ic + 1}` : '', 'c'],
   ];
-  if (r.barras) k.push(['Utilización máx.', `${fmt(r.barras[r.peor].util * 100, 0)} <i>%</i>`, `barra ${r.peor + 1} · ${r.barras[r.peor].util <= 1 ? 'cumple' : 'NO cumple'}`, r.barras[r.peor].util > 1 ? 'c' : '']);
-  k.push(['Desplaz. máx.', `${fmt(umax, 2)} <i>mm</i>`]);
+  if (r.barras) k.push(['Aprovechamiento de la barra más cargada', `${fmt(r.barras[r.peor].util * 100, 0)} <i>%</i>`, `barra ${r.peor + 1} · ${r.barras[r.peor].util <= 1 ? 'cumple' : 'NO cumple'}`, 'main' + (r.barras[r.peor].util > 1 ? ' mal' : '')]);
+  k.push(['Mayor desplazamiento', `${fmt(umax, 2)} <i>mm</i>`]);
   $('kpis').innerHTML = k.map(([t, v, s, cl]) => `<div class="kpi ${cl || ''}"><small>${t}</small><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('');
   $('tres').innerHTML = '<tr><th>Barra</th><th>Nudos</th><th>Perfil</th><th>L (m)</th><th>N (kN)</th><th>Estado</th><th>σ (MPa)</th><th>N<sub>cr</sub> (kN)</th><th>Utilización</th></tr>' + c.barras.map((b, m) => {
     const x = r.barras[m], cl = N[m] > 0 ? 't' : N[m] < 0 ? 'c' : '';
@@ -781,7 +783,7 @@ document.addEventListener('input', (e) => {
   else return;
   guardar(); calcular();
 });
-function guardar() { try { localStorage.setItem('cerchas-v1', JSON.stringify(state)); } catch (_) {} }
+function guardar() { soltarEjemplo(); try { localStorage.setItem('cerchas-v1', JSON.stringify(state)); } catch (_) {} }
 window.claude?.hot?.snapshot?.(() => state);
 const objs = (a) => Array.isArray(a) && a.every((x) => x && typeof x === 'object');
 const valida = (d) => !!(d && objs(d.nodos) && objs(d.barras || []) && d.nodos.every((n) => APO[n.apoyo]) && (d.perfiles === undefined || objs(d.perfiles)) && (d.tpl === undefined || (d.tpl && typeof d.tpl === 'object')));
@@ -798,6 +800,28 @@ function start(d) {
 const huella = (d) => ({ nodos: d.nodos, barras: d.barras, perfiles: d.perfiles, mat: d.mat, cab: d.cab, qModo: d.qModo });
 const poner = (d) => { sel = -1; inicio = null; modo = 'ver'; start(d); pintarPanel(); guardar(); };
 const restaurar = (d) => { const m = modo; poner(d); modo = m; pintarModo(); dibujar(); };
+const EJEMPLOS = {
+  pratt: { tpl: { tipo: 'pratt', L: '18', h: '3', n: '6', P: '10', q: '0' }, nota: 'Las diagonales trabajan a tracción y los montantes a compresión, que es lo que conviene en acero: las barras cortas son las que pueden pandear.' },
+  howe: { tpl: { tipo: 'howe', L: '12', h: '2', n: '6', P: '0', q: '6' }, nota: 'Al revés que la Pratt: las diagonales van comprimidas. La carga repartida del cordón superior se lleva a los nudos.' },
+  warren: { tpl: { tipo: 'warren', L: '15', h: '2.5', n: '6', P: '15', q: '0' }, nota: 'Triángulos sin montantes: las diagonales alternan tracción y compresión.' },
+  agua: { tpl: { tipo: 'dosaguas', L: '10', h: '2.5', n: '4', P: '8', q: '0' }, nota: 'Los faldones van comprimidos y el tirante de abajo, traccionado, impide que los apoyos se abran.' },
+  mens: { d: { nodos: [['0', '0', 'fijo', '0'], ['0', '2', 'fijo', '0'], ['2', '0', 'libre', '0'], ['2', '2', 'libre', '10'], ['4', '0', 'libre', '0'], ['4', '2', 'libre', '10']].map(([x, y, apoyo, P]) => ({ x, y, apoyo, Fx: '0', P })), barras: [['1', '3', 'inf'], ['3', '5', 'inf'], ['2', '4', 'sup'], ['4', '6', 'sup'], ['3', '4', 'mon'], ['5', '6', 'mon'], ['2', '3', 'dia'], ['4', '5', 'dia']].map(([i, j, g]) => ({ i, j, g, p: '1', q: '0' })) }, nota: 'Sujeta a la pared por dos nudos. Como en una viga en voladizo, arriba hay tracción y abajo compresión.' },
+};
+function datosEjemplo(e) {
+  const d = JSON.parse(INICIAL);
+  if (e.tpl) { d.tpl = { ...e.tpl }; d.nodos = []; d.barras = []; d.grid = { g: '1', w: e.tpl.L, h: String(Math.ceil(num(e.tpl.h)) + 1) }; }
+  return { ...d, ...JSON.parse(JSON.stringify(e.d || {})), ritter: '' };
+}
+// Ejemplos: cada uno cambia solo lo que lo distingue del de partida
+let ejJson = '';
+function ponerEjemplo(k) {
+  const e = EJEMPLOS[k]; if (!e) return;
+  X.cambiar(() => poner(datosEjemplo(e)), true);
+  ejJson = JSON.stringify(huella(state)); $('ej').value = k; $('nota-ej').innerHTML = e.nota;
+}
+// al tocar los datos deja de ser el ejemplo
+function soltarEjemplo() { if ($('ej').value && ejJson && JSON.stringify(huella(state)) !== ejJson) { $('ej').value = ''; $('nota-ej').textContent = ''; ejJson = ''; } }
+$('ej').addEventListener('change', (e) => ponerEjemplo(e.target.value));
 function probarEjemplo() { X.cambiar(() => poner(JSON.parse(INICIAL)), true); }
 $('probar').addEventListener('click', () => { probarEjemplo(); document.querySelector('.calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 if (/[?&]ejemplo\b/.test(location.search)) setTimeout(probarEjemplo, 80);

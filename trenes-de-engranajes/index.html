@@ -107,8 +107,8 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <main id="contenido">
 <header><div class="wrap">
   <h1>Trenes de engranajes <span>paso a paso</span></h1>
-  <p class="sub">Monta un tren etapa a etapa, con pares exteriores, coronas interiores y planetarios, y conéctalos como quieras. Obtienes la relación entre la entrada y la salida, la velocidad de cada eje y cómo va cambiando el sentido de giro. Para dimensionar una pareja de ruedas está la <a href="../calculadora-engranajes/">calculadora de engranajes</a>.</p>
-  <button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><span class="probar-nota">Rellena un problema típico y muestra el resultado, el paso a paso y la exportación.</span>
+  <p class="sub">Conecta etapas y planetarios y obtén la velocidad y el sentido de cada eje, la relación de transmisión y los pares.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Probar con un ejemplo</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">Cómo se usa</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glosario</button></div>
 </div></header>
 
 <div class="wrap"><details class="guia uso" id="uso">
@@ -153,9 +153,10 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
   </div>
 </details></div>
 
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Ir a una parte de la calculadora"><a href="#datos">Datos</a><a href="#kpis">Resultados</a><a href="#det">Paso a paso</a><a href="#teoria">Teoría</a></nav>
 <div class="wrap"><div class="calc movil">
-  <section aria-label="Datos">
-    <h2>Ejemplos</h2>
+  <section id="datos" aria-label="Datos">
     <div class="row">
       <div><label for="ej">Problema resuelto</label><select id="ej"><option value="">Elegir…</option>
         <optgroup label="Trenes conectados">
@@ -174,7 +175,6 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
         <option value="dosent">Dos entradas independientes</option></optgroup>
       </select></div>
     </div>
-    <p class="hint" id="nota-ej"></p>
     <h2>Etapas</h2>
     <p class="hint">Dos elementos en el mismo eje giran juntos. Así se conecta una etapa con otra.</p>
     <div id="etapas"></div>
