@@ -10,6 +10,7 @@ Publicada con GitHub Pages en https://calculadorasingenieria.com/
 | --- | --- |
 | `index.html` | Portada con una tarjeta por calculadora |
 | `calculadora-vigas/` | Calculadora de vigas (`index.html`, `engine.js`, `secciones.js`) |
+| `formulas-vigas/` | Tabla de fórmulas de vigas; cada caso abre la calculadora con sus datos (página sin cálculo) |
 | `calculadora-celosias/` | Calculadora de celosías (`index.html`, `truss.js`) |
 | `tablas-vapor-agua/` | Tablas de vapor de agua, IAPWS-IF97 (`index.html`, `if97.js`, `app.js`) |
 | `ciclo-refrigeracion-r134a/` | Refrigerante R134a (`index.html`, `r134a.js`, `app.js`) |

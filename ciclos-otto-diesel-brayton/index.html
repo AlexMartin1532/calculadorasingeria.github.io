@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciclo Otto, Diesel y Brayton: calcular el rendimiento paso a paso</title>
+<title>Ciclo Otto, Diesel y Brayton: rendimiento paso a paso</title>
 <meta name="description" content="Calcula el rendimiento de los ciclos Otto, Diesel, mixto y Brayton paso a paso: estados, calor, trabajo y diagramas p-v y T-s.">
 <link rel="canonical" href="https://calculadorasingenieria.com/ciclos-otto-diesel-brayton/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ciclo Otto, Diesel y Brayton: calcular el rendimiento paso a paso">
+<meta property="og:title" content="Ciclo Otto, Diesel y Brayton: rendimiento paso a paso">
 <meta property="og:description" content="Calcula el rendimiento de los ciclos Otto, Diesel, mixto y Brayton paso a paso: estados, calor, trabajo y diagramas p-v y T-s.">
 <meta property="og:url" content="https://calculadorasingenieria.com/ciclos-otto-diesel-brayton/">
 <meta property="og:locale" content="es_ES">
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu" class="aqui"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/" aria-current="page">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a><a href="../formulas-vigas/">Fórmulas de vigas</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu" class="aqui"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/" aria-current="page">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
 <main id="contenido">
 <header><div class="wrap">
   <h1>Ciclos Otto, Diesel y Brayton: <span>rendimiento paso a paso</span></h1>
@@ -302,6 +302,11 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <li><b>Calor cedido y trabajo neto:</b> <div class="ec" data-tex="q_{\text{sale}} = u_4 - u_1 = 588{,}69 - 207{,}04 = 381{,}65\,\text{kJ/kg}">q<sub>sale</sub> = u<sub>4</sub> − u<sub>1</sub> = 588,69 − 207,04 = 381,65 kJ/kg</div> <div class="ec" data-tex="w_{\text{neto}} = 800 - 381{,}65 = 418{,}35\,\text{kJ/kg}">w<sub>neto</sub> = 800 − 381,65 = 418,35 kJ/kg</div></li>
 <li><b>Rendimiento:</b> <div class="ec" data-tex="\eta = \frac{w_{\text{neto}}}{q_{\text{entra}}} = \frac{418{,}35}{800} = 0{,}523 = 52{,}3\,\%">η = w<sub>neto</sub>/q<sub>entra</sub> = 418,35/800 = 0,523 = 52,3 %</div> Es menos que el 56,5 % que da la fórmula de aire frío. La presión media efectiva es: <div class="ec" data-tex="\text{PME} = \frac{w_{\text{neto}}}{v_1 - v_2} = \frac{418{,}35}{0{,}8327 - 0{,}1041} = 574\,\text{kPa}">PME = w<sub>neto</sub>/(v<sub>1</sub> − v<sub>2</sub>) = 418,35/(0,8327 − 0,1041) = 574 kPa</div></li>
 </ol>
+<h3>Calculadoras relacionadas</h3>
+<ul>
+<li><a href="../ciclo-rankine/">Ciclo Rankine</a>: el ciclo de potencia con vapor.</li>
+<li><a href="../ciclo-refrigeracion-r134a/">Ciclo de refrigeración con R134a</a>: el ciclo inverso, para enfriar.</li>
+</ul>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Aire como gas ideal, R = 0,2870 kJ/(kg·K). Con calores específicos variables, propiedades equivalentes a la tabla A-17 (200 a 3000 K). Comprueba siempre con tus apuntes.</div></footer>

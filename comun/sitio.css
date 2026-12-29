@@ -40,6 +40,7 @@
 .teoria h2{font-size:28px;line-height:1.15;font-stretch:112%;font-weight:850;margin:0 0 8px;border-top:3px solid var(--ink);padding-top:12px}
 .teoria h3{font-size:19px;margin:26px 0 6px;font-weight:800}
 .teoria p,.teoria li{max-width:75ch}
+.teoria li a{color:var(--ink);font-weight:700}
 .teoria .ec{overflow-x:auto;overflow-y:hidden;margin:10px 0;padding:10px 14px;background:var(--soft,#f5f5f5);font-family:"Times New Roman",serif;font-size:17px}
 .teoria .ec .katex-display{margin:0}
 .teoria li .ec{padding:8px 12px;margin:8px 0}
