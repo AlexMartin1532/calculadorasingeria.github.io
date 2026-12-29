@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calcular flecha y momento flector de una viga paso a paso | Calculadora de vigas</title>
+<title>Calculadora de vigas: flecha, cortante y momento flector</title>
 <meta name="description" content="Calcula reacciones, cortante, momento flector y flecha de una viga paso a paso, también continua o hiperestática y con perfiles IPE, HEB y UPN.">
 <link rel="canonical" href="https://calculadorasingenieria.com/calculadora-vigas/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calcular flecha y momento flector de una viga paso a paso | Calculadora de vigas">
+<meta property="og:title" content="Calculadora de vigas: flecha, cortante y momento flector">
 <meta property="og:description" content="Calcula reacciones, cortante, momento flector y flecha de una viga paso a paso, también continua o hiperestática y con perfiles IPE, HEB y UPN.">
 <meta property="og:url" content="https://calculadorasingenieria.com/calculadora-vigas/">
 <meta property="og:locale" content="es_ES">
@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/" aria-current="page">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/" aria-current="page">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a><a href="../formulas-vigas/">Fórmulas de vigas</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
 <main id="contenido">
 <header><div class="wrap">
   <h1>Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span></h1>
@@ -285,6 +285,12 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <li><b>Tensión:</b> <div class="ec" data-tex="\sigma = \frac{M_{\text{máx}}}{W} = \frac{33{,}61 \cdot 10^6\,\text{N}\cdot\text{mm}}{557{,}1 \cdot 10^3\,\text{mm}^3} = 60{,}3\,\text{MPa}">σ = M<sub>máx</sub>/W = (33,61 ·10<sup>6</sup> N·mm)/(557,1 ·10<sup>3</sup> mm<sup>3</sup>) = 60,3 MPa</div> <div class="ec" data-tex="\frac{f_y}{\gamma_M} = \frac{275}{1{,}05} = 261{,}9\,\text{MPa}">f<sub>y</sub>/γ<sub>M</sub> = 275/1,05 = 261,9 MPa</div> El perfil trabaja al 23 % y cumple.</li>
 <li><b>Flecha:</b> integrando la elástica sale una flecha máxima en <span data-tex="x = 2{,}91\,\text{m}">x = 2,91 m</span>: <div class="ec" data-tex="\delta_{\text{máx}} = 7{,}00\,\text{mm} \;&lt;\; \frac{L}{300} = 20\,\text{mm}">δ<sub>máx</sub> = 7,00 mm &lt; L/300 = 20 mm</div></li>
 </ol>
+<h3>Calculadoras relacionadas</h3>
+<ul>
+<li><a href="../formulas-vigas/">Fórmulas de vigas</a>: flecha, momento y reacciones de los casos más habituales.</li>
+<li><a href="../propiedades-de-secciones/">Centro de gravedad e inercias de secciones</a>: la inercia de una sección que no está en el catálogo.</li>
+<li><a href="../circulo-de-mohr/">Círculo de Mohr</a>: tensiones principales en un punto de la viga.</li>
+</ul>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Vigas isostáticas e hiperestáticas, continuas y con rótulas, de sección constante. Comprueba siempre los resultados con tus apuntes. La flecha se obtiene integrando EI·y'' = M(x) tramo a tramo.</div></footer>

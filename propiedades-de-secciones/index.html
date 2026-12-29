@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de propiedades de secciones: centro de gravedad e inercias</title>
+<title>Calculadora de centro de gravedad e inercia de secciones</title>
 <meta name="description" content="Calcula el centro de gravedad y los momentos de inercia de una sección compuesta con el teorema de Steiner, paso a paso y con dibujo.">
 <link rel="canonical" href="https://calculadorasingenieria.com/propiedades-de-secciones/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculadora de propiedades de secciones: centro de gravedad e inercias">
+<meta property="og:title" content="Calculadora de centro de gravedad e inercia de secciones">
 <meta property="og:description" content="Calcula el centro de gravedad y los momentos de inercia de una sección compuesta con el teorema de Steiner, paso a paso y con dibujo.">
 <meta property="og:url" content="https://calculadorasingenieria.com/propiedades-de-secciones/">
 <meta property="og:locale" content="es_ES">
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/" aria-current="page">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Calculadoras <span class="largo">de ingeniería </span><b>paso a paso</b></a><nav aria-label="Calculadoras"><details name="menu" class="aqui"><summary>Estructuras</summary><div><a href="../calculadora-vigas/">Vigas</a><a href="../calculadora-celosias/">Celosías</a><a href="../propiedades-de-secciones/" aria-current="page">Propiedades de secciones</a><a href="../circulo-de-mohr/">Círculo de Mohr</a><a href="../formulas-vigas/">Fórmulas de vigas</a></div></details><details name="menu"><summary>Máquinas</summary><div><a href="../calculadora-engranajes/">Engranajes</a><a href="../trenes-de-engranajes/">Trenes de engranajes</a><a href="../vibraciones-un-grado-de-libertad/">Vibraciones</a></div></details><details name="menu"><summary>Termodinámica</summary><div><a href="../tablas-vapor-agua/">Tablas de vapor</a><a href="../ciclo-rankine/">Ciclo Rankine</a><a href="../ciclo-refrigeracion-r134a/">Refrigerante R134a</a><a href="../ciclos-otto-diesel-brayton/">Ciclos de aire</a></div></details><details name="menu"><summary>Fluidos</summary><div><a href="../perdidas-de-carga-tuberias/">Pérdidas de carga</a><a href="../punto-funcionamiento-bomba/">Bombas y cavitación</a></div></details></nav></div></div>
 <main id="contenido">
 <header><div class="wrap">
   <h1>Centro de gravedad e inercias de secciones <span>paso a paso</span></h1>
@@ -279,6 +279,12 @@ footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding
 <li><b>Inercia en y:</b> Los centros están alineados en vertical, así que no hay término de Steiner. <div class="ec" data-tex="I_y = \frac{160 \cdot 40^3}{12} + \frac{40 \cdot 160^3}{12} = 14\,506\,667\,\text{mm}^4 = 1450{,}7\,\text{cm}^4">I<sub>y</sub> = (160 · 40<sup>3</sup>)/12 + (40 · 160<sup>3</sup>)/12 = 14 506 667&nbsp;mm<sup>4</sup> = 1450,7&nbsp;cm<sup>4</sup></div></li>
 <li><b>Módulos resistentes:</b> <div class="ec" data-tex="W_{\text{sup}} = \frac{I_x}{y_{\text{sup}}} = \frac{4650{,}7}{7} = 664{,}4\,\text{cm}^3">W<sub>sup</sub> = I<sub>x</sub>/y<sub>sup</sub> = 4650,7/7 = 664,4&nbsp;cm<sup>3</sup></div> <div class="ec" data-tex="W_{\text{inf}} = \frac{I_x}{y_{\text{inf}}} = \frac{4650{,}7}{13} = 357{,}7\,\text{cm}^3">W<sub>inf</sub> = I<sub>x</sub>/y<sub>inf</sub> = 4650,7/13 = 357,7&nbsp;cm<sup>3</sup></div> Manda el inferior, porque esa fibra está más lejos de G.</li>
 </ol>
+<h3>Calculadoras relacionadas</h3>
+<ul>
+<li><a href="../calculadora-vigas/">Calculadora de vigas</a>: usa la inercia y el módulo resistente para obtener la flecha y la tensión.</li>
+<li><a href="../formulas-vigas/">Fórmulas de vigas</a>: la flecha según la carga y los apoyos.</li>
+<li><a href="../circulo-de-mohr/">Círculo de Mohr</a>: los ejes principales de inercia se buscan igual que las tensiones principales.</li>
+</ul>
 <p class="autor">Hecha por Alejandro Martín, estudiante de ingeniería mecánica, con los mismos pasos que se piden en los exámenes. Si ves un error o echas en falta algo, escribe a <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">Sobre el proyecto</a></p>
 </div></section>
 <footer><div class="wrap">Secciones de un solo material. Ángulos positivos en sentido antihorario desde el eje x. Los perfiles usan valores de catálogo, y puede haber diferencias pequeñas entre fabricantes.</div></footer>
