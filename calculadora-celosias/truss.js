@@ -71,7 +71,8 @@
         else if (!(P[p].A > 0)) malos.add(p);
       }
     });
-    malos.forEach((p) => e.push(P.length > 1 ? `Perfil ${p + 1}: el área A debe ser positiva.` : 'El área A de las barras debe ser positiva.'));
+    e.deArea = [...malos].map((p) => (P.length > 1 ? `Perfil ${p + 1}: el área A debe ser positiva.` : 'El área A de las barras debe ser positiva.'));
+    e.push(...e.deArea);
     if (!(c.E > 0)) e.push('E debe ser positivo.');
     if (c.barras.some((b) => b.cable) && !(c.cable && c.cable.A > 0 && c.cable.E > 0)) e.push('Faltan el diámetro o el módulo E de los cables.');
     return e;

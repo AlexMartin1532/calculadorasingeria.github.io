@@ -12,7 +12,7 @@
     return (/^-0(\.0*)?$/.test(s) ? s.slice(1) : s).replace('.', ',');
   }
   // hasta d decimales, sin ceros de relleno
-  const N = (x, d = 3) => { const s = fmt(x, d); return s.includes(',') ? s.replace(/,?0+$/, '') : s; };
+  const N = (x, d = 3) => { const s = fmt(x, d); return /[.,]/.test(s) ? s.replace(/[.,]?0+$/, '') : s; };
   // fuerzas, pares y tensiones: decimales según el tamaño
   const F = (x) => { const a = Math.abs(x); return N(x, a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 4); };
   const lx = (s) => s.replace(/,/g, '{,}');

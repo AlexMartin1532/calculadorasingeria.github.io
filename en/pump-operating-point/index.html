@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- Página generada desde /punto-funcionamiento-bomba/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump operating point and NPSH, step by step</title>
+<meta name="description" content="Calculate the operating point of a centrifugal pump step by step: flow rate, head, power, efficiency and cavitation (NPSH).">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/pump-operating-point/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/punto-funcionamiento-bomba/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/pump-operating-point/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/pump-operating-point/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pump operating point and NPSH, step by step">
+<meta property="og:description" content="Calculate the operating point of a centrifugal pump step by step: flow rate, head, power, efficiency and cavitation (NPSH).">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/pump-operating-point/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-bombas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pump and system curves with their operating point">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/pump-operating-point/","url":"https://calculadorasingenieria.com/en/pump-operating-point/","name":"Pump Operating Point and NPSH Calculator, Step by Step","description":"Calculate the operating point of a centrifugal pump step by step: flow rate, head, power, efficiency and cavitation (NPSH).","image":"https://calculadorasingenieria.com/comun/vistas/en/og-bombas.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Pump operating point and NPSH","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Pumps and NPSH"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.res td:first-child,.res th:first-child{text-align:left}
+.res td:first-child{font-weight:700}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:6px}
+.fig{position:relative}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+.sv{border:1.5px solid var(--line)}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.modos{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;border:1.5px solid var(--ink)}
+.modos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.modos button:last-child{border-right:0}
+.modos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+#copiar-tex{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;white-space:nowrap;font-size:clamp(19px,2vw,25px);font-stretch:112%;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.kpi.mal b{color:var(--red)}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+.kpi.bien b{color:var(--teal)}
+.ver{border:1.5px solid var(--ink);border-left-width:8px;padding:9px 12px;margin:0 0 12px;font-weight:600}
+.ver.cavita{border-color:var(--red);background:var(--dome)}.ver.justo{border-color:var(--ora)}.ver.bien{border-color:var(--teal)}
+#pts{margin-bottom:6px}#pts th{text-align:left;padding:4px 3px}#pts td{padding:3px;border:0}#pts input{padding:6px;min-height:42px}#pts td:last-child,#pts th:last-child{width:36px;padding-right:0}
+#pts button{width:34px;min-height:42px;border:1.5px solid var(--line);background:none;cursor:pointer;color:var(--grey);padding:0}#pts button:hover{color:var(--red);border-color:var(--red)}
+.pest{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pest button{min-height:42px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:14px;padding:0 11px}
+.pest button i,.res td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.pest button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}.pest button[data-nueva]{border-style:dashed;border-color:var(--grey)}.pest button:hover{border-color:var(--ink)}
+#de-varias{align-items:end}#quitar{min-height:44px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:600}#quitar:hover{color:var(--red);border-color:var(--red)}
+#tab-el tr[data-v]{cursor:pointer}#tab-el tr[data-v]:hover td{background:var(--soft)}#tab-el tr.sel td{background:var(--soft)}#tab-el tr[data-v]:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#tab-el td{white-space:nowrap}#tab-el td:first-child{white-space:normal;min-width:130px}#tab-el small{display:block;font-weight:400;font-size:13px;color:var(--grey);padding-left:17px;line-height:1.3}#tab-el small.si{color:var(--teal);font-weight:700}#tab-el small.no{color:var(--red)}
+#mas{min-height:42px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 14px;font-size:14px;margin-bottom:12px}#mas:hover{background:var(--ink);color:var(--bg)}
+main h3{font-size:15px;margin:4px 0 6px;font-weight:800}
+.fig .lect{top:34px}
+#sv-cur{cursor:crosshair}
+.res td{white-space:normal}.res td:last-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Engineering calculators</a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu" class="aqui"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="./" aria-current="page">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../punto-funcionamiento-bomba/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Pump operating point and cavitation</h1>
+  <p class="sub">Enter the pump curve and the system and get the flow rate it will deliver, the power it uses and whether it cavitates.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the pump calculator, step by step</summary>
+  <ol>
+    <li><b>Choose the flow rate unit</b>It is used in the table, in the equations and in the results. Changing it does not convert the numbers you have already entered. You can use a decimal point or comma.</li>
+    <li><b>Enter the pump curve</b>Copy the catalog points into the table, or switch to “Equation” if your problem already gives it. The efficiency and the <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span> are optional: without them there is no shaft power or cavitation check.</li>
+    <li><b>Compare several pumps</b>Press “+ Add pump” and enter the curve of each one, up to six. The calculator discards those that are not suitable and chooses the one with the highest efficiency.</li>
+    <li><b>Say whether they are in series, in parallel or at another speed</b>If there are several identical ones, choose series or parallel. If the pump turns at a speed other than that of its curve, enter <span data-tex="n_{1}">n<sub>1</sub></span> (that of the curve) and <span data-tex="n_{2}">n<sub>2</sub></span> (the actual one).</li>
+    <li><b>Describe the system</b><span data-tex="H_{g}">H<sub>g</sub></span> is the height difference between the two tanks and <span data-tex="H_{a}">H<sub>a</sub></span> the height of the pump above the suction tank, negative if it is below. The losses are given with <span data-tex="K">K</span>, or with the pipe data.</li>
+    <li><b>Choose the liquid</b>For water the temperature is enough. The atmospheric pressure can be given in kPa or calculated from the altitude.</li>
+    <li><b>See the result</b>The large point is the operating point. In the NPSH plot, the shaded area marks the flow rates at which it cavitates. Move the cursor or your finger to read the curves.</li>
+    <li><b>Follow the solution</b>It is complete at the end. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">If you would rather see it already filled in, press “Try an example”. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Pump</h3>
+    <dl>
+      <dt><span data-tex="H">H</span> · pump head</dt><dd>Energy that the pump gives to each newton of liquid, in meters of column of that liquid.</dd>
+      <dt>Curve fit</dt><dd>“<span data-tex="A + BQ + CQ^2">A + BQ + CQ²</span>” uses the full parabola. “<span data-tex="A + CQ^2">A + CQ²</span>” drops the linear term, as in many problems. With more points than necessary, least squares is used.</dd>
+      <dt><span data-tex="\eta">η</span> · efficiency</dt><dd>Power received by the liquid divided by the shaft power. It is fitted with a parabola through the origin: <span data-tex="\eta = DQ + EQ^2">η = DQ + EQ²</span>, in %.</dd>
+      <dt><span data-tex="NPSH_{r}">NPSH<sub>r</sub></span> · required</dt><dd>What the pump needs at the suction side to avoid cavitation. It is measured by the manufacturer. It is fitted with <span data-tex="F + GQ^2">F + GQ²</span>.</dd>
+      <dt>Series and parallel</dt><dd>In series the heads add up at the same flow rate. In parallel the flow rates add up at the same head. The pumps are identical to each other.</dd>
+      <dt><span data-tex="n_{1}">n<sub>1</sub></span> and <span data-tex="n_{2}">n<sub>2</sub></span></dt><dd>Speed at which the curve was measured and actual rotational speed. The affinity laws give the new curve.</dd>
+    </dl>
+    <h3>Liquid</h3>
+    <dl>
+      <dt><span data-tex="p_{v}">p<sub>v</sub></span> · vapor pressure</dt><dd>Absolute pressure at which the liquid boils at that temperature. Water at 20 °C has 2.34 kPa and at 80 °C, 47.4 kPa. <span>That is why hot water cavitates much sooner.</span></dd>
+      <dt>Atmospheric pressure</dt><dd>At sea level, 101.325 kPa. At 1500 m it drops to about 84.6 kPa, which takes away 1.7 m of available NPSH.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>System</h3>
+    <dl>
+      <dt><span data-tex="H_{g}">H<sub>g</sub></span> · static head</dt><dd>Elevation of the discharge tank level minus that of the suction tank.</dd>
+      <dt><span data-tex="H_{a}">H<sub>a</sub></span> · suction lift</dt><dd>Elevation of the pump shaft minus that of the suction tank level. Negative if the pump is below it (flooded suction).</dd>
+      <dt><span data-tex="p_{1}">p<sub>1</sub></span> and <span data-tex="p_{2}">p<sub>2</sub></span></dt><dd>Gauge pressures on the liquid in the suction and discharge tanks, in kPa (1 bar = 100 kPa). Zero if they are open.</dd>
+      <dt><span data-tex="K">K</span> and <span data-tex="K_{a}">K<sub>a</sub></span></dt><dd>Losses of the whole system, <span data-tex="h = KQ^2">h = KQ²</span>, and the part corresponding to the suction side, with <span data-tex="Q">Q</span> in the chosen unit.</dd>
+      <dt><span data-tex="f">f</span> · friction factor</dt><dd>The Darcy one, that of the Moody chart. With “Pipes, calculate f” it comes from the Colebrook equation. <span>The Fanning one is four times smaller.</span></dd>
+      <dt><span data-tex="\sum k">Σk</span></dt><dd>Sum of the minor loss coefficients: elbows, valves, entrance and exit. The discharge into a tank counts as <span data-tex="k = 1">k = 1</span>.</dd>
+      <dt><span data-tex="\varepsilon">ε</span> · roughness</dt><dd>PVC, about 0.0015 mm; commercial steel, 0.045; cast iron, 0.26.</dd>
+    </dl>
+    <h3>Results</h3>
+    <dl>
+      <dt>Operating point</dt><dd>Intersection of the pump curve and the system curve. The pump does not choose the flow rate: both curves set it together.</dd>
+      <dt><span data-tex="NPSH_{d}">NPSH<sub>a</sub></span> · available</dt><dd>Pressure head left over above the vapor pressure at the suction side. It depends on the system, not on the pump.</dd>
+      <dt>Margin</dt><dd>How much <span data-tex="NPSH_{d}">NPSH<sub>a</sub></span> is required to exceed <span data-tex="NPSH_{r}">NPSH<sub>r</sub></span>. It is usually taken as 0.5 m or more.</dd>
+      <dt><span data-tex="H_{a,\text{max}}">H<sub>a,max</sub></span></dt><dd>The highest the pump can be placed above the tank at that flow rate.</dd>
+      <dt>Chosen pump</dt><dd>A pump is suitable if it overcomes the head, reaches the minimum flow rate, works within the flow rates in its table and does not cavitate, with the required margin. Among the suitable ones, the one with the highest efficiency at its operating point is chosen.</dd>
+      <dt>Minimum flow rate</dt><dd>The one the system needs. Without it, a small pump that barely moves any liquid would also be suitable.</dd>
+      <dt>Desired flow rate</dt><dd>Compares two ways of reaching another flow rate: closing a valve or changing the rotational speed.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Data">
+    <h2>Pump</h2>
+    <div class="row">
+      <div style="grid-column:span 2"><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option><option value="elegir">Choosing among four pumps</option><option value="pozo">Filling an elevated tank</option><option value="examen">Curves given by equation</option><option value="cav">Hot water at 1500 m: it cavitates</option><option value="par">Two pumps in parallel</option><option value="serie">Two pumps in series</option><option value="vel">Change of rotational speed</option><option value="caldera">Boiler feed</option></select></div>
+      <div><label for="uq">Flow rate in</label><select id="uq"><option value="m3h">m³/h</option><option value="ls">L/s</option><option value="lmin">L/min</option><option value="m3s">m³/s</option></select></div>
+    </div>
+    <div class="pest" id="pest" role="group" aria-label="Pump being edited"></div>
+    <div class="row" id="de-varias" hidden><div><label for="nom">Name of this pump</label><input id="nom" type="text" maxlength="20" autocomplete="off"></div><button type="button" id="quitar">Remove this pump</button></div>
+    <div class="modos" role="group" aria-label="How the pump curve is given">
+      <button type="button" data-modo="tabla">Catalog points</button><button type="button" data-modo="ec">Equation</button>
+    </div>
+    <div data-si="modo=tabla">
+      <table id="pts"><thead><tr><th>Q (<span class="uq"></span>)</th><th>H (m)</th><th>η (%)</th><th>NPSH<sub>r</sub> (m)</th><th><span class="oculto">Remove</span></th></tr></thead><tbody></tbody></table>
+      <button type="button" id="mas">+ Add point</button>
+      <div class="row"><div><label for="ajuste">Fit of H(Q)</label><select id="ajuste"><option value="3">A + B·Q + C·Q²</option><option value="2">A + C·Q²</option></select></div></div>
+    </div>
+    <div data-si="modo=ec">
+      <p class="hint"><span data-tex="H = A + B\,Q + C\,Q^2">H = A + B·Q + C·Q²</span>, with <span data-tex="Q">Q</span> in <span class="uq"></span>. C is usually negative.</p>
+      <div class="row"><div><label for="A">A (m)</label><input id="A" type="text" inputmode="decimal"></div><div><label for="B">B</label><input id="B" type="text" inputmode="decimal" placeholder="0"></div><div><label for="C">C</label><input id="C" type="text" inputmode="decimal"></div></div>
+      <p class="hint">Optional: <span data-tex="\eta = D\,Q + E\,Q^2">η = D·Q + E·Q²</span>, in %, and <span data-tex="NPSH_r = F + G\,Q^2">NPSH<sub>r</sub> = F + G·Q²</span>, in m.</p>
+      <div class="row"><div><label for="D">D</label><input id="D" type="text" inputmode="decimal"></div><div><label for="E">E</label><input id="E" type="text" inputmode="decimal"></div><div><label for="Fn">F (m)</label><input id="Fn" type="text" inputmode="decimal"></div><div><label for="Gn">G</label><input id="Gn" type="text" inputmode="decimal"></div></div>
+    </div>
+    <div class="row"><div style="grid-column:span 2"><label for="asoc">Pumps</label><select id="asoc"><option value="una">Just one</option><option value="serie">Identical, in series</option><option value="par">Identical, in parallel</option></select></div><div data-si="asoc=serie|par"><label for="nb">How many</label><input id="nb" type="text" inputmode="decimal" placeholder="2"></div></div>
+    <p class="hint">Optional: speed at which the curve is given and actual speed.</p>
+    <div class="row"><div><label for="n1">n₁ of the curve (rpm)</label><input id="n1" type="text" inputmode="decimal"></div><div><label for="n2">n₂ actual (rpm)</label><input id="n2" type="text" inputmode="decimal" placeholder="n₁"></div></div>
+
+    <h2>System</h2>
+    <div class="row"><div><label for="hg">Static head Hg (m)</label><input id="hg" type="text" inputmode="decimal"></div><div><label for="ha">Suction lift Ha (m)</label><input id="ha" type="text" inputmode="decimal"></div></div>
+    <div class="row"><div><label for="p1">p₁ suction (kPa gauge)</label><input id="p1" type="text" inputmode="decimal" placeholder="0"></div><div><label for="p2">p₂ discharge (kPa gauge)</label><input id="p2" type="text" inputmode="decimal" placeholder="0"></div></div>
+    <div class="row"><div><label for="perd">Pressure losses</label><select id="perd"><option value="cole">Pipes, calculate f (Colebrook)</option><option value="f">Pipes, with given f</option><option value="k">Known K: h = K·Q²</option></select></div></div>
+    <div data-si="perd=k">
+      <div class="row"><div><label for="K">Total K (with Q in <span class="uq"></span>)</label><input id="K" type="text" inputmode="decimal"></div><div><label for="Ka">Ka, suction only</label><input id="Ka" type="text" inputmode="decimal" placeholder="0"></div></div>
+    </div>
+    <div data-si="perd=f|cole">
+      <h3>Suction pipe</h3>
+      <div class="row"><div><label for="da">Diameter (mm)</label><input id="da" type="text" inputmode="decimal"></div><div><label for="la">Length (m)</label><input id="la" type="text" inputmode="decimal"></div><div><label for="ka">Σk</label><input id="ka" type="text" inputmode="decimal" placeholder="0"></div><div data-si="perd=f"><label for="fa">f</label><input id="fa" type="text" inputmode="decimal"></div></div>
+      <h3>Discharge pipe</h3>
+      <div class="row"><div><label for="di">Diameter (mm)</label><input id="di" type="text" inputmode="decimal"></div><div><label for="li">Length (m)</label><input id="li" type="text" inputmode="decimal"></div><div><label for="ki">Σk</label><input id="ki" type="text" inputmode="decimal" placeholder="0"></div><div data-si="perd=f"><label for="fi">f</label><input id="fi" type="text" inputmode="decimal"></div></div>
+      <div class="row" data-si="perd=cole"><div><label for="eps">Roughness ε (mm)</label><input id="eps" type="text" inputmode="decimal" placeholder="0"></div></div>
+    </div>
+
+    <h2>Liquid</h2>
+    <div class="row"><div><label for="fluido">Liquid</label><select id="fluido"><option value="agua">Water</option><option value="otro">Other</option></select></div><div data-si="fluido=agua"><label for="T">Temperature (°C)</label><input id="T" type="text" inputmode="decimal"></div></div>
+    <div class="row" data-si="fluido=otro"><div><label for="rho">ρ (kg/m³)</label><input id="rho" type="text" inputmode="decimal"></div><div><label for="pv">pv (kPa abs.)</label><input id="pv" type="text" inputmode="decimal"></div><div data-si="perd=cole"><label for="nu">ν (10⁻⁶ m²/s)</label><input id="nu" type="text" inputmode="decimal"></div></div>
+    <div class="row"><div><label for="pmodo">Atmospheric pressure</label><select id="pmodo"><option value="p">In kPa</option><option value="alt">By altitude</option></select></div><div data-si="pmodo=p"><label for="patm">patm (kPa)</label><input id="patm" type="text" inputmode="decimal"></div><div data-si="pmodo=alt"><label for="alt">Altitude (m)</label><input id="alt" type="text" inputmode="decimal"></div></div>
+
+    <h2>Checks</h2>
+    <div class="row"><div><label for="margen">NPSH margin (m)</label><input id="margen" type="text" inputmode="decimal" placeholder="0"></div><div><label for="qd">Desired flow rate (<span class="uq"></span>, optional)</label><input id="qd" type="text" inputmode="decimal"></div><div><label for="qmin">Minimum flow rate (<span class="uq"></span>, optional)</label><input id="qmin" type="text" inputmode="decimal"></div></div>
+  </section>
+
+  <section aria-label="Results" id="res">
+    <div class="acciones" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="antes" id="elec" hidden>
+      <h2>Pump comparison</h2>
+      <div class="ver" id="mejor" role="status"></div>
+      <div class="scroll"><table class="res" id="tab-el"></table></div>
+      <p class="hint" id="nota-el"></p>
+    </div>
+    <h2 class="antes" id="de-quien" hidden></h2>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="ver antes" id="ver" hidden></div>
+    <div class="figs antes">
+      <div class="fig"><h3>Pump and system curves</h3><svg id="sv-cur" class="sv" role="img" aria-label="Head, efficiency and NPSH curves versus flow rate"></svg><div class="lect" id="lect" hidden></div></div>
+      <div class="fig"><h3>System layout (not to scale)</h3><svg id="sv-inst" class="sv" role="img" aria-label="System layout with the heights"></svg></div>
+    </div>
+    <p class="hint antes" id="avisos"></p>
+    <h2>Summary</h2>
+    <div class="scroll"><table class="res" id="tab"></table></div>
+    <div id="reg" hidden>
+      <h2 id="t-reg">Regulation</h2>
+      <div class="scroll"><table class="res" id="tab-reg"></table></div>
+    </div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to find the operating point of a pump and whether it cavitates</h2>
+<p>A centrifugal pump does not give a fixed flow rate: the more head it is asked for, the less flow it moves. The system does the opposite, because it requires more head the more flow passes through it. The operating point is the only one at which both agree.</p>
+<h3>1. System curve</h3>
+<p>Bernoulli between the levels of the two tanks gives the head the pump has to provide:</p>
+<div class="ec" data-tex="H_I = H_g + \frac{p_2 - p_1}{\rho g} + K\,Q^2 \qquad K = \frac{8}{\pi^2 g D^4}\left(f\,\frac{L}{D} + \sum k\right)">H_I = Hg + (p2 − p1)/(ρg) + K·Q²;  K = 8/(π²·g·D⁴)·(f·L/D + Σk)</div>
+<p><span data-tex="K">K</span> is added up for each section of different diameter. Here <span data-tex="Q">Q</span> is in m³/s.</p>
+<h3>2. Operating point and power</h3>
+<p>The pump curve is approximated by a parabola and set equal to that of the system:</p>
+<div class="ec" data-tex="A + B\,Q + C\,Q^2 = H_I \qquad P_e = \frac{\rho g\,Q\,H}{\eta}">A + B·Q + C·Q² = H_I;  Pe = ρ·g·Q·H/η</div>
+<h3>3. Series, parallel and rotational speed</h3>
+<div class="ec" data-tex="H_{series} = N\,H_B(Q) \qquad H_{parallel} = H_B\!\left(\frac{Q}{N}\right) \qquad \frac{Q_2}{Q_1} = \frac{n_2}{n_1} \qquad \frac{H_2}{H_1} = \left(\frac{n_2}{n_1}\right)^2">Hseries = N·HB(Q);  Hparallel = HB(Q/N);  Q2/Q1 = n2/n1;  H2/H1 = (n2/n1)²</div>
+<p>Two pumps in parallel do not give twice the flow rate, because the losses increase as more flow passes. And the affinity laws shift the curve, not the operating point: with static head, the curves must be intersected again.</p>
+<h3>4. Cavitation</h3>
+<p>If the pressure at the impeller inlet drops to the vapor pressure, the liquid boils. The bubbles then collapse where the pressure rises, with noise, loss of head and damage to the impeller. It is checked by comparing two heads:</p>
+<div class="ec" data-tex="NPSH_a = \frac{p_1 + p_{atm} - p_v}{\rho g} - H_a - h_a \qquad NPSH_a \ge NPSH_r + \text{margin}">NPSHa = (p1 + patm − pv)/(ρg) − Ha − ha;  NPSHa ≥ NPSHr + margin</div>
+<p>To improve the available NPSH, lower the pump, shorten or widen the suction pipe, cool the liquid or pressurize the tank. The regulating valve always goes on the discharge side: on the suction side it would increase <span data-tex="h_{a}">h<sub>a</sub></span>.</p>
+
+<h3>Worked example: filling an elevated tank</h3>
+<p>A pump lifts water at 20 °C to a tank 20 m higher and is 3 m above the suction level. Suction: 8 m of 125 mm pipe with <span data-tex="\sum k = 3">Σk = 3</span>. Discharge: 120 m of 100 mm pipe with <span data-tex="\sum k = 8">Σk = 8</span>. Roughness <span data-tex="\varepsilon = 0.05\,\text{mm}">ε = 0.05 mm</span>. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>Pump curve:</b> the catalog points give, with <span data-tex="Q">Q</span> in m³/h and <span data-tex="H">H</span> in m: <div class="ec" data-tex="H_B = 38 - 0.0025\,Q^2">H_B = 38 − 0.0025·Q²</div></li>
+<li><b>Losses:</b> after iterating, <span data-tex="f_a = 0.0185">f_a = 0.0185</span> in the suction pipe and <span data-tex="f_i = 0.0187">f_i = 0.0187</span> in the discharge pipe. <div class="ec" data-tex="K = K_a + K_i = 0.000109 + 0.001937 = 0.002046">K = K_a + K_i = 0.000109 + 0.001937 = 0.002046</div></li>
+<li><b>System curve:</b> <div class="ec" data-tex="H_I = 20 + 0.002046\,Q^2">H_I = 20 + 0.002046·Q²</div></li>
+<li><b>Operating point:</b> <div class="ec" data-tex="Q = \sqrt{\frac{38 - 20}{0.0025 + 0.002046}} = 62.92\,\mathrm{m^3/h}">Q = √((38 − 20)/(0.0025 + 0.002046)) = 62.92 m³/h</div> <div class="ec" data-tex="H = 20 + 0.002046 \cdot 62.92^2 = 28.10\,\text{m}">H = 20 + 0.002046·62.92² = 28.10 m</div></li>
+<li><b>Power:</b> <div class="ec" data-tex="P_h = \gamma\,Q\,H = 9.79 \cdot 0.01748 \cdot 28.10 = 4.81\,\text{kW}">P_h = γ·Q·H = 9.79·0.01748·28.10 = 4.81 kW</div> With <span data-tex="\eta = 72.8\,\%">η = 72.8 %</span>: <div class="ec" data-tex="P_e = \frac{P_h}{\eta} = \frac{4.81}{0.728} = 6.61\,\text{kW}">P_e = P_h/η = 4.81/0.728 = 6.61 kW</div></li>
+<li><b>Available NPSH:</b> <div class="ec" data-tex="NPSH_a = \frac{101.3 - 2.34}{9.79} - 3 - 0.433 = 6.68\,\text{m}">NPSH_a = (101.3 − 2.34)/9.79 − 3 − 0.433 = 6.68 m</div></li>
+<li><b>Cavitation:</b> at that flow rate, <span data-tex="NPSH_r = 4.37\,\text{m}">NPSH_r = 4.37 m</span>. <div class="ec" data-tex="NPSH_a - NPSH_r = 6.68 - 4.37 \approx 2.30\,\text{m}">NPSH_a − NPSH_r = 6.68 − 4.37 ≈ 2.30 m</div> There is NPSH to spare, so it does not cavitate.</li>
+<li><b>Reducing to 45 m³/h with a valve:</b> <div class="ec" data-tex="h_v = H_B - H_I = 32.94 - 24.24 = 8.70\,\text{m} \quad\Rightarrow\quad P_e = 5.67\,\text{kW}">h_v = H_B − H_I = 32.94 − 24.24 = 8.70 m; P_e = 5.67 kW</div></li>
+<li><b>Reducing to 45 m³/h with the speed:</b> the similar point on the original curve is at <span data-tex="Q_h = 51.25\,\mathrm{m^3/h}">Q_h = 51.25 m³/h</span>. <div class="ec" data-tex="n' = 1450 \cdot \frac{45}{51.25} = 1273\,\text{rpm} \quad\Rightarrow\quad P_e = 4.04\,\text{kW}">n′ = 1450·45/51.25 = 1273 rpm; P_e = 4.04 kW</div></li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../pipe-pressure-loss-calculator/">Pressure loss in pipes</a>: the head loss that gives the system curve.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Steady flow, incompressible liquid and pumps identical to each other. The curves are approximated by parabolas: to choose a real pump, use the manufacturer's curve. Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="bombas.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

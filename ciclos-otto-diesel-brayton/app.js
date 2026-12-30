@@ -117,7 +117,7 @@ function pintarTablas() {
     if (!p.interno) qs += p.q;
     ws += p.w;
     return `<tr><td>${a.n}→${b.n}</td><td style="text-align:left">${esc(p.nombre)}</td><td>${fmt(p.q, 2)}</td><td>${fmt(p.w, 2)}</td><td>${fmt(p.d, 2)}</td></tr>`;
-  }).join('') + `<tr class="tot"><td>Ciclo</td><td style="text-align:left">${sol.proc.some((p) => p.interno) ? 'Suma (sin el regenerador, que es interno)' : 'Suma'}</td><td>${fmt(qs, 2)}</td><td>${fmt(ws, 2)}</td><td>0,00</td></tr>`;
+  }).join('') + `<tr class="tot"><td>Ciclo</td><td style="text-align:left">${sol.proc.some((p) => p.interno) ? 'Suma (sin el regenerador, que es interno)' : 'Suma'}</td><td>${fmt(qs, 2)}</td><td>${fmt(ws, 2)}</td><td>${fmt(0, 2)}</td></tr>`;
   $('avisos').textContent = sol.avisos.join(' ');
   $('leg-reg').hidden = !sol.proc.some((p) => p.interno);
 }
@@ -128,7 +128,7 @@ function pintarPasos() {
   if (!sol) { $('pasos').innerHTML = ''; texSrc = ''; return; }
   const K = window.katex;
   $('pasos').innerHTML = sol.pasos.map((s) => `<h4>${esc(s.t)}</h4>` + s.b.map((b) => b.p ? `<p>${inline(b.p)}</p>` : `<div class="eq">${K ? K.renderToString(b.eq, { displayMode: true, throwOnError: false }) : esc(b.eq)}</div>`).join('')).join('');
-  texSrc = C.latex(sol, 'Ciclo ' + C.NOMBRES[state.ciclo] + ' de aire estándar');
+  texSrc = C.latex(sol, `Ciclo ${C.NOMBRES[state.ciclo]} de aire estándar`);
   $('tex-src').value = texSrc;
 }
 

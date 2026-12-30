@@ -154,7 +154,7 @@ function pintarBotones() {
     $('cual').innerHTML = C.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${i === state.curva}">${c[1]}</button>`).join('');
     $('t-fr').textContent = C[state.curva][2].replace('F_T', 'FT');
   }
-  const L = ['<span class="lr">Respuesta ' + (fz ? 'total' : 'de la masa') + '</span>'];
+  const L = ['<span class="lr">' + (fz ? 'Respuesta total' : 'Respuesta de la masa') + '</span>'];
   if (state.g === 0) {
     if (fz && !sol.reso) L.push('<span class="lb">Régimen permanente</span>');
     if (fz && state.f.exc === 'b') L.push('<span class="lt">Base y(t)</span>');

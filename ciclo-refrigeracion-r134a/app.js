@@ -46,7 +46,7 @@ function guardado() {
 const U = () => state.unit;
 const pU = (pMPa) => pMPa / FP[U()];
 const F = {
-  T: (T) => fmt(T - K, 2), p: (p) => fsig(pU(p), 5).replace(/(,\d*?)0+$/, '$1').replace(/,$/, ''), v: (v) => fsig(v, 5), u: (u) => fmt(u, 2), h: (h) => fmt(h, 2), s: (s) => fmt(s, 4), x: (x) => fmt(x, 4),
+  T: (T) => fmt(T - K, 2), p: (p) => fsig(pU(p), 5).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, ''), v: (v) => fsig(v, 5), u: (u) => fmt(u, 2), h: (h) => fmt(h, 2), s: (s) => fmt(s, 4), x: (x) => fmt(x, 4),
 };
 const UN = { T: '°C', v: 'm³/kg', u: 'kJ/kg', h: 'kJ/kg', s: 'kJ/(kg·K)', x: '' };
 const unidad = (k) => (k === 'p' ? U() : UN[k]);
@@ -120,7 +120,7 @@ function resolverTodo() {
     if (res[k]) return res[k];
     const r = state.rows[k], P = PARES[r.par];
     if (!P.base) { try { res[k] = resolver(r); } catch (e) { res[k] = { err: 'No se pudo calcular este estado.' }; } return res[k]; }
-    if (pila.includes(k)) return { err: 'Estos estados se apoyan unos en otros en círculo: define uno de ellos con sus propios datos.' };
+    if (pila.includes(k)) return { err: 'Estos estados se apoyan unos en otros en círculo: define uno de ellos con sus propios datos.', vuelta: true };
     pila.push(k);
     let x;
     try { x = conReferencia(r, k, fila); } catch (e) { x = { err: 'No se pudo calcular este estado.' }; }
@@ -134,7 +134,7 @@ function conReferencia(r, k, fila) {
   if (!state.rows[j]) return { err: 'Elige de qué estado sale el segundo dato.' };
   if (j === k) return { err: 'Un estado no puede apoyarse en sí mismo.' };
   const e = fila(j);
-  if (!e.o) return { err: /círculo/.test(e.err) ? e.err : `Depende del estado ${j + 1}, que no está resuelto.` };
+  if (!e.o) return e.vuelta ? e : { err: `Depende del estado ${j + 1}, que no está resuelto.` };
   if (r.par !== 'pis') { const x = resolver({ par: P.base, a: r.a, b: e.o[P.b] }); return x.o ? { o: x.o, ref: { j, e: e.o } } : x; }
   const n = num(r.c);
   if (!isFinite(n)) return { err: 'Falta el rendimiento isoentrópico η_s, en %.' };
@@ -609,7 +609,7 @@ function construirPasos(i) {
   B.p((!r.ref ? `Se conocen $${dato(P.a)}$ y $${dato(P.b)}$.` : r.ref.id ? `Se conocen $${dato('p')}$, el estado de entrada ${r.ref.j + 1} y el rendimiento isoentrópico, $\\eta_s = ${LX(limpio(r.ref.eta * 100))}\\,\\%$.` : `Se conoce $${dato('p')}$ y que ${P.b === 's' ? 'la entropía' : 'la entalpía'} es la misma que en el estado ${r.ref.j + 1} (${P.b === 's' ? 'proceso isoentrópico' : 'estrangulamiento'}):`) + ` Entalpía y entropía con la referencia ${state.ref === 'IIR' ? 'IIR (h = 200 kJ/kg y s = 1 kJ/(kg·K) en el líquido saturado a 0 °C)' : 'ASHRAE (h = 0 y s = 0 en el líquido saturado a −40 °C, como en las tablas de Çengel)'}.`);
   if (r.ref && !r.ref.id) B.e(`${P.b}_{${i + 1}} = ${P.b}_{${r.ref.j + 1}} = ${LV(P.b, o[P.b])}`);
   if (r.ref && r.ref.id) {
-    const { e, id, eta, sube } = r.ref, n = r.ref.j + 1, m = i + 1, lh = (x) => L('h', x), et = LX(fmt(eta, 4).replace(/0+$/, '').replace(/,$/, ''));
+    const { e, id, eta, sube } = r.ref, n = r.ref.j + 1, m = i + 1, lh = (x) => L('h', x), et = LX(fmt(eta, 4).replace(/0+$/, '').replace(/[.,]$/, ''));
     B.h(`Estado ideal ${m}s: misma entropía que el estado ${n}`);
     B.p(`Con rendimiento isoentrópico, primero se calcula la salida ideal: el estado ${m}s, a $p = ${LV('p', o.p)}$ y con la entropía de la entrada.`);
     B.e(`s_{${m}s} = s_{${n}} = ${LV('s', e.s)}`);

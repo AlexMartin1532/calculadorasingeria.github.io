@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!-- Página generada desde /ciclos-otto-diesel-brayton/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto, Diesel and Brayton cycle: efficiency step by step</title>
+<meta name="description" content="Calculate the efficiency of the Otto, Diesel, dual and Brayton cycles step by step: states, heat, work, and p-v and T-s diagrams.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/ciclos-otto-diesel-brayton/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Otto, Diesel and Brayton cycle: efficiency step by step">
+<meta property="og:description" content="Calculate the efficiency of the Otto, Diesel, dual and Brayton cycles step by step: states, heat, work, and p-v and T-s diagrams.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-aire.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Air-standard cycle calculator: p-v diagram">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/","url":"https://calculadorasingenieria.com/en/otto-diesel-brayton-cycles/","name":"Otto, Diesel and Brayton Cycle Calculator, Step by Step","description":"Calculate the efficiency of the Otto, Diesel, dual and Brayton cycles step by step: states, heat, work, and p-v and T-s diagrams.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-aire.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"Otto, Diesel, dual and Brayton cycles","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"Otto, Diesel and Brayton cycles"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#fdecef,#2a1216);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:7.2em}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-bottom:6px}
+.fig h3{font-size:14px;margin:0 0 4px;color:var(--grey);font-weight:600}
+.sv{border:1.5px solid var(--line);cursor:crosshair}
+.lect{position:absolute;top:28px;right:8px;background:var(--bg);border:1.5px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.45;min-width:150px;font-variant-numeric:tabular-nums;pointer-events:none}
+.lect b{font-size:14px}
+.leg .lr{color:var(--red)}.leg .lbl{color:var(--blue)}
+.res tr.ideal td{color:var(--grey);font-style:italic}
+.res tr.tot td{font-weight:800;border-top:1.5px solid var(--ink)}
+.err{color:var(--red);font-weight:600;border:1.5px solid var(--red);padding:8px 10px;margin:0 0 12px}
+.campo[hidden]{display:none}
+.fs{border:0;padding:0;margin:0}
+.ciclos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:14px;border:1.5px solid var(--ink)}
+.ciclos button{min-height:46px;border:0;border-right:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:700;font-size:15px;padding:0 4px}
+.ciclos button:last-child{border-right:0}
+.ciclos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Engineering calculators</a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu" class="aqui"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="../r134a-refrigeration-cycle/">R134a refrigerant</a><a href="./" aria-current="page">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../ciclos-otto-diesel-brayton/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>Otto, Diesel and Brayton cycles</h1>
+  <p class="sub">Choose a cycle, enter its data and get the states, the efficiency and the p-v and T-s diagrams.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the air-standard cycle calculator, step by step</summary>
+  <ol>
+    <li><b>Choose the cycle</b>Otto, Diesel, dual or Brayton. The data requested changes with each one.</li>
+    <li><b>Choose the air model</b>“Variable” uses the air table; “Constant” is cold air, with <span data-tex="k = 1.4">k = 1.4</span> unless you change it. Check which one your problem asks for, because the efficiency comes out different.</li>
+    <li><b>Enter the initial state</b>Pressure and temperature before compression, in the units you choose. You can use a decimal point or comma.</li>
+    <li><b>Enter the cycle data</b>For Otto, Diesel and dual, the compression ratio r and the heat input, which you can give in several ways. For Brayton, the pressure ratio, the turbine inlet temperature and the efficiencies (100% if ideal; <span data-tex="\varepsilon = 0">ε = 0</span> without a regenerator).</li>
+    <li><b>Add the size, if you need it</b>With the displacement and the rpm, or with the flow rate for Brayton, the power is calculated.</li>
+    <li><b>Read the results</b>At the top, the efficiency, the net work and the heats; then the p-v and T-s diagrams and the tables of states and processes. Tap a row of “States” to highlight it in the diagrams.</li>
+    <li><b>Follow the solution</b>It is complete at the end, with the interpolations in the air table. “Copy LaTeX” takes the equations, “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">Your data is saved in this browser: when you return you will find the last cycle you calculated. If you would rather see it already filled in, press “Try an example”. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>The cycles</h3>
+    <dl>
+      <dt>Air standard</dt><dd>The engine is studied as if the fluid were always air (ideal gas), the processes were reversible, combustion were heat added from outside and the exhaust were heat rejection that returns the air to its initial state. It gives trends and orders of magnitude, not the efficiency of a real engine.</dd>
+      <dt>Otto (gasoline engine)</dt><dd>1→2 isentropic compression, 2→3 heat addition at constant volume (the spark burns the mixture very quickly, with the piston almost still), 3→4 isentropic expansion and 4→1 heat rejection at constant volume.</dd>
+      <dt>Diesel</dt><dd>The same, but heat enters at constant pressure (2→3), while the fuel is injected and the piston is already moving down.</dd>
+      <dt>Dual (Sabathé)</dt><dd>Part of the heat enters at constant volume (2→3) and the rest at constant pressure (3→4). It is closer to a real high-speed diesel. Otto and Diesel are special cases (<span data-tex="\beta = 1">β = 1</span> and <span data-tex="\alpha = 1">α = 1</span>).</dd>
+      <dt>Brayton (gas turbine)</dt><dd>Open cycle: the compressor draws in ambient air (1→2), fuel is burned at constant pressure (combustion chamber), the turbine expands the gases and drives the compressor and the shaft, and the gases leave to the atmosphere. In the air-standard cycle the exhaust is replaced by heat rejection at constant pressure, which closes the cycle.</dd>
+      <dt>Numbering of the states</dt><dd>The states are numbered in the order in which the air goes through them. With a regenerator: 1 compressor inlet, 2 compressor outlet, 3 regenerator outlet (chamber inlet), 4 turbine inlet, 5 turbine outlet and 6 regenerator outlet. <span>Some books use a different numbering.</span></dd>
+    </dl>
+    <h3>Data</h3>
+    <dl>
+      <dt>r · compression ratio</dt><dd><span data-tex="r = V_{\text{max}}/V_{\text{min}} = v_{1}/v_{2}">r = V<sub>max</sub>/V<sub>min</sub> = v<sub>1</sub>/v<sub>2</sub></span>. Gasoline: 8 to 12; diesel: 14 to 22.</dd>
+      <dt>Heat input</dt><dd>You can give it as heat per unit mass <span data-tex="q_{\text{in}}">q<sub>in</sub></span> (kJ/kg), as the maximum temperature <span data-tex="T_{3}">T<sub>3</sub></span>, or through the ratios of the cycle: <span data-tex="p_{3}/p_{2}">p<sub>3</sub>/p<sub>2</sub></span> for Otto, <span data-tex="r_{c} = v_{3}/v_{2}">r<sub>c</sub> = v<sub>3</sub>/v<sub>2</sub></span> (cutoff ratio) for Diesel, and <span data-tex="\alpha = p_{3}/p_{2}">α = p<sub>3</sub>/p<sub>2</sub></span> and <span data-tex="\beta = v_{4}/v_{3}">β = v<sub>4</sub>/v<sub>3</sub></span> for dual. For dual you can also give the maximum pressure and temperature.</dd>
+      <dt><span data-tex="r_{p}">r<sub>p</sub></span> · pressure ratio</dt><dd><span data-tex="p_{2}/p_{1}">p<sub>2</sub>/p<sub>1</sub></span> of the Brayton compressor. Typical: 10 to 20 in industrial turbines, up to 40 or more in aviation.</dd>
+      <dt>Turbine inlet T</dt><dd>The maximum temperature of the Brayton cycle, limited by the blade materials: 1100 to 1700 K.</dd>
+      <dt><span data-tex="\eta _{c}">η<sub>c</sub></span> and <span data-tex="\eta _{t}">η<sub>t</sub></span> · isentropic efficiencies</dt><dd>Compressor: <span data-tex="\eta _{c} = \dfrac{h_{2s} - h_{1}}{h_{2} - h_{1}}">η<sub>c</sub> = (h<sub>2s</sub> − h<sub>1</sub>)/(h<sub>2</sub> − h<sub>1</sub>)</span>. Turbine: <span data-tex="\eta _{t} = \dfrac{h_{3} - h_{4}}{h_{3} - h_{4s}}">η<sub>t</sub> = (h<sub>3</sub> − h<sub>4</sub>)/(h<sub>3</sub> − h<sub>4s</sub>)</span>. With 100% the process is isentropic. The state “s” is the ideal one that reaches the same pressure with the same entropy.</dd>
+      <dt>ε · regenerator effectiveness</dt><dd>Fraction of the maximum possible heat that the hot exhaust transfers to the compressed air: <span data-tex="\varepsilon = \dfrac{h_{3} - h_{2}}{h_{5} - h_{2}}">ε = (h<sub>3</sub> − h<sub>2</sub>)/(h<sub>5</sub> − h<sub>2</sub>)</span> with the numbering above. With 0 there is no regenerator. It only works if the air leaves the turbine hotter than it leaves the compressor.</dd>
+      <dt>Displacement and engine speed</dt><dd>Optional for Otto, Diesel and dual: the total displacement <span data-tex="V_{d}">V<sub>d</sub></span> gives the mass of air per cycle and, with the rpm, the power of the theoretical cycle. In a 4-stroke engine there is one cycle every two revolutions.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Air model</h3>
+    <dl>
+      <dt>Cold-air standard (constant <span data-tex="c_{p}">c<sub>p</sub></span>)</dt><dd><span data-tex="c_{p} = 1.005">c<sub>p</sub> = 1.005</span>, <span data-tex="c_{v} = 0.718\,\text{kJ/(kg}\cdot\text{K)}">c<sub>v</sub> = 0.718 kJ/(kg·K)</span> and <span data-tex="k = 1.4">k = 1.4</span> (values at 25 °C; you can change k). The isentropic relations are <span data-tex="T\,v^{k-1} = \text{const}">T·v<sup>k−1</sup> = const</span> and <span data-tex="p\,v^k = \text{const}">p·v<sup>k</sup> = const</span>, and the efficiency comes from closed formulas such as <span data-tex="\eta _{\text{Otto}} = 1 - 1/r^{k-1}">η<sub>Otto</sub> = 1 − 1/r<sup>k−1</sup></span>.</dd>
+      <dt>Variable specific heats (table)</dt><dd><span data-tex="c_{p}">c<sub>p</sub></span> grows with temperature (1.005 at 300 K, 1.14 at 1000 K, 1.25 at 2000 K) and k drops. The properties come from the ideal-gas air table (like A-17 in Çengel): h, u, s° and the relative properties <span data-tex="P_{r}">P<sub>r</sub></span> and <span data-tex="v_{r}">v<sub>r</sub></span>. In an isentropic process <span data-tex="P_{r2}/P_{r1} = p_{2}/p_{1}">P<sub>r2</sub>/P<sub>r1</sub> = p<sub>2</sub>/p<sub>1</sub></span> and <span data-tex="v_{r2}/v_{r1} = v_{2}/v_{1}">v<sub>r2</sub>/v<sub>r1</sub> = v<sub>2</sub>/v<sub>1</sub></span>. It is more accurate and gives slightly lower efficiencies. <span>Range: 200 to 3000 K.</span></dd>
+      <dt>Interpolation</dt><dd>The solution shows the two rows of the table around the value and the linear interpolation, as in an exam (rows every 10 K up to 600 K, every 20 K up to 1300 K and every 50 K above). It then continues with the exact value. <span>Your table may have other rows; the difference is small.</span></dd>
+      <dt>Accuracy</dt><dd><span data-tex="c_{p}">c<sub>p</sub></span>(T) of the mixture <span data-tex="\text{N}_2">N<sub>2</sub></span>, <span data-tex="\text{O}_2">O<sub>2</sub></span> and Ar with the NASA polynomials, <span data-tex="R = 0.2870\,\text{kJ/(kg}\cdot\text{K)}">R = 0.2870 kJ/(kg·K)</span>. It matches table A-17 to within 0.1%.</dd>
+    </dl>
+    <h3>Results</h3>
+    <dl>
+      <dt>States</dt><dd>p, T, <span data-tex="v = RT/p">v = RT/p</span>, u, h and the entropy s, referred to 25 °C and 1 atm: <span data-tex="s = s°(T) - s°(298\,\text{K}) - R \ln\dfrac{p}{101.325}">s = s°(T) − s°(298 K) − R·ln(p/101.325)</span>. Only its differences matter.</dd>
+      <dt>Heat and work</dt><dd>Otto, Diesel and dual are closed systems: <span data-tex="q - w = \Delta u">q − w = Δu</span>. Brayton is a steady flow: <span data-tex="q - w = \Delta h">q − w = Δh</span>. <span data-tex="q &gt; 0">q &gt; 0</span> is heat in and <span data-tex="w &gt; 0">w &gt; 0</span> is work out.</dd>
+      <dt>Thermal efficiency η</dt><dd><span data-tex="\eta = w_{\text{net}}/q_{\text{in}} = 1 - q_{\text{out}}/q_{\text{in}}">η = w<sub>net</sub>/q<sub>in</sub> = 1 − q<sub>out</sub>/q<sub>in</sub></span>. It is compared with Carnot between the maximum and minimum T: <span data-tex="\eta _{\text{Carnot}} = 1 - T_{\text{min}}/T_{\text{max}}">η<sub>Carnot</sub> = 1 − T<sub>min</sub>/T<sub>max</sub></span>.</dd>
+      <dt>MEP · mean effective pressure</dt><dd><span data-tex="\text{MEP} = w_{\text{net}}/(v_{1} - v_{2})">MEP = w<sub>net</sub>/(v<sub>1</sub> − v<sub>2</sub>)</span>: the constant pressure that would give the same work in one stroke. It allows engines of different sizes to be compared.</dd>
+      <dt>Back work ratio <span data-tex="r_{bw}">r<sub>bw</sub></span></dt><dd><span data-tex="w_{\text{compressor}}/w_{\text{turbine}}">w<sub>compressor</sub>/w<sub>turbine</sub></span>. In the Brayton cycle the compressor uses up a large part of the turbine work, which is why the compressor and turbine efficiencies matter so much.</dd>
+      <dt>Diagrams</dt><dd>On the p-v diagram the area enclosed by the cycle is the net work; on the T-s diagram, for reversible processes, it is also the net heat (= <span data-tex="w_{\text{net}}">w<sub>net</sub></span>). Constant volume processes are steeper on the T-s diagram than constant pressure ones. Red: heat in; blue: heat out; black: compression and expansion. The real compressor and turbine processes are dashed (only their ends are known). Hover over or tap a diagram to read any point.</dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#kpis">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="Cycle data">
+    <h2>Cycle</h2>
+    <div class="ciclos" role="group" aria-label="Type of cycle">
+      <button type="button" data-ciclo="otto">Otto</button><button type="button" data-ciclo="diesel">Diesel</button><button type="button" data-ciclo="mixto">Dual</button><button type="button" data-ciclo="brayton">Brayton</button>
+    </div>
+    <div class="row">
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option>
+        <option value="otto">Otto with variable cp (r = 8)</option>
+        <option value="ottofrio">Otto with cold air (r = 8)</option>
+        <option value="diesel">Diesel with cold air (r = 18, rc = 2)</option>
+        <option value="dieselvar">Diesel with variable cp and Tmax</option>
+        <option value="mixto">Dual with pmax and Tmax</option>
+        <option value="brayton">Ideal Brayton (rp = 8)</option>
+        <option value="braytonreal">Brayton with real compressor and turbine</option>
+        <option value="regen">Brayton with regenerator</option>
+      </select></div>
+    </div>
+
+    <h2>Model and units</h2>
+    <div class="row">
+      <div><label for="modelo">Specific heats</label><select id="modelo"><option value="var">Variable (air table)</option><option value="const">Constant (cold air)</option></select></div>
+      <div class="campo" id="c-k"><label for="k">k = cp/cv</label><input id="k" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label for="up">Pressure</label><select id="up"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option></select></div>
+      <div><label for="tu">Temperature</label><select id="tu"><option value="K">K</option><option value="C">°C</option></select></div>
+    </div>
+
+    <h2>Data</h2>
+    <div class="row">
+      <div><label for="p1" id="l-p1">p₁</label><input id="p1" type="text" inputmode="decimal"></div>
+      <div><label for="T1" id="l-T1">T₁</label><input id="T1" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row campo" id="c-r">
+      <div><label for="r">Compression ratio r</label><input id="r" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row campo" id="c-otto">
+      <div><label for="motto">Heat input given by</label><select id="motto"><option value="q">Heat q (kJ/kg)</option><option value="T3">Maximum temperature T₃</option><option value="rp">Ratio p₃/p₂</option></select></div>
+      <div><label for="votto" id="l-votto">Value</label><input id="votto" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row campo" id="c-diesel">
+      <div><label for="mdie">Heat input given by</label><select id="mdie"><option value="rc">Cutoff ratio rc</option><option value="q">Heat q (kJ/kg)</option><option value="T3">Maximum temperature T₃</option></select></div>
+      <div><label for="vdie" id="l-vdie">Value</label><input id="vdie" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="campo" id="c-mixto">
+      <div class="row"><div><label for="mmix">Heat input given by</label><select id="mmix"><option value="ab">α = p₃/p₂ and β = v₄/v₃</option><option value="pT">Maximum pressure and temperature</option></select></div></div>
+      <div class="row"><div><label for="a1" id="l-a1">α</label><input id="a1" type="text" inputmode="decimal"></div><div><label for="a2" id="l-a2">β</label><input id="a2" type="text" inputmode="decimal"></div></div>
+    </div>
+    <div class="campo" id="c-brayton">
+      <div class="row"><div><label for="rp">Pressure ratio rp</label><input id="rp" type="text" inputmode="decimal"></div><div><label for="T3b" id="l-T3b">Turbine inlet T</label><input id="T3b" type="text" inputmode="decimal"></div></div>
+      <div class="row"><div><label for="etac">Compressor η (%)</label><input id="etac" type="text" inputmode="decimal"></div><div><label for="etat">Turbine η (%)</label><input id="etat" type="text" inputmode="decimal"></div><div><label for="eps">Regenerator ε (%)</label><input id="eps" type="text" inputmode="decimal"></div></div>
+      <div class="row"><div><label for="mdot">Flow rate ṁ (kg/s, optional)</label><input id="mdot" type="text" inputmode="decimal" placeholder="For example 20"></div></div>
+    </div>
+    <div class="campo" id="c-motor">
+      <p class="hint">Optional, for the mass of air and the power:</p>
+      <div class="row"><div><label for="Vd">Displacement (cm³)</label><input id="Vd" type="text" inputmode="decimal" placeholder="1600"></div><div><label for="rpm">Engine speed (rpm)</label><input id="rpm" type="text" inputmode="decimal" placeholder="3000"></div><div><label for="tiempos">Strokes</label><select id="tiempos"><option value="4">4</option><option value="2">2</option></select></div></div>
+    </div>
+
+    <h2>Diagrams</h2>
+    <div class="chk">
+      <label><input type="checkbox" id="o-aux"> Lines of constant p, v and T through the states</label>
+      <label><input type="checkbox" id="o-area"> Shade the net work</label>
+      <label><input type="checkbox" id="o-log"> p-v with logarithmic axes</label>
+    </div>
+  </section>
+
+  <section aria-label="Diagrams and results" id="res">
+    <div class="acciones antes" id="acciones"></div>
+    <div id="error" class="err antes" hidden role="alert"></div>
+    <div class="kpis antes" id="kpis"></div>
+    <div class="leg"><span class="lr">Heat in</span><span class="lbl">Heat out</span><span class="ld">Compression and expansion</span><span class="lo" id="leg-reg" hidden>Regenerator (internal)</span><span class="lx">Auxiliary lines</span></div>
+    <div class="figs">
+      <div class="fig"><h3>p-v diagram</h3><svg id="sv-pv" class="sv" role="img" aria-label="Pressure-volume diagram of the cycle"></svg><div class="lect" id="lect-pv" hidden aria-live="polite"></div></div>
+      <div class="fig"><h3>T-s diagram</h3><svg id="sv-ts" class="sv" role="img" aria-label="Temperature-entropy diagram of the cycle"></svg><div class="lect" id="lect-ts" hidden aria-live="polite"></div></div>
+    </div>
+    <p class="hint" id="avisos"></p>
+    <h2>States</h2>
+    <div class="scroll"><table class="res" id="test"></table></div>
+    <h2>Processes</h2>
+    <div class="scroll"><table class="res" id="tproc"></table></div>
+    <details id="det" open>
+      <summary>Step-by-step solution</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to calculate the efficiency of the Otto, Diesel and Brayton cycles</h2>
+<p>In air-standard cycles the fluid is air as an ideal gas, the processes are internally reversible and combustion is replaced by heat addition. There are two models: with <b>variable specific heats</b> (<span data-tex="u">u</span>, <span data-tex="h">h</span>, <span data-tex="p_r">p<sub>r</sub></span> and <span data-tex="v_r">v<sub>r</sub></span> are read from the air table) or with <b>cold air</b> (constant <span data-tex="c_p">c<sub>p</sub></span> and <span data-tex="c_v">c<sub>v</sub></span>, <span data-tex="k = 1.4">k = 1.4</span>).</p>
+<h3>1. Isentropic processes</h3>
+<div class="ec" data-tex="\text{cold air: } \frac{T_2}{T_1} = \left(\frac{v_1}{v_2}\right)^{k-1} = \left(\frac{p_2}{p_1}\right)^{(k-1)/k} \qquad c_p\text{ variable: } \frac{v_{r2}}{v_{r1}} = \frac{v_2}{v_1},\ \ \frac{p_{r2}}{p_{r1}} = \frac{p_2}{p_1}">cold air: T2/T1 = (v1/v2)^(k−1) = (p2/p1)^((k−1)/k);  variable cp: vr2/vr1 = v2/v1, pr2/pr1 = p2/p1</div>
+<h3>2. Efficiencies with cold air</h3>
+<div class="ec" data-tex="\eta_{\text{Otto}} = 1 - \frac{1}{r^{k-1}} \qquad \eta_{\text{Diesel}} = 1 - \frac{1}{r^{k-1}}\,\frac{r_c^{\,k} - 1}{k\,(r_c - 1)} \qquad \eta_{\text{Brayton}} = 1 - \frac{1}{r_p^{(k-1)/k}}">ηOtto = 1 − 1/r^(k−1);  ηDiesel = 1 − (1/r^(k−1))·(rc^k − 1)/(k(rc − 1));  ηBrayton = 1 − 1/rp^((k−1)/k)</div>
+<h3>3. Balances and mean effective pressure</h3>
+<p>Otto and Diesel are closed systems (<span data-tex="q - w = \Delta u">q − w = Δu</span>); Brayton is an open system (<span data-tex="q - w = \Delta h">q − w = Δh</span>). The mean effective pressure is the net work divided by the swept volume:</p>
+<div class="ec" data-tex="\eta = \frac{w_{\text{net}}}{q_{\text{in}}} = 1 - \frac{q_{\text{out}}}{q_{\text{in}}} \qquad \text{MEP} = \frac{w_{\text{net}}}{v_1 - v_2}">η = wnet/qin = 1 − qout/qin;  MEP = wnet/(v1 − v2)</div>
+
+<h3>Worked example: Otto cycle with r = 8</h3>
+<p>Ideal Otto cycle with a compression ratio of 8. At the start of compression the air is at 100 kPa and 17 °C, and 800 kJ/kg are added at constant volume. Variable specific heats. It is the example of the “Try an example” button.</p>
+<ol>
+<li><b>State 1</b>, with <span data-tex="T_1 = 290.15\,\text{K}">T<sub>1</sub> = 290.15 K</span>: <div class="ec" data-tex="v_1 = \frac{R\,T_1}{p_1} = \frac{0.287 \cdot 290.15}{100} = 0.8327\,\text{m}^3\text{/kg}">v<sub>1</sub> = (R T<sub>1</sub>)/p<sub>1</sub> = (0.287 ·290.15)/100 = 0.8327 m<sup>3</sup>/kg</div> From the table, <span data-tex="u_1 = 207.04\,\text{kJ/kg}">u<sub>1</sub> = 207.04 kJ/kg</span> and <span data-tex="v_{r1} = 675.13">v<sub>r1</sub> = 675.13</span>.</li>
+<li><b>Compression 1→2:</b> <div class="ec" data-tex="v_{r2} = \frac{v_{r1}}{r} = \frac{675.13}{8} = 84.39">v<sub>r2</sub> = v<sub>r1</sub>/r = 675.13/8 = 84.39</div> In the table, <span data-tex="T_2 = 652.1\,\text{K}">T<sub>2</sub> = 652.1 K</span> and <span data-tex="u_2 = 475.18\,\text{kJ/kg}">u<sub>2</sub> = 475.18 kJ/kg</span>. The pressure is: <div class="ec" data-tex="p_2 = p_1\,r\,\frac{T_2}{T_1} = 100 \cdot 8 \cdot \frac{652.1}{290.15} \approx 1797.9\,\text{kPa}">p<sub>2</sub> = p<sub>1</sub> r T<sub>2</sub>/T<sub>1</sub> = 100 ·8 ·652.1/290.15 ≈ 1797.9 kPa</div></li>
+<li><b>Heat addition 2→3:</b> <div class="ec" data-tex="u_3 = u_2 + q_{\text{in}} = 475.18 + 800 = 1275.18\,\text{kJ/kg}">u<sub>3</sub> = u<sub>2</sub> + q<sub>in</sub> = 475.18 + 800 = 1275.18 kJ/kg</div> In the table, <span data-tex="T_3 = 1575.6\,\text{K}">T<sub>3</sub> = 1575.6 K</span>, and the pressure is <span data-tex="p_3 = 4344.3\,\text{kPa}">p<sub>3</sub> = 4344.3 kPa</span>.</li>
+<li><b>Expansion 3→4:</b> <div class="ec" data-tex="v_{r4} = r\,v_{r3} = 8 \cdot 6.0996 = 48.80">v<sub>r4</sub> = r v<sub>r3</sub> = 8 ·6.0996 = 48.80</div> In the table, <span data-tex="T_4 = 795.5\,\text{K}">T<sub>4</sub> = 795.5 K</span> and <span data-tex="u_4 = 588.69\,\text{kJ/kg}">u<sub>4</sub> = 588.69 kJ/kg</span>.</li>
+<li><b>Heat rejected and net work:</b> <div class="ec" data-tex="q_{\text{out}} = u_4 - u_1 = 588.69 - 207.04 = 381.65\,\text{kJ/kg}">q<sub>out</sub> = u<sub>4</sub> − u<sub>1</sub> = 588.69 − 207.04 = 381.65 kJ/kg</div> <div class="ec" data-tex="w_{\text{net}} = 800 - 381.65 = 418.35\,\text{kJ/kg}">w<sub>net</sub> = 800 − 381.65 = 418.35 kJ/kg</div></li>
+<li><b>Efficiency:</b> <div class="ec" data-tex="\eta = \frac{w_{\text{net}}}{q_{\text{in}}} = \frac{418.35}{800} = 0.523 = 52.3\,\%">η = w<sub>net</sub>/q<sub>in</sub> = 418.35/800 = 0.523 = 52.3 %</div> It is less than the 56.5% given by the cold-air formula. The mean effective pressure is: <div class="ec" data-tex="\text{MEP} = \frac{w_{\text{net}}}{v_1 - v_2} = \frac{418.35}{0.8327 - 0.1041} = 574\,\text{kPa}">MEP = w<sub>net</sub>/(v<sub>1</sub> − v<sub>2</sub>) = 418.35/(0.8327 − 0.1041) = 574 kPa</div></li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../rankine-cycle-calculator/">Rankine cycle</a>: the steam power cycle.</li>
+<li><a href="../r134a-refrigeration-cycle/">R134a refrigeration cycle</a>: the reverse cycle, for cooling.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">Air as an ideal gas, R = 0.2870 kJ/(kg·K). With variable specific heats, properties equivalent to table A-17 (200 to 3000 K). Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="aire.js"></script>
+<script src="ciclos.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

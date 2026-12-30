@@ -29,9 +29,10 @@
     const [m, e] = partes(x, n);
     return m.replace('.', '{,}') + (e ? `\\cdot 10^{${e}}` : '');
   }
+  const bp = (s) => (/\\cdot/.test(s) && s[0] !== '(' ? `(${s})` : s); // base de una potencia: 2·10⁻⁴ va entre paréntesis
   const Lp = (x) => (x < 0 && L(x) !== '0' ? `(${L(x)})` : L(x)); // con paréntesis si es negativo
   const mas = (x) => (x < 0 ? '- ' : '+ ') + L(Math.abs(x)); // segundo sumando, con su signo
-  const ang = (a) => X`${L(a)}\ \mathrm{rad} = ${L(a / RAD)}^\circ`;
+  const ang = (a) => X`${L(a)}\ \mathrm{rad} = ${bp(L(a / RAD))}^\circ`;
 
   const LU = { mm: 1e-3, cm: 1e-2, m: 1 };
   const KU = { 'N/m': 1, 'kN/m': 1e3, 'N/mm': 1e3 };
@@ -106,7 +107,7 @@
       } else {
         const n = c.kt === 'vol' ? 3 : 48;
         S.p(c.kt === 'vol' ? 'Masa en el extremo de una viga en voladizo. La flecha en el extremo es $\\delta = \\dfrac{F L^3}{3EI}$ y la rigidez es $k = F/\\delta$ (se desprecia la masa de la viga):' : 'Masa en el centro de una viga biapoyada. La flecha en el centro es $\\delta = \\dfrac{F L^3}{48EI}$ y la rigidez es $k = F/\\delta$ (se desprecia la masa de la viga):');
-        S.eq(X`k = \frac{${n}\,E\,I}{L^3} = \frac{${n} \cdot ${L(c.E)}\cdot 10^{9} \cdot ${L(c.I)}\cdot 10^{-8}}{${L(c.L)}^3} = ${L(k)}\,\mathrm{N/m}`);
+        S.eq(X`k = \frac{${n}\,E\,I}{L^3} = \frac{${n} \cdot ${L(c.E)}\cdot 10^{9} \cdot ${L(c.I)}\cdot 10^{-8}}{${bp(L(c.L))}^3} = ${L(k)}\,\mathrm{N/m}`);
       }
     };
     return { k, escribir };
@@ -176,7 +177,7 @@
       if (c.ct === 'd') {
         S.p(`De la medida, la amplitud baja de $${L(c.x1)}$ a $${L(c.xn)}\\,${u}$ en $n = ${c.n}$ ciclos. El decremento logarítmico es:`);
         S.eq(X`\delta = \frac{1}{n}\ln\frac{x_1}{x_{n+1}} = \frac{1}{${c.n}}\ln\frac{${L(c.x1)}}{${L(c.xn)}} = ${L(A.d)}`);
-        S.eq(X`\zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}} = \frac{${L(A.d)}}{\sqrt{4\pi^2 + ${L(A.d)}^2}} = ${L(z)}`);
+        S.eq(X`\zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}} = \frac{${L(A.d)}}{\sqrt{4\pi^2 + ${bp(L(A.d))}^2}} = ${L(z)}`);
       }
       S.eq(X`c_c = 2\sqrt{k\,m} = 2\,m\,\omega_n = 2 \cdot ${L(m)} \cdot ${L(wn)} = ${L(A.cc)}\,\mathrm{N\,s/m}`);
       S.eq(c.ct === 'c' ? X`\zeta = \frac{c}{c_c} = \frac{${L(cv)}}{${L(A.cc)}} = ${L(z)}` : X`c = \zeta\,c_c = ${L(z)} \cdot ${L(A.cc)} = ${L(cv)}\,\mathrm{N\,s/m}`);
@@ -188,7 +189,7 @@
       }[reg]);
       if (reg === 'sub') {
         s.wd = wn * Math.sqrt(1 - z * z); s.Td = 2 * PI / s.wd; s.dl = 2 * PI * z / Math.sqrt(1 - z * z);
-        S.eq(X`\omega_d = \omega_n\sqrt{1 - \zeta^2} = ${L(wn)}\sqrt{1 - ${L(z)}^2} = ${L(s.wd)}\,\mathrm{rad/s}, \qquad T_d = \frac{2\pi}{\omega_d} = ${L(s.Td)}\,\mathrm{s}`);
+        S.eq(X`\omega_d = \omega_n\sqrt{1 - \zeta^2} = ${L(wn)}\sqrt{1 - ${bp(L(z))}^2} = ${L(s.wd)}\,\mathrm{rad/s}, \qquad T_d = \frac{2\pi}{\omega_d} = ${L(s.Td)}\,\mathrm{s}`);
       }
     }
 
@@ -250,7 +251,7 @@
         const sub = H.tipo === 'sub', n = sub ? X`\frac{${nb} + \zeta\omega_n\,${na}}{\omega_d}` : X`\frac{${nb}}{\omega_n}`;
         S.eq(X`S = ${n} = ` + (sub ? X`\frac{${Q(b)} + ${L(H.sg)} \cdot ${Qp(a)}}{${L(H.wd)}}` : X`\frac{${Q(b)}}{${L(wn)}}`) + X` = ${Q(H.S)}\,${u}`);
         const am = forz ? 'A' : 'X', fi = forz ? '\\theta' : '\\varphi';
-        S.eq(X`${am} = \sqrt{${na}^2 + S^2} = \sqrt{${Qp(a)}^2 + ${Qp(H.S)}^2} = ${Q(H.A)}\,${u}`);
+        S.eq(X`${am} = \sqrt{${na}^2 + S^2} = \sqrt{${bp(Qp(a))}^2 + ${bp(Qp(H.S))}^2} = ${Q(H.A)}\,${u}`);
         S.p('La función $\\operatorname{atan2}(p,\\ q)$ es el arcotangente de $p/q$ en el cuadrante que toca según los signos de $p$ y $q$:');
         S.eq(X`${fi} = \operatorname{atan2}(S,\ ${na}) = \operatorname{atan2}(${Q(H.S)},\ ${Q(a)}) = ${ang(H.ph)}`);
         if (a < 0) S.p(`Como $${na} < 0$, el ángulo está en el segundo o en el tercer cuadrante: la función arctan de la calculadora daría un ángulo equivocado en $180^\\circ$.`);
@@ -308,7 +309,7 @@
       if (c.exc === 'd') {
         S.P('Fuerza del desequilibrio');
         S.p('La masa $m_0$ gira a una distancia $e$ del eje. Su fuerza centrífuga, proyectada en la dirección de $x$, es una fuerza armónica de amplitud:');
-        S.eq(X`F_0 = m_0\,e\,\omega^2 = ${L(c.m0)} \cdot ${L(c.e * 1e-3)} \cdot ${L(w)}^2 = ${L(Feq)}\,\mathrm{N}`);
+        S.eq(X`F_0 = m_0\,e\,\omega^2 = ${L(c.m0)} \cdot ${L(c.e * 1e-3)} \cdot ${bp(L(w))}^2 = ${L(Feq)}\,\mathrm{N}`);
       }
       if (reso) {
         const G = Feq / (2 * m * wn); s.G = G; s.X = Infinity; s.TR = Infinity; s.FT = Infinity;
@@ -323,7 +324,7 @@
         const f1 = Math.atan2(d2, 1 - r * r), fi = b ? desfase(r, z, true) : f1, Xs = Feq / k / D;
         s.X = Xs; s.fi = fi; s.TR = t1;
         S.P('Régimen permanente: amplitud y desfase');
-        const den = X`\sqrt{(1 - r^2)^2 + (2\zeta r)^2}`, denN = X`\sqrt{(1 - ${L(r)}^2)^2 + (2 \cdot ${L(z)} \cdot ${L(r)})^2}`;
+        const den = X`\sqrt{(1 - r^2)^2 + (2\zeta r)^2}`, denN = X`\sqrt{(1 - ${bp(L(r))}^2)^2 + (2 \cdot ${L(z)} \cdot ${L(r)})^2}`;
         if (c.exc === 'f') {
           s.dst = Feq / k; s.M = 1 / D;
           S.p('Cuando se apaga la parte transitoria, la masa vibra con la frecuencia de la fuerza. Primero, la deformación que daría $F_0$ aplicada despacio:');
@@ -334,18 +335,18 @@
         } else if (c.exc === 'd') {
           s.dst = c.m0 * c.e * 1e-3 / m; s.M = r * r / D;
           S.p('Cuando se apaga la parte transitoria, la masa vibra con la frecuencia de giro:');
-          S.eq(X`\frac{m\,X}{m_0\,e} = \frac{r^2}{${den}} = \frac{${L(r)}^2}{${denN}} = ${L(s.M)}`);
+          S.eq(X`\frac{m\,X}{m_0\,e} = \frac{r^2}{${den}} = \frac{${bp(L(r))}^2}{${denN}} = ${L(s.M)}`);
           S.eq(X`X = \frac{m_0\,e}{m} \cdot ${L(s.M)} = \frac{${L(c.m0)} \cdot ${L(c.e * 1e-3 / lu)}}{${L(m)}} \cdot ${L(s.M)} = ${Q(Xs)}\,${u}`);
           S.p(`A velocidades muy altas, $X$ tiende a $m_0 e/m = ${Q(s.dst)}\\,${u}$.`);
         } else {
           s.M = t1; s.Z = s.Y * r * r / D;
           S.p('Cuando se apaga la parte transitoria, la masa vibra con la frecuencia de la base. El cociente entre las dos amplitudes es la transmisibilidad de desplazamiento:');
-          S.eq(X`\frac{X}{Y} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}} = \sqrt{\frac{1 + ${L(d2)}^2}{(1 - ${L(r)}^2)^2 + ${L(d2)}^2}} = ${L(t1)}`);
+          S.eq(X`\frac{X}{Y} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}} = \sqrt{\frac{1 + ${bp(L(d2))}^2}{(1 - ${bp(L(r))}^2)^2 + ${bp(L(d2))}^2}} = ${L(t1)}`);
           S.eq(X`X = ${L(t1)} \cdot ${Q(s.Y)} = ${Q(Xs)}\,${u}`);
         }
         S.eq(b ? X`\varphi = \operatorname{atan2}\left(2\zeta r^3,\ 1 - r^2 + (2\zeta r)^2\right) = \operatorname{atan2}(${L(2 * z * r ** 3)},\ ${L(1 - r * r + d2 * d2)}) = ${ang(fi)}`
           : X`\varphi = \operatorname{atan2}(2\zeta r,\ 1 - r^2) = \operatorname{atan2}(${L(d2)},\ ${L(1 - r * r)}) = ${ang(fi)}`);
-        S.p(`La masa va retrasada $${L(fi / RAD)}^\\circ$ respecto a ${b ? 'la base' : 'la fuerza'}.` + (!b && r > 1 ? ' Como $1 - r^2 < 0$, el desfase pasa de $90^\\circ$; la función arctan de la calculadora daría un ángulo negativo y hay que sumarle $180^\\circ$.' : ''));
+        S.p(`La masa va retrasada $${bp(L(fi / RAD))}^\\circ$ respecto a ${b ? 'la base' : 'la fuerza'}.` + (!b && r > 1 ? ' Como $1 - r^2 < 0$, el desfase pasa de $90^\\circ$; la función arctan de la calculadora daría un ángulo negativo y hay que sumarle $180^\\circ$.' : ''));
         S.eq(X`x_p(t) = ${Q(Xs)}\,${cs}(${L(w)}\,t ${mas(-fi)})\ \ ${u}`);
         xp = cos ? (t) => [Xs * Math.cos(w * t - fi), -Xs * w * Math.sin(w * t - fi)] : (t) => [Xs * Math.sin(w * t - fi), Xs * w * Math.cos(w * t - fi)];
 
@@ -355,12 +356,12 @@
           S.p('El muelle se deforma $z = x - y$. Es lo que hay que comparar con el recorrido de la suspensión:');
           S.eq(X`\frac{Z}{Y} = \frac{r^2}{${den}} = ${L(r * r / D)} \quad\Rightarrow\quad Z = ${Q(s.Z)}\,${u}`);
           S.p('La fuerza que recibe la masa es la que le da su aceleración:');
-          S.eq(X`F_T = m\,\omega^2 X = ${L(m)} \cdot ${L(w)}^2 \cdot ${L(Xs)} = ${L(s.FT)}\,\mathrm{N}`);
+          S.eq(X`F_T = m\,\omega^2 X = ${L(m)} \cdot ${bp(L(w))}^2 \cdot ${L(Xs)} = ${L(s.FT)}\,\mathrm{N}`);
         } else {
           s.FT = t1 * Feq;
           S.P('Fuerza transmitida al suelo');
           S.p('Al suelo llegan la fuerza del muelle y la del amortiguador, desfasadas $90^\\circ$. La transmisibilidad es el cociente entre la fuerza transmitida y la aplicada:');
-          S.eq(X`T_R = \frac{F_T}{F_0} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}} = \sqrt{\frac{1 + ${L(d2)}^2}{(1 - ${L(r)}^2)^2 + ${L(d2)}^2}} = ${L(t1)}`);
+          S.eq(X`T_R = \frac{F_T}{F_0} = \sqrt{\frac{1 + (2\zeta r)^2}{(1 - r^2)^2 + (2\zeta r)^2}} = \sqrt{\frac{1 + ${bp(L(d2))}^2}{(1 - ${bp(L(r))}^2)^2 + ${bp(L(d2))}^2}} = ${L(t1)}`);
           S.eq(X`F_T = T_R\,F_0 = ${L(t1)} \cdot ${L(Feq)} = ${L(s.FT)}\,\mathrm{N}`);
         }
         S.p(r > Math.SQRT2 ? 'Como $r > \\sqrt{2}$, el montaje aísla: $T_R < 1$. En esta zona, más amortiguamiento transmite más.' : 'Como $r < \\sqrt{2}$, el montaje no aísla: $T_R \\ge 1$. Para aislar hay que bajar la rigidez o subir la masa hasta que $r > \\sqrt{2}$.');
@@ -404,7 +405,7 @@
         S.p('Se mantiene $\\zeta$ y se busca $r$. Al elevar $T_R$ al cuadrado queda una ecuación de segundo grado en $r^2$:');
         S.eq(X`T_R^2\,r^4 - \left[2T_R^2 + 4\zeta^2(1 - T_R^2)\right] r^2 - (1 - T_R^2) = 0`);
         S.eq(X`r^2 = ${L(U)} \quad\Rightarrow\quad r = ${L(s.ais.r)}`);
-        S.eq(X`k = \frac{m\,\omega^2}{r^2} = \frac{${L(m)} \cdot ${L(w)}^2}{${L(U)}} = ${L(s.ais.k)}\,\mathrm{N/m}`);
+        S.eq(X`k = \frac{m\,\omega^2}{r^2} = \frac{${L(m)} \cdot ${bp(L(w))}^2}{${L(U)}} = ${L(s.ais.k)}\,\mathrm{N/m}`);
         S.p(`Los apoyos deben tener en total esa rigidez o menos. Con ella, la deflexión estática bajo el peso es $m g/k = ${Q(s.ais.dst)}\\,${u}$ y $c = 2\\zeta\\sqrt{k m} = ${L(2 * z * Math.sqrt(s.ais.k * m))}\\,\\mathrm{N\\,s/m}$.`);
       }
     }

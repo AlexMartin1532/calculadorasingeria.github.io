@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- Página generada desde /ciclo-refrigeracion-r134a/index.html con herramientas/idiomas: no editar a mano -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculate the COP of an R134a refrigeration cycle</title>
+<meta name="description" content="Calculate the COP of an R134a refrigeration or heat pump cycle step by step: tables, p-h diagram and compressor work.">
+<link rel="canonical" href="https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/">
+<link rel="alternate" hreflang="es" href="https://calculadorasingenieria.com/ciclo-refrigeracion-r134a/">
+<link rel="alternate" hreflang="en" href="https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/">
+<link rel="alternate" hreflang="x-default" href="https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculate the COP of an R134a refrigeration cycle">
+<meta property="og:description" content="Calculate the COP of an R134a refrigeration or heat pump cycle step by step: tables, p-h diagram and compressor work.">
+<meta property="og:url" content="https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calculadorasingenieria.com/comun/vistas/en/og-r134a.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="R134a calculator: cycle on the p-h diagram">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/","url":"https://calculadorasingenieria.com/en/r134a-refrigeration-cycle/","name":"R134a Refrigeration Cycle Calculator: COP Step by Step","description":"Calculate the COP of an R134a refrigeration or heat pump cycle step by step: tables, p-h diagram and compressor work.","image":"https://calculadorasingenieria.com/comun/vistas/en/og-r134a.jpg","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Calculator","about":"R134a refrigeration cycle","isPartOf":{"@type":"WebSite","@id":"https://calculadorasingenieria.com/en/#web","url":"https://calculadorasingenieria.com/en/","name":"Step-by-step engineering calculators"},"author":{"@type":"Person","@id":"https://calculadorasingenieria.com/#autor","name":"Alejandro Martín","url":"https://calculadorasingenieria.com/en/#sobre"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering calculators","item":"https://calculadorasingenieria.com/en/"},{"@type":"ListItem","position":2,"name":"R134a refrigeration"}]}]}</script>
+<link rel="icon" href="../../comun/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../comun/sitio.css">
+<script src="../comun/tema.js"></script>
+<link href="../../comun/fuentes/archivo.css" rel="stylesheet">
+<link rel="stylesheet" href="../../comun/katex/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6f6f6f,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b;--soft:light-dark(#f5f5f5,#181818);--dome:light-dark(#eef4ff,#121a2a);--blue:light-dark(#1d4ed8,#7aa2ff);--ora:light-dark(#b35600,#f0a040);--teal:light-dark(#0e7490,#4fc3d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{border-top:10px solid var(--ink);padding:22px 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--grey);margin:8px 0 0;max-width:75ch}
+.sub a{color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding:20px 0 40px}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-stretch:112%;font-weight:800;margin:0 0 10px;border-top:3px solid var(--ink);padding-top:8px}
+label{display:block;font-size:14px;color:var(--grey);margin-bottom:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:12px}
+.btn{min-height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.btns .btn{flex:1 1 120px}
+.hint{font-size:14px;color:var(--grey);margin:0 0 10px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--grey);font-weight:600;text-align:left;padding:4px 3px;border-bottom:1.5px solid var(--ink)}
+td{padding:3px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ed td:first-child{font-weight:800;width:2em;text-align:center;color:var(--red);vertical-align:middle}
+.ed label{margin:0;font-size:12px}
+.ed input,.ed select{min-height:40px;padding:6px}
+.ed .par{width:8.2em}.ed td{vertical-align:top}
+.del{border:0;background:none;cursor:pointer;min-height:40px;min-width:36px;font-size:20px;color:var(--grey)}
+.del:hover{color:var(--red)}
+.rerr td{border-bottom:0;color:var(--red);font-size:13px;padding-top:0}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
+.chk label{display:flex;gap:8px;align-items:center;margin:0;font-size:15px;color:var(--ink);cursor:pointer;min-height:36px}
+.chk input{width:20px;min-height:20px;accent-color:var(--red)}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-bottom:6px}
+.leg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.leg .lb{color:var(--blue)}.leg .lo{color:var(--ora)}.leg .lt{color:var(--teal)}.leg .lx{color:var(--grey)}.leg .ld{color:var(--ink)}
+.fig{position:relative}
+svg{display:block;width:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+svg text{font:12px Archivo,sans-serif;fill:var(--ink)}
+#sv{border:1.5px solid var(--line);cursor:crosshair}
+#lect{position:absolute;top:10px;right:10px;background:var(--bg);border:1.5px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:170px;font-variant-numeric:tabular-nums;pointer-events:none}
+#lect.fijo{pointer-events:auto}
+#lect b{font-size:14px}
+#lect .btn{min-height:36px;font-size:14px;margin-top:6px;width:100%}
+#lect .x{position:absolute;top:0;right:0;border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--grey);font-size:18px}
+.res td,.res th{text-align:right;padding:6px 6px;white-space:nowrap}.res td:first-child,.res th:first-child{text-align:center}
+.res td:first-child{font-weight:800;color:var(--red)}
+.bal select{min-height:38px;padding:4px 6px;width:auto;font-size:15px}.bal td{vertical-align:middle}.bal th:nth-child(3){text-align:left}.bal td:nth-child(3){text-align:left;color:var(--grey);font-size:14px}
+.kpi.ac b{color:var(--red)}
+.res td:nth-child(2),.res th:nth-child(2){text-align:left}
+.res tr{cursor:pointer}.res tr.sel td{background:var(--soft)}
+details{border-top:3px solid var(--ink);padding-top:8px;margin-top:18px}
+summary{cursor:pointer;font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+.pasos-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pasos-bar select{width:auto;min-height:40px;font-weight:600}
+#copiar-tex,.cop{min-height:40px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;padding:0 12px;font-size:14px}
+#copiar-tex:hover,.cop:hover{background:var(--ink);color:var(--bg)}
+#tex-src{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;margin-top:8px}
+.pasos{overflow-x:auto}
+.pasos h4{margin:16px 0 6px;font-size:16px;color:var(--red)}
+.pasos p{margin:4px 0;font-variant-numeric:tabular-nums;max-width:75ch}
+.eq{overflow-x:auto;overflow-y:hidden;margin:6px 0 10px;padding:2px 0}
+.eq .katex-display{margin:0;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.katex{font-size:1.05em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:14px;border-top:3px solid var(--ink);margin:4px 0 12px}
+.kpi{padding:8px 10px 10px 0}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;font-weight:800;line-height:1.15}
+.kpi b i{font-style:normal;font-size:14px;font-weight:600}
+.kpi small{color:var(--grey);font-size:14px}
+.guia{margin:14px 0 0;border-top:3px solid var(--ink)}
+.guia .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px;padding:6px 0 14px}
+.guia h3{font-size:15px;margin:14px 0 4px;color:var(--red);font-weight:800}
+.guia dl{margin:0}.guia dt{font-weight:700;margin-top:8px}.guia dd{margin:2px 0 0;font-size:15px}
+.guia dd span{color:var(--grey)}
+#cargando{color:var(--grey);font-size:13px;min-height:1.5em;margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px;padding:14px 0 30px}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Skip to content</a>
+<div class="sitebar" role="banner"><div class="wrap"><a class="marca" href="../">Engineering calculators</a><nav aria-label="Calculators"><details name="menu"><summary>Structures</summary><div><a href="../beam-calculator/">Beams</a><a href="../truss-calculator/">Trusses</a><a href="../section-properties-calculator/">Section properties</a><a href="../mohrs-circle-calculator/">Mohr's circle</a><a href="../beam-formulas/">Beam formulas</a></div></details><details name="menu"><summary>Machines</summary><div><a href="../gear-calculator/">Gears</a><a href="../gear-train-calculator/">Gear trains</a><a href="../vibration-calculator/">Vibrations</a></div></details><details name="menu" class="aqui"><summary>Thermodynamics</summary><div><a href="../steam-tables/">Steam tables</a><a href="../rankine-cycle-calculator/">Rankine cycle</a><a href="./" aria-current="page">R134a refrigerant</a><a href="../otto-diesel-brayton-cycles/">Air-standard cycles</a></div></details><details name="menu"><summary>Fluids</summary><div><a href="../pipe-pressure-loss-calculator/">Pressure losses</a><a href="../pump-operating-point/">Pumps and cavitation</a></div></details></nav><a class="idioma" href="../../ciclo-refrigeracion-r134a/" hreflang="es" lang="es">Español</a></div></div>
+<main id="contenido">
+<header><div class="wrap">
+  <h1>R134a refrigeration cycle</h1>
+  <p class="sub">Enter two properties of each state and get the rest, the p-h diagram and the COP of the cycle.</p>
+  <div class="entrada"><button type="button" class="probar" id="probar">▶ Try an example</button><button type="button" class="ayuda" data-abre="uso" aria-expanded="false" aria-controls="uso">How to use it</button><button type="button" class="ayuda" data-abre="guia" aria-expanded="false" aria-controls="guia">Glossary</button></div>
+</div></header>
+
+<div class="wrap"><details class="guia uso" id="uso">
+  <summary>How to use the R134a calculator, step by step</summary>
+  <ol>
+    <li><b>Choose unit and reference</b>The pressure is absolute. To compare h and s with your tables, use the same reference as they do: ASHRAE or IIR. The COP does not change.</li>
+    <li><b>Enter the states</b>In each row choose the pair of properties you know and enter the two values, with a decimal point or comma. Start at the compressor inlet and follow the path of the refrigerant.</li>
+    <li><b>Ideal cycle in four rows</b><b>1</b>: low p and <span data-tex="x = 1">x = 1</span>. <b>2</b>: high p with “p, same s” from state 1. <b>3</b>: high p and <span data-tex="x = 0">x = 0</span>. <b>4</b>: low p with “p, same h” from state 3. If the compressor is real, choose “p, eff. ηs” for 2.</li>
+    <li><b>Close the cycle</b>Choose “In order and close cycle” to calculate the balance. If a device is not recognized properly, change its type in the balance table.</li>
+    <li><b>Add flow rate or power</b>This is optional. Given the flow rate, the refrigeration capacity, the heat rejected or the compressor power, the others are calculated in kW.</li>
+    <li><b>Read the COP and the solution</b>“Cycle balance” shows the refrigeration COP, the heat pump COP and the Carnot COP. Below you have the balance and each state step by step, with “Copy LaTeX”. “Download PDF” creates a report with everything and “Copy link” creates a link that opens this same problem.</li>
+  </ol>
+  <p class="uso-nota">If your pressure is a gauge pressure, add the atmospheric pressure (about 101 kPa) before entering it. If you would rather see it already filled in, press “Try an example”. Your data is saved automatically in this browser. Ctrl+Z undoes the last change and Ctrl+Y redoes it; on a phone, use the arrow buttons.</p>
+</details></div>
+<div class="wrap"><details class="guia" id="guia">
+  <summary>Glossary: what each option and each result means</summary>
+  <div class="cols">
+  <div>
+    <h3>Defining a state</h3>
+    <dl>
+      <dt>Two independent properties</dt><dd>The state is fixed by two independent intensive properties. Choose the pair you know: <b>p and T</b>, <b>p and x</b>, <b>T and x</b>, <b>p and h</b>, <b>p and s</b> or <b>T and s</b>. <span>Inside the dome p and T are not independent (one fixes the other), so the quality is needed there.</span></dd>
+      <dt>p · pressure</dt><dd>Absolute, not gauge, in kPa, bar or MPa. Refrigeration gauges show gauge pressure: add the atmospheric pressure (≈ 1.013 bar).</dd>
+      <dt>T · temperature</dt><dd>In °C, from −100 °C to 180 °C.</dd>
+      <dt>x · quality</dt><dd>Mass fraction of vapor in the mixture: 0 is saturated liquid and 1 saturated vapor.</dd>
+      <dt>Reference for h and s</dt><dd>Enthalpy and entropy are measured from a chosen state. <b>ASHRAE</b>: <span data-tex="h = 0">h = 0</span> and <span data-tex="s = 0">s = 0</span> for saturated liquid at −40 °C; it is the one in the Çengel tables. <b>IIR</b>: <span data-tex="h = 200\,\text{kJ/kg}">h = 200 kJ/kg</span> and <span data-tex="s = 1\,\text{kJ/(kg}\cdot\text{K)}">s = 1 kJ/(kg·K)</span> for saturated liquid at 0 °C; it is the one in almost all manufacturers' p-h diagrams. <span>Differences in h (heat, work, COP) do not depend on the reference. When you change it, the h and s data in the list is converted.</span></dd>
+      <dt>p, same s · p, same h</dt><dd>The second value is taken from another state without copying it: if you change that state, this one is recalculated. Same s is used for ideal (isentropic) compressors and same h for valves.</dd>
+      <dt>p, eff. ηs</dt><dd>For a real device: choose the inlet state and enter the isentropic efficiency in %. If the pressure rises, it is treated as a compressor or pump, and if it drops, as a turbine. The solution first calculates the ideal state “s”.</dd>
+      <dt>Join states</dt><dd>Draws the process between consecutive states. At constant pressure it is a straight horizontal line (evaporator, condenser); at constant enthalpy, vertical (valve); with the same entropy it follows the isentropic line (ideal compressor). Otherwise, a straight line. With “close cycle” the last state is joined to the first.</dd>
+    </dl>
+    <h3>p-h diagram</h3>
+    <dl>
+      <dt>Axes</dt><dd>Enthalpy on the horizontal axis and pressure on the vertical axis with a logarithmic scale, which is how refrigerant diagrams are drawn. This way, the evaporator and condenser are horizontal lines and the valve a vertical one: the ideal cycle is almost a trapezoid.</dd>
+      <dt>Saturation dome</dt><dd>On the left, saturated liquid <span data-tex="(x = 0)">(x = 0)</span>; on the right, saturated vapor <span data-tex="(x = 1)">(x = 1)</span>. They meet at the critical point, at about 101 °C and 40.6 bar. Inside there is a mixture; to the left, subcooled liquid; to the right, superheated vapor.</dd>
+      <dt>Isotherms (blue)</dt><dd>In the liquid they are almost vertical (h barely depends on p), horizontal inside the dome (phase change at constant T) and in the vapor they fall to the right.</dd>
+      <dt>Constant entropy (orange)</dt><dd>Constant entropy, in kJ/(kg·K). Ideal compression follows one of these lines.</dd>
+      <dt>Constant quality (gray) and constant volume (teal)</dt><dd>x from 0.1 to 0.9 inside the dome, and constant specific volume in m³/kg. The volume at the compressor inlet sets its displacement: <span data-tex="\dot V = \dot m\cdot v_1">V̇ = ṁ·v₁</span>.</dd>
+    </dl>
+  </div>
+  <div>
+    <h3>Results</h3>
+    <dl>
+      <dt>Phase</dt><dd><b>Subcooled</b> (compressed) <b>liquid</b>: <span data-tex="T &lt; T_{\text{sat}}(p)">T &lt; T<sub>sat</sub>(p)</span>. <b>Mixture</b>: inside the dome. <b>Superheated vapor</b>: <span data-tex="T &gt; T_{\text{sat}}(p)">T &gt; T<sub>sat</sub>(p)</span>. <b>Supercritical</b>: p and T above the critical point. Subcooling = <span data-tex="T_{\text{sat}} - T">T<sub>sat</sub> − T</span> and superheat = <span data-tex="T - T_{\text{sat}}">T − T<sub>sat</sub></span>, in K.</dd>
+      <dt>Mixture</dt><dd>Any property <span data-tex="y = v, u, h, s">y = v, u, h, s</span> equals <span data-tex="y = y_{f} + x\cdot (y_{g} - y_{f})">y = y<sub>f</sub> + x·(y<sub>g</sub> − y<sub>f</sub>)</span>, with f for saturated liquid and g for saturated vapor.</dd>
+      <dt>Interpolation</dt><dd>In the superheated vapor table (rows every 10 °C) the solution interpolates linearly between the two rows around the value, as in an exam, and compares it with the exact value. <span>The table at the exact pressure of the state is used; if your book does not include that pressure, you would also have to interpolate between pressures.</span></dd>
+      <dt>Subcooled liquid</dt><dd>R134a tables do not usually include compressed liquid: use saturated liquid at the same temperature, <span data-tex="h \approx h_{f}(T)">h ≈ h<sub>f</sub>(T)</span>. The solution tells you the error involved.</dd>
+      <dt>Balance of each device</dt><dd>Steady flow, per unit mass and neglecting kinetic and potential energy: <span data-tex="q - w = h_{\text{out}} - h_{\text{in}}">q − w = h<sub>out</sub> − h<sub>in</sub></span>. <b>Compressor</b> (adiabatic): <span data-tex="w = h_{e} - h_{s} &lt; 0">w = h<sub>e</sub> − h<sub>s</sub> &lt; 0</span>. <b>Evaporator or condenser</b>: <span data-tex="w = 0">w = 0</span> and <span data-tex="q = h_{s} - h_{e}">q = h<sub>s</sub> − h<sub>e</sub></span>. <b>Expansion valve</b>: h is conserved. “Auto” chooses from the data: same pressure is a heat exchanger, same enthalpy is a valve and otherwise, adiabatic. You can choose the type by hand if there are pressure drops in the pipes.</dd>
+      <dt>COP</dt><dd>Coefficient of performance. Refrigerator: <span data-tex="\text{COP}_{R} = q_{L}/w_{c}">COP<sub>R</sub> = q<sub>L</sub>/w<sub>c</sub></span>, with <span data-tex="q_{L}">q<sub>L</sub></span> the heat removed in the evaporator and <span data-tex="w_{c}">w<sub>c</sub></span> the compressor work. Heat pump: <span data-tex="\text{COP}_{\text{BC}} = q_{H}/w_{c} = \text{COP}_{R} + 1">COP<sub>HP</sub> = q<sub>H</sub>/w<sub>c</sub> = COP<sub>R</sub> + 1</span>, with <span data-tex="q_{H}">q<sub>H</sub></span> the heat rejected in the condenser.</dd>
+      <dt>Carnot COP</dt><dd>The maximum between the evaporation temperature <span data-tex="T_{L}">T<sub>L</sub></span> and the condensation temperature <span data-tex="T_{H}">T<sub>H</sub></span> (saturation at the low and high pressures of the cycle), in kelvins: <span data-tex="\text{COP}_{\text{R.Carnot}} = T_{L}/(T_{H} - T_{L})">COP<sub>R,Carnot</sub> = T<sub>L</sub>/(T<sub>H</sub> − T<sub>L</sub>)</span>.</dd>
+      <dt>Isentropic efficiency of the compressor <span data-tex="\eta _{s}">η<sub>s</sub></span></dt><dd><span data-tex="\eta _{s} = \dfrac{h_{2s} - h_{1}}{h_{2} - h_{1}}">η<sub>s</sub> = (h<sub>2s</sub> − h<sub>1</sub>)/(h<sub>2</sub> − h<sub>1</sub>)</span>, with 2s the state at the outlet pressure with the same entropy as the inlet.</dd>
+      <dt>Flow rate or power</dt><dd>Enter the mass flow rate ṁ, the refrigeration capacity <span data-tex="\dot Q_{L}">Q̇<sub>L</sub></span> or the compressor power <span data-tex="\dot W_{c}">Ẇ<sub>c</sub></span>: the rest is calculated in kW. 1 ton of refrigeration (TR) = 3.517 kW.</dd>
+      <dt>Accuracy</dt><dd>Properties from the Tillner-Roth and Baehr (1994) equation of state, the reference one for R134a (used by NIST and textbook tables). <span>It may differ in the last digit from your book, which rounds.</span></dd>
+    </dl>
+  </div>
+  </div>
+</details></div>
+
+<div class="wrap"><div class="ejemplos" id="ejemplos"></div><p class="hint" id="nota-ej"></p></div>
+<nav class="saltos" aria-label="Go to a part of the calculator"><a href="#datos">Data</a><a href="#t-tres">Results</a><a href="#det">Step by step</a><a href="#teoria">Theory</a></nav>
+<div class="wrap"><div class="calc movil">
+  <section id="datos" aria-label="States">
+    <h2>States</h2>
+    <div class="row">
+      <div><label for="up">Pressure unit</label><select id="up"><option value="kPa">kPa</option><option value="bar">bar</option><option value="MPa">MPa</option></select></div>
+      <div><label for="ref">Reference for h and s</label><select id="ref"><option value="ASHRAE">ASHRAE (Çengel)</option><option value="IIR">IIR (diagrams)</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="ej">Examples</label><select id="ej"><option value="">Choose…</option><option value="ideal">Ideal vapor-compression cycle</option><option value="real">Real cycle (with pressure losses)</option><option value="subenf">Superheat, subcooling and real compressor</option><option value="bomba">Heat pump</option><option value="valv">Expansion valve</option></select></div>
+    </div>
+    <div class="scroll"><table class="ed" id="ted"></table></div>
+    <div class="btns"><button class="btn" type="button" id="add">+ State</button><button class="btn" type="button" id="vaciar">Clear list</button></div>
+
+    <h2>Diagram</h2>
+    <div class="row">
+      <div><label for="vista">View</label><select id="vista"><option value="full">Full</option><option value="ciclo">Fitted to the states</option></select></div>
+      <div><label for="unir">Join states</label><select id="unir"><option value="no">No</option><option value="orden">In order</option><option value="ciclo">In order and close cycle</option></select></div>
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" id="o-T"> Isotherms</label>
+      <label><input type="checkbox" id="o-s"> Constant entropy</label>
+      <label><input type="checkbox" id="o-x"> Constant quality</label>
+      <label><input type="checkbox" id="o-v"> Constant volume</label>
+    </div>
+  </section>
+
+  <section aria-label="Diagram and results" id="res">
+    <div class="acciones antes" id="acciones"></div>
+    <div class="leg"><span class="ld">Dome</span><span class="lb">Isotherms (°C)</span><span class="lo">Constant entropy (kJ/kg·K)</span><span class="lx">Quality x</span><span class="lt">Constant volume (m³/kg)</span></div>
+    <div class="fig">
+      <svg id="sv" role="img" aria-label="Pressure-enthalpy diagram of R134a with the saturation dome and the states"></svg>
+      <div id="lect" hidden aria-live="polite"></div>
+    </div>
+    <p id="cargando">Calculating the lines of the diagram…</p>
+    <h2 id="t-tres">Properties of the states</h2>
+    <div class="scroll"><table class="res" id="tres"></table></div>
+    <h2>Cycle balance</h2>
+    <p class="hint" id="bal-hint"></p>
+    <div class="row">
+      <div><label for="mtipo">Flow rate or power (optional)</label><select id="mtipo"><option value="m">Flow rate ṁ (kg/s)</option><option value="QL">Refrigeration capacity Q̇L (kW)</option><option value="QH">Heat rejected Q̇H (kW)</option><option value="W">Compressor power Ẇc (kW)</option></select></div>
+      <div><label for="mdot" id="mdot-lab">Value</label><input id="mdot" type="text" inputmode="decimal" placeholder="For example 0.05"></div>
+    </div>
+    <div class="kpis" id="bal-kpis"></div>
+    <div class="scroll"><table class="res bal" id="tbal"></table></div>
+    <p class="hint" id="bal-aviso"></p>
+    <details id="det-bal" open>
+      <summary>Step-by-step balance</summary>
+      <div class="pasos-bar"><span></span><button type="button" id="copiar-bal" class="cop">Copy LaTeX</button></div>
+      <textarea id="tex-bal" hidden readonly aria-label="LaTeX code of the balance"></textarea>
+      <div class="pasos" id="pasos-bal"></div>
+    </details>
+    <details id="det">
+      <summary>Step-by-step solution of each state</summary>
+      <div class="pasos-bar"><select id="ver" aria-label="State to solve"></select><button type="button" id="copiar-tex">Copy LaTeX</button></div>
+      <textarea id="tex-src" hidden readonly aria-label="LaTeX code"></textarea>
+      <div class="kpis" id="kpis"></div>
+      <div class="pasos" id="pasos"></div>
+    </details>
+  </section>
+</div></div>
+<section class="teoria" id="teoria"><div>
+<h2>How to calculate the COP of an R134a refrigeration cycle</h2>
+<p>The ideal vapor-compression cycle has four processes: isentropic compression (1→2), condensation at constant pressure (2→3), expansion in the valve at constant enthalpy (3→4) and evaporation at constant pressure (4→1). Each device is treated as a steady-flow control volume:</p>
+<div class="ec" data-tex="q - w = h_{\text{out}} - h_{\text{in}}">q − w = h(outlet) − h(inlet)</div>
+<h3>1. Heat and work per unit mass</h3>
+<div class="ec" data-tex="q_L = h_1 - h_4 \qquad w_c = h_2 - h_1 \qquad q_H = h_2 - h_3 \qquad h_4 = h_3">qL = h1 − h4;  wc = h2 − h1;  qH = h2 − h3;  h4 = h3</div>
+<h3>2. Coefficients of performance</h3>
+<div class="ec" data-tex="\text{COP}_R = \frac{q_L}{w_c} \qquad \text{COP}_{BC} = \frac{q_H}{w_c} = \text{COP}_R + 1 \qquad \text{COP}_{R,\text{Carnot}} = \frac{T_L}{T_H - T_L}">COP_R = qL/wc;  COP_HP = qH/wc = COP_R + 1;  COP_R,Carnot = TL/(TH − TL)</div>
+<h3>3. Powers</h3>
+<p>Multiplying by the mass flow rate: <span data-tex="\dot Q_L = \dot m\,q_L">Q̇<sub>L</sub> = ṁ q<sub>L</sub></span> and <span data-tex="\dot W_c = \dot m\,w_c">Ẇ<sub>c</sub> = ṁ w<sub>c</sub></span>. One ton of refrigeration (TR) is 3.517 kW.</p>
+<p>R134a tables are read the same way as for water: the saturation table for states 1, 3 and 4, and interpolation in the superheated vapor table for state 2, at the condensation pressure and with the entropy of 1.</p>
+
+<h3>Worked example: refrigerator between 0.14 and 0.8 MPa</h3>
+<p>Ideal vapor-compression refrigerator with R134a working between 0.14 and 0.8 MPa with a flow rate of 0.05 kg/s (it is example 11-1 in Çengel and the one in the “Try an example” button). ASHRAE reference for <span data-tex="h">h</span> and <span data-tex="s">s</span>.</p>
+<ol>
+<li><b>State 1</b>, saturated vapor at 140 kPa: <span data-tex="h_1 = 239.18\,\text{kJ/kg}">h<sub>1</sub> = 239.18 kJ/kg</span>, <span data-tex="s_1 = 0.9446\,\text{kJ/(kg}\cdot\text{K)}">s<sub>1</sub> = 0.9446 kJ/(kg·K)</span> and <span data-tex="T_1 = -18.76\,\text{°C}">T<sub>1</sub> = −18.76 °C</span>.</li>
+<li><b>State 2</b>, at 800 kPa with <span data-tex="s_2 = s_1">s<sub>2</sub> = s<sub>1</sub></span>. Interpolating in the superheated vapor table: <span data-tex="h_2 = 275.39\,\text{kJ/kg}">h<sub>2</sub> = 275.39 kJ/kg</span> and <span data-tex="T_2 = 38.98\,\text{°C}">T<sub>2</sub> = 38.98 °C</span>.</li>
+<li><b>State 3</b>, saturated liquid at 800 kPa: <span data-tex="h_3 = 95.50\,\text{kJ/kg}">h<sub>3</sub> = 95.50 kJ/kg</span>. <b>State 4</b>, after the valve: <span data-tex="h_4 = h_3 = 95.50\,\text{kJ/kg}">h<sub>4</sub> = h<sub>3</sub> = 95.50 kJ/kg</span>, with quality <span data-tex="x_4 = 0.3225">x<sub>4</sub> = 0.3225</span>.</li>
+<li><b>Balances:</b> <div class="ec" data-tex="q_L = h_1 - h_4 = 239.18 - 95.50 = 143.68\,\text{kJ/kg}">q<sub>L</sub> = h<sub>1</sub> − h<sub>4</sub> = 239.18 − 95.50 = 143.68 kJ/kg</div> <div class="ec" data-tex="w_c = h_2 - h_1 = 275.39 - 239.18 = 36.21\,\text{kJ/kg}">w<sub>c</sub> = h<sub>2</sub> − h<sub>1</sub> = 275.39 − 239.18 = 36.21 kJ/kg</div> <div class="ec" data-tex="q_H = h_2 - h_3 = 275.39 - 95.50 = 179.89\,\text{kJ/kg}">q<sub>H</sub> = h<sub>2</sub> − h<sub>3</sub> = 275.39 − 95.50 = 179.89 kJ/kg</div></li>
+<li><b>COP:</b> <div class="ec" data-tex="\text{COP}_R = \frac{q_L}{w_c} = \frac{143.68}{36.21} = 3.97">COP<sub>R</sub> = q<sub>L</sub>/w<sub>c</sub> = 143.68/36.21 = 3.97</div> <div class="ec" data-tex="\text{COP}_{BC} = \text{COP}_R + 1 = 4.97">COP<sub>HP</sub> = COP<sub>R</sub> + 1 = 4.97</div> The Carnot COP between −18.76 °C and 31.33 °C is 5.08.</li>
+<li><b>Powers:</b> <div class="ec" data-tex="\dot Q_L = \dot m\,q_L = 0.05 \cdot 143.68 = 7.18\,\text{kW} \quad\text{(2.04 TR)}">Q̇<sub>L</sub> = ṁ q<sub>L</sub> = 0.05 ·143.68 = 7.18 kW; (2.04 TR)</div> <div class="ec" data-tex="\dot W_c = \dot m\,w_c = 0.05 \cdot 36.21 = 1.81\,\text{kW}">Ẇ<sub>c</sub> = ṁ w<sub>c</sub> = 0.05 ·36.21 = 1.81 kW</div></li>
+</ol>
+<h3>Related calculators</h3>
+<ul>
+<li><a href="../steam-tables/">Steam tables</a>: how to interpolate in a property table.</li>
+<li><a href="../rankine-cycle-calculator/">Rankine cycle</a>: the power cycle with phase change.</li>
+</ul>
+<p class="autor">Made by Alejandro Martín, a mechanical engineering student, with the same steps that exams ask for. If you see a mistake or miss something, write to <a href="mailto:calculadorasingenieria@gmail.com">calculadorasingenieria@gmail.com</a>. <a href="../#sobre">About the project</a></p>
+</div></section>
+<footer><div class="wrap">R134a properties from the Tillner-Roth and Baehr (1994) equation of state, from −100 to 180 °C and up to 20 MPa. Always check against your notes.</div></footer>
+</main>
+<div class="sitepie" role="contentinfo"><div class="wrap">Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <a href="../">More calculators</a> · <a href="../legal/">Legal notice and privacy</a></div></div>
+
+<script src="../../comun/katex/katex.min.js"></script>
+<script src="r134a.js"></script>
+<script src="../comun/extras.js"></script>
+<script src="../comun/informe.js"></script>
+<script src="app.js"></script>
+<script src="../comun/teoria.js" defer></script>
+<script src="../comun/ecuaciones.js" defer></script>
+</body>
+</html>

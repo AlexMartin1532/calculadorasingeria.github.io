@@ -24,7 +24,7 @@
   const Lp = (x) => (x < 0 ? '(' + L(x) + ')' : L(x));
   // coeficientes: 5 cifras y notación científica si son muy pequeños
   function Lk(x) {
-    if (x === 0 || Math.abs(x) >= 1e-3) return lx(String(fsig(x, 5)).replace(/(,\d*?)0+$/, '$1').replace(/,$/, ''));
+    if (x === 0 || Math.abs(x) >= 1e-3) return lx(String(fsig(x, 5)).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, ''));
     const e = Math.floor(Math.log10(Math.abs(x)));
     return lx(fmt(x / 10 ** e, 3)) + ' \\cdot 10^{' + e + '}';
   }
@@ -453,7 +453,7 @@
       else {
         const hI = hi(qd), hB = hb(qd), kd = Ktot(qd);
         reg = { q: qd, hI, hB };
-        S.P(`Cómo conseguir ${fsig(qd, 5).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '')} ${un.t}`);
+        S.P(`Cómo conseguir ${fsig(qd, 5).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '')} ${un.t}`);
         S.p('Altura que pide la instalación con ese caudal:');
         S.eq(X`H_I = ${Lk(Hs)} + ${Lk(kd)} \cdot ${Lk(qd)}^2 = ${L(hI)}\,\mathrm{m}`);
         // a) válvula
@@ -521,8 +521,10 @@
       S.p(solo ? `Solo vale **${b.n}**.` : ok(b.sol.et) ? `Valen ${val.length}. La de mayor rendimiento en su punto de funcionamiento es **${b.n}**, con $\\eta = ${lx(fmt(b.sol.et, 1))}\\,\\%$.` : `Valen ${val.length}, pero sin sus curvas de rendimiento no se pueden comparar. Se muestra **${b.n}**.`);
       const men = val.filter((i) => ok(r[i].sol.Pe)).sort((a, c) => r[a].sol.Pe - r[c].sol.Pe)[0];
       if (men != null && men !== mejor && ok(b.sol.Pe) && r[men].sol.Pe < b.sol.Pe * 0.995) {
-        nota = `${r[men].n} tiene peor rendimiento, pero gasta menos potencia (${F(r[men].sol.Pe)} kW frente a ${F(b.sol.Pe)}) porque trabaja con otro caudal y otra altura.`;
-        S.p(nota.replace(/([\d,]+) kW frente a ([\d,]+)/, (_, x, y) => `$${lx(x)}\\,\\mathrm{kW}$ frente a $${lx(y)}\\,\\mathrm{kW}$`));
+        const frase = (x, y) => `${r[men].n} tiene peor rendimiento, pero gasta menos potencia (${x} frente a ${y}) porque trabaja con otro caudal y otra altura.`;
+        const p1 = F(r[men].sol.Pe), p2 = F(b.sol.Pe);
+        nota = frase(p1 + ' kW', p2 + ' kW');
+        S.p(frase(`$${lx(p1)}\\,\\mathrm{kW}$`, `$${lx(p2)}\\,\\mathrm{kW}$`));
       }
     }
     return { r, mejor, validas: val, nota, paso: S.pasos[0] };
