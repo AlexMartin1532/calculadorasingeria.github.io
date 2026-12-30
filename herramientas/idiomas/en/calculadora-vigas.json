@@ -100,7 +100,6 @@
  "(carga repartida)": "(distributed load)",
  "(puntual en el centro)": "(point load at midspan)",
  "δmax = 5qL⁴/(384EI) (carga repartida);  δmax = PL³/(48EI) (puntual en el centro)": "δmax = 5qL⁴/(384EI) (distributed load);  δmax = PL³/(48EI) (point load at midspan)",
- "Calculadora de vigas: flecha, cortante y flector <span>paso a paso</span>": "Beam calculator: deflection, shear and bending moment <span>step by step</span>",
  "Dibuja la viga con sus apoyos y cargas y obtén reacciones, diagramas de cortante y flector, y flecha, resueltos como en un examen.": "Draw the beam with its supports and loads and get the reactions, the shear force and bending moment diagrams, and the deflection, solved the way you would in an exam.",
  "Cómo se usa": "How to use it",
  "Glosario": "Glossary",
@@ -459,5 +458,6 @@
  "espesor t": "thickness t",
  "$S = b\\,t_f\\,\\tfrac{h - t_f}{2} + \\tfrac{t_w}{2}\\left(\\tfrac{h}{2} - t_f\\right)^2 = ${0}\\,\\text{cm}^3$ y $b = t_w$.": "$S = b\\,t_f\\,\\tfrac{h - t_f}{2} + \\tfrac{t_w}{2}\\left(\\tfrac{h}{2} - t_f\\right)^2 = ${0}\\,\\text{cm}^3$ and $b = t_w$.",
  "$S = \\tfrac{t_w\\,(h - y_G)^2}{2} = ${0}\\,\\text{cm}^3$ y $b = t_w$.": "$S = \\tfrac{t_w\\,(h - y_G)^2}{2} = ${0}\\,\\text{cm}^3$ and $b = t_w$.",
- "$S = A_2\\,(y_2 - y_G) = ${0}\\,\\text{cm}^3$ y $b = t_w$.": "$S = A_2\\,(y_2 - y_G) = ${0}\\,\\text{cm}^3$ and $b = t_w$."
+ "$S = A_2\\,(y_2 - y_G) = ${0}\\,\\text{cm}^3$ y $b = t_w$.": "$S = A_2\\,(y_2 - y_G) = ${0}\\,\\text{cm}^3$ and $b = t_w$.",
+ "Calculadora de vigas: flecha, cortante y flector": "Beam calculator: deflection, shear and bending moment"
 }

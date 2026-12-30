@@ -12,7 +12,6 @@
  "σ<sub>Hlim</sub> = 767 MPa": null,
  "S<sub>F1</sub> = 2σ<sub>Flim</sub>/σ<sub>F1</sub> = 2 · 314/97.1 = 6.47": null,
  "S<sub>H</sub> = σ<sub>Hlim</sub>/σ<sub>H</sub> = 767/609 = 1.26": null,
- "Cálculo de engranajes <span>paso a paso</span>": "Gear design <span>step by step</span>",
  "Elige dientes y módulo de un par de engranajes y obtén su geometría, sus fuerzas y si el diente resiste, con las ruedas en movimiento.": "Choose the teeth and module of a gear pair and get its geometry, its forces and whether the teeth hold, with the gears in motion.",
  "Cómo usar la calculadora de engranajes, paso a paso": "How to use the gear calculator, step by step",
  "<b>Escribe la geometría</b>Pon el módulo, los dientes de cada rueda y el ancho. Con ${0} los dientes son rectos. Puedes usar coma o punto decimal.": "<b>Enter the geometry</b>Set the module, the number of teeth of each gear and the face width. With ${0} the teeth are straight. You can use a decimal point or comma.",
@@ -290,5 +289,6 @@
  "20MnCr5 cementado (60 HRC)": "20MnCr5 case-hardened (60 HRC)",
  ". En dientes rectos no hay fuerza axial.": ". Spur gears have no axial force.",
  "Sí": "Yes",
- " y ": " and "
+ " y ": " and ",
+ "Cálculo de engranajes": "Gear design"
 }

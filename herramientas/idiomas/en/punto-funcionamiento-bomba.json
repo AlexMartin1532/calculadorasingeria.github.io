@@ -14,7 +14,6 @@
  "NPSH_d = (101.3 − 2.34)/9.79 − 3 − 0.433 = 6.68 m": "NPSH_a = (101.3 − 2.34)/9.79 − 3 − 0.433 = 6.68 m",
  "NPSH_r = 4.37 m": null,
  "NPSH_d − NPSH_r = 6.68 − 4.37 ≈ 2.30 m": "NPSH_a − NPSH_r = 6.68 − 4.37 ≈ 2.30 m",
- "Punto de funcionamiento de una bomba y cavitación <span>paso a paso</span>": "Pump operating point and cavitation <span>step by step</span>",
  "Escribe la curva de la bomba y la instalación y obtén el caudal que dará, la potencia que gasta y si cavita.": "Enter the pump curve and the system and get the flow rate it will deliver, the power it uses and whether it cavitates.",
  "Cómo usar la calculadora de bombas, paso a paso": "How to use the pump calculator, step by step",
  "<b>Elige la unidad de caudal</b>Se usa en la tabla, en las ecuaciones y en los resultados. Cambiarla no convierte los números que ya hayas escrito. Puedes usar coma o punto decimal.": "<b>Choose the flow rate unit</b>It is used in the table, in the equations and in the results. Changing it does not convert the numbers you have already entered. You can use a decimal point or comma.",

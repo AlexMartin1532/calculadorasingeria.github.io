@@ -4,7 +4,6 @@
  "Calculadoras de ingeniería mecánica resueltas paso a paso: vigas, celosías, engranajes, tuberías, bombas y termodinámica. Gratis y sin registro.": "Mechanical engineering calculators with full worked solutions: beams, trusses, gears, pipes, pumps and thermodynamics. Free, no sign-up.",
  "Calculadoras de ingeniería mecánica paso a paso": "Step-by-Step Mechanical Engineering Calculators",
  "Calculadoras de ingeniería paso a paso: vigas, celosías, círculo de Mohr y termodinámica": "Step-by-step engineering calculators: beams, trusses, Mohr's circle and thermodynamics",
- "Problemas de ingeniería mecánica resueltos <span>como en el examen</span>": "Mechanical engineering problems solved <span>the way you would in an exam</span>",
  "No solo el resultado: cada calculadora escribe la resolución completa, para que entiendas de dónde sale cada número. Gratis, en español y sin registro. Hecha por un estudiante de ingeniería mecánica.": "Not just the answer: each calculator writes out the full solution, so you can see where every number comes from. Free and with no sign-up. Made by a mechanical engineering student.",
  "▶ Ver una viga resuelta": "▶ See a solved beam",
  "Celosía": "Truss",
@@ -43,5 +42,6 @@
  "<b>Pensada para estudiar</b>Resolución completa, teoría y un ejemplo resuelto en cada calculadora.": "<b>Designed for studying</b>Full solution, theory and a worked example in every calculator.",
  "<b>Gratis y sin registro</b>Abres la página y calculas.": "<b>Free, no sign-up</b>Open the page and calculate.",
  "<b>Tus datos no salen de tu navegador</b>Todo se calcula en tu ordenador; no hay servidor que guarde nada.": "<b>Your data stays in your browser</b>Everything is calculated on your computer; there is no server storing anything.",
- "Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <0>Aviso legal y privacidad</a>": "Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <0>Legal notice and privacy</a>"
+ "Herramienta educativa hecha por Alejandro Martín, estudiante de ingeniería mecánica. Los resultados no sustituyen al cálculo de un técnico competente. <0>Aviso legal y privacidad</a>": "Educational tool made by Alejandro Martín, a mechanical engineering student. The results are not a substitute for calculations by a qualified engineer. <0>Legal notice and privacy</a>",
+ "Problemas de ingeniería mecánica resueltos": "Mechanical engineering problems solved"
 }

@@ -29,7 +29,6 @@
  "w<sub>neto</sub> = 800 − 381.65 = 418.35 kJ/kg": "w<sub>net</sub> = 800 − 381.65 = 418.35 kJ/kg",
  "η = w<sub>neto</sub>/q<sub>entra</sub> = 418.35/800 = 0.523 = 52.3 %": "η = w<sub>net</sub>/q<sub>in</sub> = 418.35/800 = 0.523 = 52.3 %",
  "PME = w<sub>neto</sub>/(v<sub>1</sub> − v<sub>2</sub>) = 418.35/(0.8327 − 0.1041) = 574 kPa": "MEP = w<sub>net</sub>/(v<sub>1</sub> − v<sub>2</sub>) = 418.35/(0.8327 − 0.1041) = 574 kPa",
- "Ciclos Otto, Diesel y Brayton: <span>rendimiento paso a paso</span>": "Otto, Diesel and Brayton cycles: <span>efficiency step by step</span>",
  "Elige un ciclo, escribe sus datos y obtén los estados, el rendimiento y los diagramas p-v y T-s.": "Choose a cycle, enter its data and get the states, the efficiency and the p-v and T-s diagrams.",
  "Cómo usar la calculadora de ciclos de aire, paso a paso": "How to use the air-standard cycle calculator, step by step",
  "<b>Elige el ciclo</b>Otto, Diesel, mixto o Brayton. Los datos que se piden cambian con cada uno.": "<b>Choose the cycle</b>Otto, Diesel, dual or Brayton. The data requested changes with each one.",

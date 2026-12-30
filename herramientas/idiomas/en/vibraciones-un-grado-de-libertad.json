@@ -5,7 +5,6 @@
  "Calculadora de vibraciones de un grado de libertad paso a paso": "Single degree of freedom vibration calculator, step by step",
  "Calculadora de vibraciones de un grado de libertad": "Single degree of freedom vibration calculator",
  "rad/s": null,
- "Vibraciones de un grado de libertad <span>paso a paso</span>": "Single degree of freedom vibrations <span>step by step</span>",
  "Escribe masa, rigidez y amortiguamiento y mira cómo se mueve el sistema, solo o con una fuerza que lo empuja.": "Enter mass, stiffness and damping and see how the system moves, on its own or driven by a force.",
  "Cómo usar la calculadora de vibraciones, paso a paso": "How to use the vibration calculator, step by step",
  "<b>Elige el tipo de vibración</b>«Libre» si no hay amortiguador ni fuerza, «Amortiguada» si solo hay amortiguador y «Forzada» si algo hace vibrar el sistema de forma continua.": "<b>Choose the type of vibration</b>“Free” if there is no damper and no force, “Damped” if there is only a damper and “Forced” if something keeps the system vibrating.",

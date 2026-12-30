@@ -25,7 +25,6 @@
  "w<sub>turbina</sub> = h<sub>3</sub> − h<sub>4</sub> = 3375.06 − 2089.64 = 1285.4 kJ/kg": "w<sub>turbine</sub> = h<sub>3</sub> − h<sub>4</sub> = 3375.06 − 2089.64 = 1285.4 kJ/kg",
  "w<sub>neto</sub> = w<sub>turbina</sub> − w<sub>b</sub> = 1285.4 − 10.1 = 1275.3 kJ/kg": "w<sub>net</sub> = w<sub>turbine</sub> − w<sub>b</sub> = 1285.4 − 10.1 = 1275.3 kJ/kg",
  "η = w<sub>neto</sub>/q<sub>entra</sub> = 1275.3/3173.2 = 0.402 = 40.2 %": "η = w<sub>net</sub>/q<sub>in</sub> = 1275.3/3173.2 = 0.402 = 40.2 %",
- "Tablas de vapor de agua con <span>interpolación paso a paso</span>": "Steam tables with <span>step-by-step interpolation</span>",
  "Escribe dos propiedades del agua y obtén las demás, sin interpolar a mano, con el punto situado en el diagrama T-s.": "Enter two properties of water and get the rest, without interpolating by hand, with the point placed on the T-s diagram.",
  "Cómo usar las tablas de vapor, paso a paso": "How to use the steam tables, step by step",
  "<b>Elige la unidad de presión</b>kPa, bar o MPa. Todas las presiones son absolutas.": "<b>Choose the pressure unit</b>kPa, bar or MPa. All pressures are absolute.",

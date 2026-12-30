@@ -21,7 +21,6 @@
  "html|sale": "out",
  "q<sub>sale</sub> = (1 − y) (h<sub>7</sub> − h<sub>1</sub>) = 0.7729 · (2115.29 − 191.81) = 1486.61 kJ/kg": "q<sub>out</sub> = (1 − y) (h<sub>7</sub> − h<sub>1</sub>) = 0.7729 · (2115.29 − 191.81) = 1486.61 kJ/kg",
  "η = 1 − (q<sub>sale</sub>)/(q<sub>entra</sub>) = 1 − (1486.61)/(2769.10) = 0.463 = 46.3 %": "η = 1 − (q<sub>out</sub>)/(q<sub>in</sub>) = 1 − (1486.61)/(2769.10) = 0.463 = 46.3 %",
- "Ciclo Rankine: <span>rendimiento paso a paso</span>": "Rankine cycle: <span>efficiency step by step</span>",
  "Escribe los datos del enunciado y obtén los estados, el rendimiento, el esquema de la instalación y el diagrama T-s.": "Enter the data of your problem and get the states, the efficiency, the plant layout and the T-s diagram.",
  "Cómo usar la calculadora del ciclo Rankine, paso a paso": "How to use the Rankine cycle calculator, step by step",
  "<b>Elige el ciclo</b>Simple, con recalentamiento, con regeneración o con ambos. Los datos que se piden cambian con cada uno.": "<b>Choose the cycle</b>Simple, with reheat, with regeneration or with both. The data requested changes with each one.",

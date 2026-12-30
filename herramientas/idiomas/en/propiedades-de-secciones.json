@@ -10,7 +10,6 @@
  "W<sub>sup</sub> = I<sub>x</sub>/y<sub>sup</sub> = 4650.7/7 = 664.4&nbsp;cm<sup>3</sup>": "W<sub>top</sub> = I<sub>x</sub>/y<sub>top</sub> = 4650.7/7 = 664.4&nbsp;cm<sup>3</sup>",
  "html|inf": "bot",
  "W<sub>inf</sub> = I<sub>x</sub>/y<sub>inf</sub> = 4650.7/13 = 357.7&nbsp;cm<sup>3</sup>": "W<sub>bot</sub> = I<sub>x</sub>/y<sub>bot</sub> = 4650.7/13 = 357.7&nbsp;cm<sup>3</sup>",
- "Centro de gravedad e inercias de secciones <span>paso a paso</span>": "Centroid and moments of inertia of sections, <span>step by step</span>",
  "Junta rectángulos, círculos y perfiles y obtén el centro de gravedad, las inercias y los ejes principales.": "Combine rectangles, circles and rolled sections to get the centroid, the moments of inertia and the principal axes.",
  "Cómo usar la calculadora de secciones, paso a paso": "How to use the section calculator, step by step",
  "<b>Elige las unidades</b>Una para las medidas y otra para los resultados. Lo normal es medir en mm y dar las inercias en cm⁴.": "<b>Choose the units</b>One for the dimensions and another for the results. The usual choice is to measure in mm and give the moments of inertia in cm⁴.",
@@ -300,5 +299,6 @@
  "W<sub>x,inf</sub>": "W<sub>x,bot</sub>",
  "W<sub>y,der</sub>": "W<sub>y,right</sub>",
  "W<sub>y,izq</sub>": "W<sub>y,left</sub>",
- "\\tan 2\\theta = \\frac{-2\\,I_{xy}}{I_x - I_y} = \\frac{-2 \\cdot ${0}}{${1} - ${2}} = ${3} \\;\\Rightarrow\\; \\theta = ${4}^\\circ \\text{ y } ${5}^\\circ": "\\tan 2\\theta = \\frac{-2\\,I_{xy}}{I_x - I_y} = \\frac{-2 \\cdot ${0}}{${1} - ${2}} = ${3} \\;\\Rightarrow\\; \\theta = ${4}^\\circ \\text{ and } ${5}^\\circ"
+ "\\tan 2\\theta = \\frac{-2\\,I_{xy}}{I_x - I_y} = \\frac{-2 \\cdot ${0}}{${1} - ${2}} = ${3} \\;\\Rightarrow\\; \\theta = ${4}^\\circ \\text{ y } ${5}^\\circ": "\\tan 2\\theta = \\frac{-2\\,I_{xy}}{I_x - I_y} = \\frac{-2 \\cdot ${0}}{${1} - ${2}} = ${3} \\;\\Rightarrow\\; \\theta = ${4}^\\circ \\text{ and } ${5}^\\circ",
+ "Centro de gravedad e inercias de secciones": "Centroid and moments of inertia of sections"
 }

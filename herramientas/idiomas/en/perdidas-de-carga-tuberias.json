@@ -11,7 +11,6 @@
  "Turbulento: 1/√f = −2·log(ε/(3.7D) + 2.51/(Re√f))": "Turbulent: 1/√f = −2·log(ε/(3.7D) + 2.51/(Re√f))",
  "f0 = [−2·log(0.00045/3.7)]^(−2) = 0.01631": null,
  "1/√f1 = −2·log(0.00045/3.7 + 2.51/(126 900·√0.01631)) = 7.117, luego f1 = 0.01974": "1/√f1 = −2·log(0.00045/3.7 + 2.51/(126 900·√0.01631)) = 7.117, so f1 = 0.01974",
- "Pérdidas de carga en tuberías <span>paso a paso</span>": "Pressure loss in pipes <span>step by step</span>",
  "Describe la tubería y obtén la pérdida de carga, el caudal o el diámetro, con el punto situado en el diagrama de Moody.": "Describe the pipe and get the head loss, the flow rate or the diameter, with the point placed on the Moody chart.",
  "Cómo usar la calculadora de pérdidas de carga, paso a paso": "How to use the pipe pressure loss calculator, step by step",
  "<b>Elige qué quieres calcular</b>«Pérdida» si conoces el caudal y el diámetro. «Caudal» si conoces el diámetro y la energía disponible. «Diámetro» si conoces el caudal y la pérdida que te puedes permitir.": "<b>Choose what to calculate</b>“Loss” if you know the flow rate and the diameter. “Flow rate” if you know the diameter and the available energy. “Diameter” if you know the flow rate and the loss you can afford.",

@@ -6,7 +6,7 @@
   var PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'stroke-linecap', 'stroke-opacity', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline', 'paint-order', 'display', 'visibility'];
   var CSS = '.informe{width:702px;background:#fff;color:#111;font:14px/1.5 Archivo,Arial,sans-serif;color-scheme:light;position:relative}' +
     '.informe *{box-sizing:border-box}' +
-    '.informe h1{font-size:30px;line-height:1.15;margin:0;color:#111;border-top:8px solid #111;padding-top:12px}.informe h1 span{color:#e4002b}' +
+    '.informe h1{font-size:30px;line-height:1.15;margin:0;color:#111;border-top:8px solid #111;padding-top:12px}' +
     '.informe .meta{color:#666;margin:4px 0 6px}' +
     '.informe h2{font-size:18px;color:#111;border-top:3px solid #111;padding-top:6px;margin:18px 0 8px}' +
     '.informe .f{display:flow-root}' +
@@ -99,7 +99,7 @@
       if (figs.length) figs[0] = figs[0].replace('<div class="f">', '<div class="f"><h2>' + (d.tituloFiguras || 'Diagrams') + '</h2>');
     } finally { r.dataset.theme = tema; }
     kp = (d.kpis || []).map(function (el) { return el && el.children.length ? '<div class="kp">' + [].map.call(el.children, function (k) { return '<div class="k' + (k.classList.contains('ko') ? ' ko' : '') + '">' + k.innerHTML + '</div>'; }).join('') + '</div>' : ''; }).join('');
-    return '<div class="informe"><h1>' + esc(d.titulo) + ' <span>step by step</span></h1>' +
+    return '<div class="informe"><h1>' + esc(d.titulo) + '</h1>' +
       '<p class="meta">' + new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }) + '</p>' +
       (d.filas && d.filas.length ? '<h2>Data</h2><table class="datos">' + d.filas.map(function (f) { return '<tr><th>' + f[0] + '</th><td>' + f[1] + '</td></tr>'; }).join('') + '</table>' : '') +
       (d.extra || '') +

@@ -5,7 +5,6 @@
  "Flecha, momento flector y reacciones de vigas": "Deflection, bending moment and reactions of beams",
  "Pab/L": null,
  "M<sub>max</sub> = Pab/L": null,
- "Fórmulas de vigas: <span>flecha, momento y reacciones</span>": "Beam formulas: <span>deflection, moment and reactions</span>",
  "Los 15 casos más habituales, con su esquema y su diagrama de flectores. Cada uno se abre en la calculadora para resolverlo paso a paso con tus datos.": "The 15 most common cases, with a sketch and the bending moment diagram. Each one opens in the calculator so you can solve it step by step with your own data.",
  "Tabla resumen: momento máximo y flecha máxima": "Summary table: maximum moment and maximum deflection",
  "Caso": "Case",

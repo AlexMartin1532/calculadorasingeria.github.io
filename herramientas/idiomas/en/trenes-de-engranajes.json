@@ -14,7 +14,6 @@
  "html|sat": "planet",
  "n<sub>sat</sub> = −150 − (−600 + 150) · 24/24 = 300 rpm": "n<sub>planet</sub> = −150 − (−600 + 150) · 24/24 = 300 rpm",
  "|T<sub>III</sub>| = 77.99 · 4 · 0.98 = 305.7 N·m": null,
- "Trenes de engranajes <span>paso a paso</span>": "Gear trains <span>step by step</span>",
  "Conecta etapas y planetarios y obtén la velocidad y el sentido de cada eje, la relación de transmisión y los pares.": "Connect stages and planetary sets and get the speed and direction of each shaft, the gear ratio and the torques.",
  "Cómo usar la calculadora de trenes de engranajes, paso a paso": "How to use the gear train calculator, step by step",
  "<b>Numera los ejes de tu problema</b>Cada eje lleva un número romano. Todo lo que va montado en el mismo eje gira a la vez, así que basta con darle el mismo número.": "<b>Number the shafts of your problem</b>Each shaft has a Roman numeral. Everything mounted on the same shaft turns together, so just give it the same number.",

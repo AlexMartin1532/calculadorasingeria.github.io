@@ -10,7 +10,6 @@
  "σVM = √(σ1² − σ1·σ2 + σ2²);  σTresca = σmax − σmin;  n = fy/σeq": null,
  "σ<sub>x′</sub> = 35 − 55 cos 60° + 60 sen 60° = 59.46 MPa": "σ<sub>x′</sub> = 35 − 55 cos 60° + 60 sin 60° = 59.46 MPa",
  "τ<sub>x′y′</sub> = 55 sen 60° + 60 cos 60° = 77.63 MPa": "τ<sub>x′y′</sub> = 55 sin 60° + 60 cos 60° = 77.63 MPa",
- "Círculo de Mohr y tensiones principales <span>paso a paso</span>": "Mohr's circle and principal stresses, <span>step by step</span>",
  "Escribe las tensiones de un punto y mira cómo se construye el círculo, cuánto valen las tensiones principales y en qué cara aparecen.": "Enter the stresses at a point and see how the circle is built, what the principal stresses are and on which face they appear.",
  "Cómo usar la calculadora del círculo de Mohr, paso a paso": "How to use the Mohr's circle calculator, step by step",
  "<b>Elige el tipo de estado</b>«Tensión plana» si solo hay tensiones en el plano xy, como en la superficie de una pieza. «Triaxial (3D)» si conoces las seis componentes.": "<b>Choose the type of state</b>“Plane stress” if there are only stresses in the xy plane, as on the surface of a part. “Triaxial (3D)” if you know all six components.",

@@ -99,7 +99,6 @@
  "Calculadora de celosías: esfuerzos en cada barra": "Truss calculator: force in every member",
  "σ = N / A;  Ncr = π²·E·Imin / Lk²": null,
  "ΣF<sub>y</sub> = −10 + 35 − N<sub>8−2</sub> sen 45° = 0; ⇒; N<sub>8−2</sub> = 35.36 kN": null,
- "Calculadora de celosías por el <span>método de los nudos</span>": "Truss calculator by the <span>method of joints</span>",
  "Elige una plantilla o dibuja la tuya y obtén el esfuerzo de cada barra, las reacciones y la deformada, por nudos y por secciones.": "Choose a template or draw your own and get the force in every member, the reactions and the deformed shape, by joints and by sections.",
  "Cómo usar la calculadora de celosías, paso a paso": "How to use the truss calculator, step by step",
  "<b>Crea la celosía</b>Elige una plantilla (Pratt, Howe, Warren o a dos aguas), escribe luz, canto, paneles y carga por nudo, y pulsa «Generar celosía». Para otra forma, pulsa «Empezar de cero» y dibújala.": "<b>Create the truss</b>Choose a template (Pratt, Howe, Warren or gable), enter span, height, panels and load per joint, and press “Generate truss”. For any other shape, press “Start from scratch” and draw it.",
@@ -375,5 +374,6 @@
  "html|corte": "cut",
  "<0>${0} barra${1}</span>${2}": "<0>${0} member${1}</span>${2}",
  "${0} barra${1}": "${0} member${1}",
- " y ": " and "
+ " y ": " and ",
+ "Calculadora de celosías": "Truss calculator"
 }

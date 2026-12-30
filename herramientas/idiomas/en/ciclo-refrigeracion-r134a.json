@@ -16,7 +16,6 @@
  "COP_R = qL/wc;  COP_BC = qH/wc = COP_R + 1;  COP_R,Carnot = TL/(TH − TL)": "COP_R = qL/wc;  COP_HP = qH/wc = COP_R + 1;  COP_R,Carnot = TL/(TH − TL)",
  "COP<sub>R</sub> = q<sub>L</sub>/w<sub>c</sub> = 143.68/36.21 = 3.97": null,
  "COP<sub>BC</sub> = COP<sub>R</sub> + 1 = 4.97": "COP<sub>HP</sub> = COP<sub>R</sub> + 1 = 4.97",
- "Ciclo de refrigeración con R134a: <span>COP paso a paso</span>": "R134a refrigeration cycle: <span>COP step by step</span>",
  "Escribe dos propiedades de cada estado y obtén las demás, el diagrama p-h y el COP del ciclo.": "Enter two properties of each state and get the rest, the p-h diagram and the COP of the cycle.",
  "Cómo usar la calculadora de R134a, paso a paso": "How to use the R134a calculator, step by step",
  "<b>Elige unidad y referencia</b>La presión es absoluta. Para comparar h y s con tus tablas, usa la misma referencia que ellas: ASHRAE o IIR. El COP no cambia.": "<b>Choose unit and reference</b>The pressure is absolute. To compare h and s with your tables, use the same reference as they do: ASHRAE or IIR. The COP does not change.",
